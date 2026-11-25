@@ -12,8 +12,8 @@
   --muted: #333;
   --page-padding: 20px;
   /* Frame stroke / corner-mark size; overridden from src/config/frame.ts at startup. */
-  --stroke: 1px;
-  --corner: 4px;
+  --stroke: 0.5px;
+  --corner: 3px;
   --mark: var(--surface);
   --transition: var(--motion-ms, 350ms) var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }

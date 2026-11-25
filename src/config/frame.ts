@@ -5,7 +5,7 @@
  */
 export const frame = {
   // Pixels. Stroke width of every box border.
-  strokePx: 1,
+  strokePx: 0.5,
   // Pixels. Side length of the square corner marks.
-  cornerPx: 4,
+  cornerPx: 3,
 } as const
