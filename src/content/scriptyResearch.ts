@@ -52,14 +52,14 @@ export const journeyCaveat = 'The 1–5 curve is a directional estimate inferred
 
 export type SiteNode = { label: string; /** Group labels (BasicData, generation) and the action pill are styled differently. */ kind?: 'group' | 'action'; children?: SiteNode[] }
 
-const basicData: SiteNode = { label: 'BasicData', kind: 'group', children: [{ label: 'History Video List' }, { label: 'Basic Information (Size / ratio / model)' }, { label: 'Prompt' }] }
+const basicData: SiteNode = { label: 'BasicData', kind: 'group', children: [{ label: 'History Video List' }, { label: 'Basic Information' }, { label: 'Prompt' }] }
 
 export const siteMap: SiteNode = {
   label: 'Project Gallery',
   children: [
     { label: 'Shot List', children: [{ label: 'Scene / Chapter', children: [{ label: 'Shot card', children: [
       { label: 'Media Display Window' },
-      { label: 'BasicData', kind: 'group', children: [{ label: 'History Video Map' }, { label: 'Basic Information (Size / ratio / model)' }, { label: 'Prompt' }] },
+      { label: 'BasicData', kind: 'group', children: [{ label: 'History Video Map' }, { label: 'Basic Information' }, { label: 'Prompt' }] },
       { label: 'generation', kind: 'group', children: [
         { label: 'KeyFrame (Image) List', children: [{ label: 'Image card' }] },
         { label: 'Casting (Image) List', children: [{ label: 'Image card' }] },
