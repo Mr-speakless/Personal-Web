@@ -1,14 +1,14 @@
 # 最新交接快照
 
-更新时间（含时区）：2026-12-21 16:09 EST
+更新时间（含时区）：2026-12-21 16:13 EST
 
-当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `c4bbfc6`，本轮更新主区双列布局及 Scripty 详情封面，远程 main 基线 `f36c50e`。
+当前分支 / 已核实的提交：main，发布版本 `ae53037`（前一线上版本 `f36c50e`）。
 
-当前目标与阶段：Scripty 接入、Work 重排和本地合并。用户明确只合并本地，不推送、不发布。
+当前目标与阶段：用户已确认本轮首页和 Scripty 更新，授权推送上线。部署及正式域名验证完成。
 
 已完成且已验证：Work 主区与 More works 各四项，桌面主区第一行 Noë、Scripty，第二行 Eureka、Eros Trilogy，Scripty 封面、四段 1754×1080、30 fps 录屏及首帧、MCP 文案、仓库链接、翻转卡及研究图。相关文件见 `src/pages/WorkPage.tsx`、`src/content/{projects,scriptyResearch}.ts`、`src/config/routes.json`、`src/features/scripty/scripty.css`、`src/styles/global.css` 和 `public/assets/scripty/`。
 
-已实现但待验证：新排版、卡片裁切、视频观感待用户审阅。About、Noë、CUE、JingDong、COVID19、Eureka、CAPE、Eros Trilogy 详情、共用导航和页脚均保留，本轮未逐页复验。小屏仅技术检查。
+已实现但待验证：About、Noë、CUE、JingDong、COVID19、Eureka、CAPE、Eros Trilogy 详情、共用导航和页脚均保留，本轮未逐页复验。小屏仅技术检查。
 
 进行中：无。未提交改动与用户原有文件：原素材未修改，Folio、Figma 未写入。
 
@@ -16,9 +16,9 @@
 
 已知问题 / 待用户确认：Dreamina 命名待核对，agent 段按要求仅文字。
 
-本地与发布状态：仅本地提交与合并，未推送开发分支或 main，未触发部署。
+本地与发布状态：`ae53037` 已提交并推送 main，[Pages 50899945492](https://github.com/Mr-speakless/Personal-Web/actions/runs/50899945492) 构建部署成功。正式域名跳至 www，10 个新站页面和 /old/、/old/CN/、/old/ENG/、/old/ENG/blackhole/ 均返回 200。线上 Chrome 1512px 确认主区 2×2 顺序，点击并刷新 Scripty 后高清封面和四段 1754px 宽视频均加载成功。
 
-下一位 agent 应先核对 Git 状态，再按用户反馈修改。发布需用户另行明确授权。
+下一位 agent 应先核对 Git 状态，后续维护可升级工作流中提示 Node 20 弃用的 Actions。本次授权仅适用于本轮发布。
 
 ## 简短交接记录
 
