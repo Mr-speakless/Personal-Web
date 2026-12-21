@@ -193,6 +193,8 @@ ul { padding-left: 1.2em; }
 /* Competitor strips: five narrow columns, name printed in full, text at the 20/24 callout size. */
 .flip-row--strip .flip-card__face { justify-content: flex-start; gap: 16px; }
 .flip-row--strip .flip-card__headline, .flip-row--strip .flip-card__back { font-size: 20px; line-height: 24px; }
+.flip-card__title { display: flex; align-items: center; gap: 10px; }
+.flip-card__title img { flex: none; width: 28px; height: 28px; }
 .flip-row--strip .flip-card__title { padding-bottom: 12px; border-bottom: var(--stroke) solid var(--border); }
 .flip-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .flip-card__inner { transition: none; } }

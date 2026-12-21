@@ -36,7 +36,7 @@ export type Block =
   | { kind: 'columns'; columns: MediaItem[][]; widths?: number[]; gap?: number; rowGap?: number; justify?: 'center' }
 
 /** Click-to-flip card: `front` is the headline, `back` the detail lines (optional small label above each). `icon` replaces the monogram once a logo exists. */
-export type FlipCard = { mark?: string; /** Platform / card name, printed above the headline. */ title?: string; front: string; back: { label?: string; text: string }[] }
+export type FlipCard = { mark?: string; /** Platform / card name, printed above the headline. */ title?: string; /** Logo image shown before the title. */ logo?: string; front: string; back: { label?: string; text: string }[] }
 
 export type Project = {
   slug: string
@@ -296,11 +296,11 @@ export const projects: Project[] = [
       { kind: 'paragraphs', text: ['I also compared five platforms: Kling AI, Dreamina, FLORA, Weave, and Runway. They are strong at generating and exploring, and most of them keep some form of history. But they organize work by canvas, session, or feed, while filmmakers think in shots.'] },
       // Source: M2 table (public/assets/scripty/m2-competitive-analysis.webp), condensed. The table calls the second platform “Seedance Canvas”; the intro text says “Dreamina”.
       { kind: 'flip', variant: 'strip', minHeight: 300, cards: [
-        { title: 'Kling AI', front: 'No team shot owner, approval state, or handoff log.', back: [{ text: 'Strong storyboard controls and reusable characters, but generation history is not tied to shots, owners, or review decisions.' }] },
-        { title: 'Dreamina', front: 'Output-to-input provenance is unclear after generation.', back: [{ text: 'Images, video, and references share one canvas, but a result is not linked to the prompt, references, and settings that made it.' }] },
-        { title: 'FLORA', front: 'Dense canvas with weak traceability.', back: [{ text: 'Flexible node workflows and batch operations, but no shot filters or approvals, and comments are basic.' }] },
-        { title: 'Weave', front: 'No live co-edit or output review.', back: [{ text: 'Repeatable workflows and shareable Tools, but downloads and archives are manual.' }] },
-        { title: 'Runway', front: 'Shot mapping, review, and handoff stay unclear.', back: [{ text: 'Persistent project context makes work easy to resume, but sessions and assets are not connected to shot owners or approvals.' }] },
+        { title: 'Kling AI', logo: `${scripty}/logos/kling.png`, front: 'No team shot owner, approval state, or handoff log.', back: [{ text: 'Strong storyboard controls and reusable characters, but generation history is not tied to shots, owners, or review decisions.' }] },
+        { title: 'Dreamina', logo: `${scripty}/logos/dreamina.png`, front: 'Output-to-input provenance is unclear after generation.', back: [{ text: 'Images, video, and references share one canvas, but a result is not linked to the prompt, references, and settings that made it.' }] },
+        { title: 'FLORA', logo: `${scripty}/logos/flora.png`, front: 'Dense canvas with weak traceability.', back: [{ text: 'Flexible node workflows and batch operations, but no shot filters or approvals, and comments are basic.' }] },
+        { title: 'Weave', logo: `${scripty}/logos/weave.png`, front: 'No live co-edit or output review.', back: [{ text: 'Repeatable workflows and shareable Tools, but downloads and archives are manual.' }] },
+        { title: 'Runway', logo: `${scripty}/logos/runway.png`, front: 'Shot mapping, review, and handoff stay unclear.', back: [{ text: 'Persistent project context makes work easy to resume, but sessions and assets are not connected to shot owners or approvals.' }] },
       ] },
 
       { kind: 'heading', text: 'Solution' },
