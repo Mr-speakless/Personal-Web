@@ -23,12 +23,12 @@ export function JourneyMap() {
   const phase = journeyPhases[open]
   return <div className="journey frame">
     <div className="journey__steps" role="group" aria-label="Journey steps">
-      {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__step ${open === i ? 'journey__step--active' : ''}`} aria-pressed={open === i} aria-controls="journey-detail" onClick={() => setOpen(i)}>
+      {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__step frame ${open === i ? 'journey__step--active' : ''}`} aria-pressed={open === i} aria-controls="journey-detail" onClick={() => setOpen(i)}>
         <span className="journey__number">{p.number}</span>{p.title}
       </button>)}
     </div>
     <div className="journey__table">
-      <div className="journey__curve" aria-hidden="true">
+      <div className="journey__curve frame" aria-hidden="true">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           {[1, 2, 3, 4, 5].map((s) => <line key={s} x1="0" x2={W} y1={y(s)} y2={y(s)} className="journey__grid" />)}
           <path d={curve} className="journey__line" />
@@ -36,16 +36,16 @@ export function JourneyMap() {
         {journeyPhases.map((p, i) => <span key={p.number} className={`journey__dot ${open === i ? 'journey__dot--active' : ''}`} style={{ left: `${(x(i) / W) * 100}%`, top: `${(y(p.score) / H) * 100}%` }} />)}
       </div>
       <div className="journey__moods">
-        {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__mood ${open === i ? 'journey__mood--active' : ''}`} tabIndex={-1} aria-hidden="true" onClick={() => setOpen(i)}>
+        {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__mood frame ${open === i ? 'journey__mood--active' : ''}`} tabIndex={-1} aria-hidden="true" onClick={() => setOpen(i)}>
           <b>{p.score}</b>{p.mood}
         </button>)}
       </div>
     </div>
     <div id="journey-detail" className="journey__detail" role="region" aria-label={`Step ${phase.number}: ${phase.title}`}>
-      <div className="journey__cell"><h4>Touchpoints &amp; friction</h4><p>{phase.touchpoints}</p></div>
-      <div className="journey__cell"><h4>Actions</h4><p>{phase.actions}</p></div>
-      <div className="journey__cell"><h4>Thoughts &amp; needs</h4><p>{phase.thoughts}</p></div>
-      <div className="journey__cell"><h4>Opportunity</h4><p>{phase.opportunity}</p></div>
+      <div className="journey__cell frame"><h4>Touchpoints &amp; friction</h4><p>{phase.touchpoints}</p></div>
+      <div className="journey__cell frame"><h4>Actions</h4><p>{phase.actions}</p></div>
+      <div className="journey__cell frame"><h4>Thoughts &amp; needs</h4><p>{phase.thoughts}</p></div>
+      <div className="journey__cell frame"><h4>Opportunity</h4><p>{phase.opportunity}</p></div>
     </div>
   </div>
 }
