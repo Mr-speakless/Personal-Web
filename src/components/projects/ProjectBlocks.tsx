@@ -19,7 +19,6 @@ function FlipCardView({ card }: { card: FlipCard }) {
         <span className="flip-card__headline">{card.front}</span>
       </span>
       <span className="flip-card__face flip-card__back frame" aria-hidden={!flipped}>
-        {card.title && <span className="flip-card__title">{card.logo && <img src={card.logo} alt="" />}{card.title}</span>}
         {card.back.map((line, i) => <span className="flip-card__line" key={i}>{line.text}</span>)}
       </span>
     </span>

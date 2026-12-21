@@ -282,7 +282,7 @@ export const projects: Project[] = [
       { kind: 'paragraphs', text: ['An AI film project can have 70 to 90 shots, and a single shot often takes 10 to 20 attempts. Generating is only half of the work. The other half is keeping track of everything that was generated.'] },
       { kind: 'sub', text: '/User Interview' },
       { kind: 'paragraphs', text: ['To understand where the time goes, I interviewed three people I worked with: a production lead, a VFX freelancer, and an AI content creator. I also documented my own process from brief to final shot. Four problems kept coming back.'] },
-      { kind: 'flip', minHeight: 330, cards: [
+      { kind: 'flip', minHeight: 260, cards: [
         { mark: '01', front: 'Everything is scattered.', back: [{ text: 'Briefs live in Notion, feedback in Frame, files in local folders, and prompts inside each generation platform. No single place shows the whole shot.' }] },
         { mark: '02', front: 'Good results can’t be traced.', back: [{ text: 'Three prompts and three reference images make nine combinations. Once the best result is picked, it is often unclear which pair made it. The production lead estimated that about one in four shots had to be tested again.' }] },
         { mark: '03', front: 'AI needs the same briefing again and again.', back: [{ text: 'I spent two to three hours preparing files for each project. By my own estimate, about 70% of my instructions to AI only repeated what the project was and where things were.' }] },
@@ -295,7 +295,7 @@ export const projects: Project[] = [
       { kind: 'sub', text: '/Competitor Analysis' },
       { kind: 'paragraphs', text: ['I also compared five platforms: Kling AI, Dreamina, FLORA, Weave, and Runway. They are strong at generating and exploring, and most of them keep some form of history. But they organize work by canvas, session, or feed, while filmmakers think in shots.'] },
       // Source: M2 table (public/assets/scripty/m2-competitive-analysis.webp), condensed. The table calls the second platform “Seedance Canvas”; the intro text says “Dreamina”.
-      { kind: 'flip', variant: 'strip', minHeight: 300, cards: [
+      { kind: 'flip', variant: 'strip', minHeight: 240, cards: [
         { title: 'Kling AI', logo: `${scripty}/logos/kling.png`, front: 'No team shot owner, approval state, or handoff log.', back: [{ text: 'Strong storyboard controls and reusable characters, but generation history is not tied to shots, owners, or review decisions.' }] },
         { title: 'Dreamina', logo: `${scripty}/logos/dreamina.png`, front: 'Output-to-input provenance is unclear after generation.', back: [{ text: 'Images, video, and references share one canvas, but a result is not linked to the prompt, references, and settings that made it.' }] },
         { title: 'FLORA', logo: `${scripty}/logos/flora.png`, front: 'Dense canvas with weak traceability.', back: [{ text: 'Flexible node workflows and batch operations, but no shot filters or approvals, and comments are basic.' }] },
