@@ -8,5 +8,5 @@
   { "path": "/work/eureka", "title": "Eureka — Shuoyue Wu", "description": "Eureka, an AI-animated short film." },
   { "path": "/work/cape", "title": "CAPE — Shuoyue Wu", "description": "CAPE, an award-winning wearable product design for posture awareness." },
   { "path": "/work/eros-trilogy", "title": "Eros Trilogy — Shuoyue Wu", "description": "Eros Trilogy, an interactive installation and experimental film." },
-  { "path": "/work/scripty", "title": "Scripty — Shuoyue Wu", "description": "Scripty, a shot-based workspace for making AI short films, directed by you and operated by Claude." }
+  { "path": "/work/scripty", "title": "Scripty — Shuoyue Wu", "description": "Scripty is a shot-based workspace for making AI short films. Connect your AI agent through MCP to generate and organize takes." }
 ]

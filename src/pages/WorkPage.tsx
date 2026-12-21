@@ -4,7 +4,7 @@ import { Footer } from '../components/layout/Footer'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { DotField } from '../features/hero/DotField'
 import { LogoScene } from '../features/hero/LogoScene'
-import { projects } from '../content/projects'
+import { projectByPath } from '../content/projects'
 import { media } from '../content/media'
 
 const disciplines = [
@@ -13,6 +13,12 @@ const disciplines = [
   { number: '/ 003', title: 'Product Design', points: ['Hardware & Physical Computing: Arduino, microcontrollers, and sensor integration.', 'Prototyping, Circuit & Firmware Basics', '3D Modeling, 3D Printing', 'Game Engine and Rendering'], icon: media.work.imgSkillVi2 },
   { number: '/ 004', title: 'FineArt&Installation', points: ['AI Film', 'New Media Art', 'Interactive Installation'], icon: media.work.imgSkillVi3 },
 ]
+
+function ProjectRow({ slugs }: { slugs: string[] }) {
+  return <div className="work-cards__row">
+    {slugs.map((slug) => <ProjectCard key={slug} project={projectByPath.get(`/work/${slug}`)!} />)}
+  </div>
+}
 
 export function WorkPage() {
   const introRef = useRef<HTMLDivElement>(null)
@@ -38,13 +44,21 @@ export function WorkPage() {
       </section>
       <section className="work-section work-section--selected">
         <h2 className="visually-hidden">Selected Work</h2>
-        <div className="work-cards"><ProjectCard project={projects[0]} featured /><div className="work-cards__row"><ProjectCard project={projects[2]} /><ProjectCard project={projects[1]} /></div></div>
+        <div className="work-cards">
+          <ProjectCard project={projectByPath.get('/work/noe')!} featured />
+          <ProjectRow slugs={['eureka', 'scripty']} />
+          <ProjectCard project={projectByPath.get('/work/eros-trilogy')!} />
+        </div>
       </section>
       <section className="disciplines">
         <div className="disciplines__intro"><p>Continuously exploring and applying emerging AI tools to optimize creative workflows and deliver high-quality design solutions.</p><p>Throughout my studies and recent work experience, the following disciplines have emerged and evolved as key areas of focus.</p></div>
         <div className="disciplines__cards">{disciplines.map((discipline) => <article className="discipline-card frame" key={discipline.number}><div><span>{discipline.number}</span><h3>{discipline.title}</h3><ul>{discipline.points.map((point) => <li key={point}>{point}</li>)}</ul></div><img src={discipline.icon} alt="" /></article>)}</div>
       </section>
-      <section className="work-section work-section--more"><h2 className="section-label">More works</h2><div className="work-cards__row"><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /></div><div className="work-cards__row"><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /></div><div className="work-cards__row"><ProjectCard project={projects[7]} /></div></section>
+      <section className="work-section work-section--more">
+        <h2 className="section-label">More works</h2>
+        <ProjectRow slugs={['jingdong', 'cue']} />
+        <ProjectRow slugs={['covid19', 'cape']} />
+      </section>
     </main>
     <Footer />
   </>

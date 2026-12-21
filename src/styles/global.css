@@ -79,6 +79,7 @@ ul { padding-left: 1.2em; }
 .project-card { display: flex; flex-direction: column; height: clamp(280px, 32vw, 485px); min-width: 0; background: #000; color: #fff; text-decoration: none; }
 .project-card__image { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 0; overflow: hidden; transition: border-radius var(--transition); }
 .project-card__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--transition), transform var(--transition); }
+.work-cards > .project-card:not(.project-card--featured) .project-card__image img { object-fit: contain; }
 .project-card__image-default { opacity: 1; transform: translateY(0); }
 .project-card__image-hover { opacity: 0; transform: translateY(24px); }
 .project-card__label { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; height: 28px; padding: 0 10px; border-radius: 999px; overflow: hidden; background: #fff; color: #000; font-size: 20px; line-height: 28px; white-space: nowrap; }
@@ -179,13 +180,14 @@ ul { padding-left: 1.2em; }
 .project-page--scripty .story-media + .story-media { margin-top: 28px; }
 /* Flip cards (Scripty): black front and back; stroke + corner marks come from .frame; no radii. */
 .flip-row { display: flex; flex-wrap: wrap; gap: 28px; }
-.flip-card { flex: 1 1 480px; min-width: 0; height: var(--flip-height, 330px); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
+.flip-card { flex: 1 1 480px; min-width: 0; display: flex; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
 .flip-row--strip .flip-card { flex-basis: 190px; }
-.flip-card__inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform calc(var(--motion-ms, 350ms) * 1.6) var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1)); }
+/* Overlap both faces while letting the longer text determine the card height. */
+.flip-card__inner { display: flex; width: 100%; min-height: var(--flip-height, 330px); transform-style: preserve-3d; transition: transform calc(var(--motion-ms, 350ms) * 1.6) var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1)); }
 .flip-card--flipped .flip-card__inner { transform: rotateY(180deg); }
-.flip-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 20px; padding: 20px; background: #000; color: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.flip-card__face { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 20px; background: #000; color: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .flip-card__front { justify-content: space-between; }
-.flip-card__back { transform: rotateY(180deg); justify-content: center; background: #1c1c1c; font-size: 28px; line-height: 29.4px; }
+.flip-card__back { margin-left: -100%; transform: rotateY(180deg); justify-content: center; background: #1c1c1c; font-size: 28px; line-height: 29.4px; }
 .flip-card__mark { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: var(--stroke) solid var(--border); font-size: 18px; }
 .flip-card__headline { font-size: 28px; line-height: 29.4px; }
 .flip-card__title { font-size: 28px; line-height: 29.4px; }
@@ -199,7 +201,7 @@ ul { padding-left: 1.2em; }
 .flip-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .flip-card__inner { transition: none; } }
 .story-loop { background: #000; overflow: hidden; }
-.story-loop video, .story-loop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-loop video, .story-loop img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .story-row { display: flex; gap: 28px; }
 .story-row > .media-box, .story-row > .media-link { flex: 1 1 0; min-width: 0; }
 .story-columns { display: flex; align-items: flex-start; }
