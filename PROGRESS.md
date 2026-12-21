@@ -1,8 +1,8 @@
 # 最新交接快照
 
-更新时间（含时区）：2026-12-21 16:07 EST
+更新时间（含时区）：2026-12-21 16:08 EST
 
-当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `e58c271`，本轮替换 Scripty 首页默认图、悬停图和详情封面，远程 main 基线 `f36c50e`。
+当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `786b901`，本轮将 Scripty 图标改为 Product Design，远程 main 基线 `f36c50e`。
 
 当前目标与阶段：Scripty 接入、Work 重排和本地合并。用户明确只合并本地，不推送、不发布。
 
@@ -12,9 +12,9 @@
 
 进行中：无。未提交改动与用户原有文件：原素材未修改，Folio、Figma 未写入。
 
-已执行检查：本轮 1512px Chrome 验证两张封面解码、悬停透明度切换、点击进入详情页并加载新图。npm run typecheck、npm run lint、npm run build 通过，WorkPage 分包仍有体积警告。构建输出 `dist/work/scripty/index.html`。上轮 Chrome 本机预览 1512×900、390×900 验证首页顺序、点击及刷新、四段静音循环配置、桌面播放、窄屏减少动画暂停、键盘翻卡、旅程切换、树节点点击和 GitHub href。无页面横向溢出、脚本异常或本地资源 HTTP 错误。外部仓库可访问性未测。
+已执行检查：本轮 1512px Chrome 验证 Scripty 首页悬停卡片与详情规格区均加载 Product Design 的 imgSkillVi2.svg。此前已验证两张封面解码、悬停透明度切换、点击进入详情页并加载新图。npm run typecheck、npm run lint、npm run build 通过，WorkPage 分包仍有体积警告。构建输出 `dist/work/scripty/index.html`。上轮 Chrome 本机预览 1512×900、390×900 验证首页顺序、点击及刷新、四段静音循环配置、桌面播放、窄屏减少动画暂停、键盘翻卡、旅程切换、树节点点击和 GitHub href。无页面横向溢出、脚本异常或本地资源 HTTP 错误。外部仓库可访问性未测。
 
-已知问题 / 待用户确认：新版两张封面均为 728×486，详情放大清晰度待审，Scripty 暂用旧符号，Dreamina 命名待核对，agent 段按要求仅文字。
+已知问题 / 待用户确认：新版两张封面均为 728×486，详情放大清晰度待审，Dreamina 命名待核对，agent 段按要求仅文字。
 
 本地与发布状态：仅本地提交与合并，未推送开发分支或 main，未触发部署。
 
