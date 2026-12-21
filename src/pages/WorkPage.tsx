@@ -44,7 +44,7 @@ export function WorkPage() {
         <div className="disciplines__intro"><p>Continuously exploring and applying emerging AI tools to optimize creative workflows and deliver high-quality design solutions.</p><p>Throughout my studies and recent work experience, the following disciplines have emerged and evolved as key areas of focus.</p></div>
         <div className="disciplines__cards">{disciplines.map((discipline) => <article className="discipline-card frame" key={discipline.number}><div><span>{discipline.number}</span><h3>{discipline.title}</h3><ul>{discipline.points.map((point) => <li key={point}>{point}</li>)}</ul></div><img src={discipline.icon} alt="" /></article>)}</div>
       </section>
-      <section className="work-section work-section--more"><h2 className="section-label">More works</h2><div className="work-cards__row"><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /></div><div className="work-cards__row"><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /></div></section>
+      <section className="work-section work-section--more"><h2 className="section-label">More works</h2><div className="work-cards__row"><ProjectCard project={projects[3]} /><ProjectCard project={projects[4]} /></div><div className="work-cards__row"><ProjectCard project={projects[5]} /><ProjectCard project={projects[6]} /></div><div className="work-cards__row"><ProjectCard project={projects[7]} /></div></section>
     </main>
     <Footer />
   </>

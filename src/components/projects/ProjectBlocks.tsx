@@ -1,8 +1,30 @@
+import { useEffect, useRef } from 'react'
 import type { Block, MediaItem, RichText } from '../../content/projects'
 
 function Text({ text }: { text: RichText }) {
   if (typeof text === 'string') return <p>{text}</p>
   return <p>{text.before}<a href={text.href} target="_blank" rel="noreferrer">{text.label}</a>{text.after}</p>
+}
+
+/**
+ * Silent looping screen recording. Plays only while on screen; with prefers-reduced-motion it stays
+ * paused and shows controls. Without `src` it renders the poster image as a placeholder.
+ */
+function LoopVideo({ src, poster, ratio, title }: { src?: string; poster: string; ratio: number; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  useEffect(() => {
+    const video = ref.current
+    if (!video || reduced) return
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) void video.play().catch(() => {}); else video.pause() }, { threshold: 0.25 })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [reduced, src])
+  return <div className="story-media story-loop" style={{ aspectRatio: `${ratio}` }}>
+    {src
+      ? <video ref={ref} src={src} poster={poster} title={title} aria-label={title} muted loop playsInline preload="metadata" controls={reduced} />
+      : <img src={poster} alt={title} loading="lazy" />}
+  </div>
 }
 
 /** Cropped image box: the Figma frame ratio drives the box, the image covers it. */
@@ -28,6 +50,8 @@ export function ProjectBlocks({ blocks, projectTitle }: { blocks: Block[]; proje
         return <div className="story-media story-video" key={key}>
           <iframe src={`https://www.youtube-nocookie.com/embed/${block.id}${block.start ? `?start=${block.start}` : ''}`} title={block.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
         </div>
+      case 'loop':
+        return <LoopVideo key={key} src={block.src} poster={block.poster} ratio={block.ratio} title={block.title} />
       case 'embed':
         return <div className="story-media story-video" key={key} style={{ aspectRatio: `${block.ratio}` }}>
           <iframe src={block.src} title={block.title} loading="lazy" allowFullScreen />

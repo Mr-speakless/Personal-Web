@@ -7,5 +7,6 @@
   { "path": "/work/covid19", "title": "COVID19 Dashboard — Shuoyue Wu", "description": "A COVID19 data visualization dashboard developed with NYU faculty." },
   { "path": "/work/eureka", "title": "Eureka — Shuoyue Wu", "description": "Eureka, an AI-animated short film." },
   { "path": "/work/cape", "title": "CAPE — Shuoyue Wu", "description": "CAPE, an award-winning wearable product design for posture awareness." },
-  { "path": "/work/eros-trilogy", "title": "Eros Trilogy — Shuoyue Wu", "description": "Eros Trilogy, an interactive installation and experimental film." }
+  { "path": "/work/eros-trilogy", "title": "Eros Trilogy — Shuoyue Wu", "description": "Eros Trilogy, an interactive installation and experimental film." },
+  { "path": "/work/scripty", "title": "Scripty — Shuoyue Wu", "description": "Scripty, a shot-based workspace for making AI short films, directed by you and operated by Claude." }
 ]
