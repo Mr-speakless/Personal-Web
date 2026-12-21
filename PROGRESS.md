@@ -1,12 +1,12 @@
 # 最新交接快照
 
-更新时间（含时区）：2026-12-21 15:50 EST
+更新时间（含时区）：2026-12-21 16:01 EST
 
-当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，功能提交 `d9ed1bb`，远程 main 基线 `f36c50e`。
+当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `d9764c7`，本轮更新 Eros 半宽和高清录屏，远程 main 基线 `f36c50e`。
 
 当前目标与阶段：Scripty 接入、Work 重排和本地合并。用户明确只合并本地，不推送、不发布。
 
-已完成且已验证：Work 主区与 More works 各四项，Scripty 封面、四段录屏、MCP 文案、仓库链接、翻转卡及研究图。相关文件见 `src/pages/WorkPage.tsx`、`src/content/{projects,scriptyResearch}.ts`、`src/config/routes.json`、`src/features/scripty/scripty.css`、`src/styles/global.css` 和 `public/assets/scripty/`。
+已完成且已验证：Work 主区与 More works 各四项，Noë 以外桌面卡片均为半宽，Eros 靠左，Scripty 封面、四段 1754×1080、30 fps 录屏及首帧、MCP 文案、仓库链接、翻转卡及研究图。相关文件见 `src/pages/WorkPage.tsx`、`src/content/{projects,scriptyResearch}.ts`、`src/config/routes.json`、`src/features/scripty/scripty.css`、`src/styles/global.css` 和 `public/assets/scripty/`。
 
 已实现但待验证：新排版、卡片裁切、视频观感待用户审阅。About、Noë、CUE、JingDong、COVID19、Eureka、CAPE、Eros Trilogy 详情、共用导航和页脚均保留，本轮未逐页复验。小屏仅技术检查。
 
@@ -14,7 +14,7 @@
 
 已执行检查：npm run typecheck、npm run lint、npm run build 通过，WorkPage 分包仍有体积警告。构建输出 `dist/work/scripty/index.html`。Chrome 本机预览 1512×900、390×900 验证首页顺序、点击及刷新、四段静音循环配置、桌面播放、窄屏减少动画暂停、键盘翻卡、旅程切换、树节点点击和 GitHub href。无页面横向溢出、脚本异常或本地资源 HTTP 错误。外部仓库可访问性未测。
 
-已知问题 / 待用户确认：Scripty 暂用旧符号，Dreamina 命名待核对，agent 段按要求仅文字。
+已知问题 / 待用户确认：新版首页封面待提供，Scripty 暂用旧符号，Dreamina 命名待核对，agent 段按要求仅文字。
 
 本地与发布状态：仅本地提交与合并，未推送开发分支或 main，未触发部署。
 

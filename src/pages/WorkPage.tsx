@@ -47,7 +47,7 @@ export function WorkPage() {
         <div className="work-cards">
           <ProjectCard project={projectByPath.get('/work/noe')!} featured />
           <ProjectRow slugs={['eureka', 'scripty']} />
-          <ProjectCard project={projectByPath.get('/work/eros-trilogy')!} />
+          <ProjectRow slugs={['eros-trilogy']} />
         </div>
       </section>
       <section className="disciplines">

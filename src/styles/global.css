@@ -72,14 +72,12 @@ ul { padding-left: 1.2em; }
 .section-label { font-size: 44px; line-height: 46.2px; margin: 0 0 16px; }
 .work-cards, .work-cards__row { display: flex; gap: 16px; min-width: 0; }
 .work-cards { flex-direction: column; }
-.work-cards__row { margin-top: 16px; }
-.work-cards__row:first-of-type { margin-top: 0; }
-.work-cards__row > .project-card { flex: 1 1 50%; min-width: 0; }
+.work-section--more .work-cards__row + .work-cards__row { margin-top: 16px; }
+.work-cards__row > .project-card { flex: 0 0 calc((100% - 16px) / 2); min-width: 0; }
 /* JG / Project Card: 485px tall at 1512 (32vw). Default = full-bleed teaser; hover reveals 144px metadata. */
 .project-card { display: flex; flex-direction: column; height: clamp(280px, 32vw, 485px); min-width: 0; background: #000; color: #fff; text-decoration: none; }
 .project-card__image { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 0; overflow: hidden; transition: border-radius var(--transition); }
 .project-card__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--transition), transform var(--transition); }
-.work-cards > .project-card:not(.project-card--featured) .project-card__image img { object-fit: contain; }
 .project-card__image-default { opacity: 1; transform: translateY(0); }
 .project-card__image-hover { opacity: 0; transform: translateY(24px); }
 .project-card__label { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; height: 28px; padding: 0 10px; border-radius: 999px; overflow: hidden; background: #fff; color: #000; font-size: 20px; line-height: 28px; white-space: nowrap; }
@@ -273,6 +271,7 @@ ul { padding-left: 1.2em; }
   .section-label, .about-cv h2 { font-size: 36px; }
   .work-section { padding-bottom: 48px; }
   .work-cards__row { flex-direction: column; }
+  .work-cards__row > .project-card { flex: none; }
   .project-card { height: 250px; }
   .project-card__symbol { width: 94px; flex-basis: 94px; }
   .detail-row { gap: 6px; padding: 0 7px; }
