@@ -45,9 +45,8 @@ export function WorkPage() {
       <section className="work-section work-section--selected">
         <h2 className="visually-hidden">Selected Work</h2>
         <div className="work-cards">
-          <ProjectCard project={projectByPath.get('/work/noe')!} featured />
-          <ProjectRow slugs={['eureka', 'scripty']} />
-          <ProjectRow slugs={['eros-trilogy']} />
+          <ProjectRow slugs={['noe', 'scripty']} />
+          <ProjectRow slugs={['eureka', 'eros-trilogy']} />
         </div>
       </section>
       <section className="disciplines">

@@ -1,20 +1,20 @@
 # 最新交接快照
 
-更新时间（含时区）：2026-12-21 16:08 EST
+更新时间（含时区）：2026-12-21 16:09 EST
 
-当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `786b901`，本轮将 Scripty 图标改为 Product Design，远程 main 基线 `f36c50e`。
+当前分支 / 已核实的提交：本地 main 快进合并 codex/portfolio-implementation，上一版 `c4bbfc6`，本轮更新主区双列布局及 Scripty 详情封面，远程 main 基线 `f36c50e`。
 
 当前目标与阶段：Scripty 接入、Work 重排和本地合并。用户明确只合并本地，不推送、不发布。
 
-已完成且已验证：Work 主区与 More works 各四项，Noë 以外桌面卡片均为半宽，Eros 靠左，Scripty 封面、四段 1754×1080、30 fps 录屏及首帧、MCP 文案、仓库链接、翻转卡及研究图。相关文件见 `src/pages/WorkPage.tsx`、`src/content/{projects,scriptyResearch}.ts`、`src/config/routes.json`、`src/features/scripty/scripty.css`、`src/styles/global.css` 和 `public/assets/scripty/`。
+已完成且已验证：Work 主区与 More works 各四项，桌面主区第一行 Noë、Scripty，第二行 Eureka、Eros Trilogy，Scripty 封面、四段 1754×1080、30 fps 录屏及首帧、MCP 文案、仓库链接、翻转卡及研究图。相关文件见 `src/pages/WorkPage.tsx`、`src/content/{projects,scriptyResearch}.ts`、`src/config/routes.json`、`src/features/scripty/scripty.css`、`src/styles/global.css` 和 `public/assets/scripty/`。
 
 已实现但待验证：新排版、卡片裁切、视频观感待用户审阅。About、Noë、CUE、JingDong、COVID19、Eureka、CAPE、Eros Trilogy 详情、共用导航和页脚均保留，本轮未逐页复验。小屏仅技术检查。
 
 进行中：无。未提交改动与用户原有文件：原素材未修改，Folio、Figma 未写入。
 
-已执行检查：本轮 1512px Chrome 验证 Scripty 首页悬停卡片与详情规格区均加载 Product Design 的 imgSkillVi2.svg。此前已验证两张封面解码、悬停透明度切换、点击进入详情页并加载新图。npm run typecheck、npm run lint、npm run build 通过，WorkPage 分包仍有体积警告。构建输出 `dist/work/scripty/index.html`。上轮 Chrome 本机预览 1512×900、390×900 验证首页顺序、点击及刷新、四段静音循环配置、桌面播放、窄屏减少动画暂停、键盘翻卡、旅程切换、树节点点击和 GitHub href。无页面横向溢出、脚本异常或本地资源 HTTP 错误。外部仓库可访问性未测。
+已执行检查：Chrome 实测首页 1512px 双列各 728px，390px 单列 366px，八项顺序正确，无横向溢出。Scripty 首页保留两张 728×486 新图，点击进入详情加载 1631×1003 的 detail-cover.webp，构建文件与旧版哈希一致。npm run typecheck、npm run lint、npm run build 通过，WorkPage 分包仍有体积警告。构建输出 `dist/work/scripty/index.html`。上轮 Chrome 本机预览 1512×900、390×900 验证首页顺序、点击及刷新、四段静音循环配置、桌面播放、窄屏减少动画暂停、键盘翻卡、旅程切换、树节点点击和 GitHub href。无页面横向溢出、脚本异常或本地资源 HTTP 错误。外部仓库可访问性未测。
 
-已知问题 / 待用户确认：新版两张封面均为 728×486，详情放大清晰度待审，Dreamina 命名待核对，agent 段按要求仅文字。
+已知问题 / 待用户确认：Dreamina 命名待核对，agent 段按要求仅文字。
 
 本地与发布状态：仅本地提交与合并，未推送开发分支或 main，未触发部署。
 
