@@ -15,11 +15,11 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 会生成 `dist/`，包括九个清洁 URL 的 `index.html`、`404.html`、`sitemap.xml` 与各页元数据。预览根页通常是 `http://localhost:4173/`；详情页可直接打开并刷新，如 `/work/noe/`。
+`npm run build` 会生成 `dist/`，包括十个清洁 URL 的 `index.html`、`404.html`、`sitemap.xml` 与各页元数据。预览根页通常是 `http://localhost:4173/`；详情页可直接打开并刷新，如 `/work/noe/`。
 
 ## 页面与更新作品
 
-首版页面：Work（`/`）、About（`/about/`）、Noe、CUE、JingDong、COVID19、Eureka、CAPE、ErosTrilogy 七个详情页。路由见 `src/config/routes.json`，作品文字、媒体顺序、卡片与详情页映射见 `src/content/projects.ts`。添加作品时，先读 Figma 的新 frame、截图与 annotation，再新增项目数据、路由元信息与 Figma 素材；若需要新编排，可扩展 `StorySection` 或添加局部页面模块。无需 CMS。
+当前页面：Work（`/`）、About（`/about/`）、Noe、CUE、JingDong、COVID19、Eureka、CAPE、ErosTrilogy、Scripty 八个详情页。路由见 `src/config/routes.json`，作品文字、媒体顺序、卡片与详情页映射见 `src/content/projects.ts`。添加作品时，先读 Figma 的新 frame、截图与 annotation，再新增项目数据、路由元信息与 Figma 素材；若需要新编排，可扩展 `StorySection` 或添加局部页面模块。无需 CMS。
 
 Didact Gothic 由 `index.html` 中 Google Fonts 的 link 加载，正常体 400；字体不可用时以 sans-serif 回退。Figma 图像与 SVG 保存在 `public/assets/figma/`，映射在 `src/content/media.ts`；大位图已缩至最长边 2000px 并压缩为 JPEG。原始 `LOGO3D.obj` 保留在仓库根目录，运行副本在 `public/assets/3d/LOGO3D.obj`。动效与灯光的可调数值及单位见 `src/config/motion.ts`。
 
@@ -45,3 +45,7 @@ Didact Gothic 由 `index.html` 中 Google Fonts 的 link 加载，正常体 400�
 ## 方框与角块参数
 
 `src/config/frame.ts` 暴露 `strokePx`（描边宽）和 `cornerPx`（角块边长），启动时写入 CSS 变量 `--stroke` / `--corner`。所有方框用 `.frame`（描边 + 四角角块）；相邻方框用 `.cells` / `.stack` 让描边重叠一次，交界处的角块只出现一次；`.frame--subtle` 用灰色角块（页脚），`.frame--plain` 只描边不带角块（密集行组）。
+
+## Scripty
+
+本地运行后打开 `/work/scripty/`。首页分组在 `src/pages/WorkPage.tsx`，详情块在 `src/content/projects.ts`。录屏放在 `public/assets/scripty/`，每段配同名 MP4（H.264、无声、faststart）和 WebP 首帧，使用 16:10 播放框。修改后检查首页、详情页和减少动画模式。

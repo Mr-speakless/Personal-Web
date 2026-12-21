@@ -68,3 +68,10 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 - Figma 文案可能含原稿笔误，例如 `NewYork`、`BoB`、`Transsion.lnc`、`studies.The`、`word`；现按画板保留，修改前请用户确认。
 - 分享预览图尚未指定；已经有 title、description、canonical、Open Graph 文字元数据，`og:image` 待素材。
 - 组件页出现的旧模板链接 `jackygrob.com` 未进入新站。没有确定目标的旧模板链接未发布。
+
+## Scripty 与首页调整（2026-12-21）
+
+- 根据用户指示，首页主区为 Noë 独行、Eureka 与 Scripty 并排、Eros Trilogy 独行（完整显示图片）。More works 为 JingDong 与 CUE、COVID19 与 CAPE。具体行序待视觉确认。
+- `/work/scripty/` 沿用 Noë 详情模板。研究资料来自只读 AI PipeLine（KmqvmMg4kgEUyiUdw2iovP）的旅程图 1:453、竞品表 1:624、SiteMap V2 17:133，沿用已有精简数据，本轮未重新读取。竞品使用正文的 Dreamina，研究表的 Seedance Canvas 命名仍待核对。
+- 用户提供的 Scripty-Web/Cover.png 用于详情与首页，悬停显示 StoryBoard 首帧。StoryBoard、HistoryMap、Screening、ImageEditing 四份 GIF 转为本地 MP4 和 WebP 首帧，1170×720 原比例居中完整显示在 16:10 框中。旧占位图不再展示，符号暂沿用 imgSkillVi3。
+- 移除独立 Assets Library 展示段，保留产品结构中的该功能。Work with Your Agent 介绍 MCP，暂不放录屏。My Takeaway 末尾加入 Source Code 仓库链接。仅 Scripty 文案改用 agent，未改其他作品。
