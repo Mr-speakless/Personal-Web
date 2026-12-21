@@ -267,7 +267,7 @@ export const projects: Project[] = [
   {
     slug: 'scripty', path: '/work/scripty', title: 'Scripty', cardTitle: 'Scripty',
     cardType: 'Product Design, Desktop App, AIGC', cardSector: 'AI Filmmaking', cardDate: 'Dec / 2026',
-    cardImage: `${scripty}/cover.webp`, cardHover: `${scripty}/storyboard.webp`,
+    cardImage: `${scripty}/cover.webp`, cardHover: `${scripty}/cover-hover.webp`,
     cover: `${scripty}/cover.webp`, coverFit: 'contain', symbol: media.work.imgSkillVi3,
     intro: 'Scripty is a workspace for making AI short films. After working on several AI film projects, I turned the workflow I now trust the most into a product. The name comes from the script supervisor, the person on a film set who keeps track of every take.',
     specifications: [

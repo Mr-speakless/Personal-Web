@@ -73,7 +73,7 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 
 - 根据用户指示，首页主区为 Noë 独行、Eureka 与 Scripty 并排、Eros Trilogy 左侧半宽（右侧留空）。More works 为 JingDong 与 CUE、COVID19 与 CAPE。具体行序待视觉确认。
 - `/work/scripty/` 沿用 Noë 详情模板。研究资料来自只读 AI PipeLine（KmqvmMg4kgEUyiUdw2iovP）的旅程图 1:453、竞品表 1:624、SiteMap V2 17:133，沿用已有精简数据，本轮未重新读取。竞品使用正文的 Dreamina，研究表的 Seedance Canvas 命名仍待核对。
-- 用户提供的 Scripty-Web/Cover.png 用于详情与首页，悬停显示 StoryBoard 首帧。StoryBoard、HistoryMap、Screening、ImageEditing 四份 GIF 转为本地 MP4 和 WebP 首帧，1754×1080、30 fps 原比例居中完整显示在 16:10 框中。旧占位图不再展示，符号暂沿用 imgSkillVi3。
+- 用户提供的 Scripty-Web/Cover.png 用于详情与首页，悬停显示 Cover2.png 的镜头操作界面。两张均为 728×486，原尺寸无损转为 WebP。StoryBoard、HistoryMap、Screening、ImageEditing 四份 GIF 转为本地 MP4 和 WebP 首帧，1754×1080、30 fps 原比例居中完整显示在 16:10 框中。旧占位图不再展示，符号暂沿用 imgSkillVi3。
 - 移除独立 Assets Library 展示段，保留产品结构中的该功能。Work with Your Agent 介绍 MCP，暂不放录屏。My Takeaway 末尾加入 Source Code 仓库链接。仅 Scripty 文案改用 agent，未改其他作品。
 
 - 1512px 桌面实测双栏卡片宽 728px，默认图片区约 726×482，悬停约 726×339。首页封面建议 2160×1440，主体居中，另备 16:9 详情封面。手机端单列。
