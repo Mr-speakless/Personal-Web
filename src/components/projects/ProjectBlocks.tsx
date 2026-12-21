@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { JourneyMap } from '../../features/scripty/JourneyMap'
+import { SiteMap } from '../../features/scripty/SiteMap'
 import type { Block, FlipCard, MediaItem, RichText } from '../../content/projects'
 
 function Text({ text }: { text: RichText }) {
@@ -69,6 +71,10 @@ export function ProjectBlocks({ blocks, projectTitle }: { blocks: Block[]; proje
         </div>
       case 'flip':
         return <div className="story-media flip-row" key={key} style={{ ['--flip-height' as string]: `${block.minHeight ?? 400}px` }}>{block.cards.map((card, i) => <FlipCardView card={card} key={i} />)}</div>
+      case 'journey':
+        return <div className="story-media" key={key}><JourneyMap /></div>
+      case 'sitemap':
+        return <div className="story-media" key={key}><SiteMap /></div>
       case 'loop':
         return <LoopVideo key={key} src={block.src} poster={block.poster} ratio={block.ratio} title={block.title} />
       case 'embed':
