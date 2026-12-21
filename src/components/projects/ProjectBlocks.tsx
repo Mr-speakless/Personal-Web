@@ -1,9 +1,26 @@
-import { useEffect, useRef } from 'react'
-import type { Block, MediaItem, RichText } from '../../content/projects'
+import { useEffect, useRef, useState } from 'react'
+import type { Block, FlipCard, MediaItem, RichText } from '../../content/projects'
 
 function Text({ text }: { text: RichText }) {
   if (typeof text === 'string') return <p>{text}</p>
   return <p>{text.before}<a href={text.href} target="_blank" rel="noreferrer">{text.label}</a>{text.after}</p>
+}
+
+/** Click / Enter / Space flips the card; the hidden face is removed from the accessibility tree. */
+function FlipCardView({ card }: { card: FlipCard }) {
+  const [flipped, setFlipped] = useState(false)
+  return <button type="button" className={`flip-card ${flipped ? 'flip-card--flipped' : ''}`} aria-pressed={flipped} onClick={() => setFlipped((value) => !value)}>
+    <span className="flip-card__inner">
+      <span className="flip-card__face flip-card__front frame" aria-hidden={flipped}>
+        <span className="flip-card__mark">{card.icon ? <img src={card.icon} alt="" /> : card.mark}</span>
+        <span className="flip-card__headline">{card.front}</span>
+        <span className="flip-card__hint">Flip</span>
+      </span>
+      <span className="flip-card__face flip-card__back frame" aria-hidden={!flipped}>
+        {card.back.map((line, i) => <span className="flip-card__line" key={i}>{line.label && <span className="flip-card__label">{line.label}</span>}{line.text}</span>)}
+      </span>
+    </span>
+  </button>
 }
 
 /**
@@ -50,6 +67,8 @@ export function ProjectBlocks({ blocks, projectTitle }: { blocks: Block[]; proje
         return <div className="story-media story-video" key={key}>
           <iframe src={`https://www.youtube-nocookie.com/embed/${block.id}${block.start ? `?start=${block.start}` : ''}`} title={block.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
         </div>
+      case 'flip':
+        return <div className="story-media flip-row" key={key} style={{ ['--flip-height' as string]: `${block.minHeight ?? 400}px` }}>{block.cards.map((card, i) => <FlipCardView card={card} key={i} />)}</div>
       case 'loop':
         return <LoopVideo key={key} src={block.src} poster={block.poster} ratio={block.ratio} title={block.title} />
       case 'embed':
