@@ -170,21 +170,30 @@ ul { padding-left: 1.2em; }
 .story-media + .story-media { margin-top: 28px; }
 .story-video { aspect-ratio: 16 / 9; background: var(--border); }
 .story-video iframe { width: 100%; height: 100%; border: 0; }
-/* Flip cards (Scripty): black front and back; stroke + corner marks come from .frame; text uses the body spec (28px / 29.4px). */
-.flip-row { display: flex; flex-wrap: wrap; gap: 16px; }
-.flip-card { flex: 1 1 480px; min-width: 0; height: var(--flip-height, 400px); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
+/* Scripty rhythm: 28px between a text block and its media, 80px before each sub-section (/Title). */
+.story-sub { width: min(1200px, calc(100% - 2 * var(--page-padding))); margin: 80px auto 0; padding: 14px 0; font-size: 28px; line-height: 29.4px; }
+.story-sub h3 { margin: 0; font: inherit; }
+.story-heading + .story-sub { margin-top: 40px; }
+.story-sub + .story-paragraphs, .story-paragraphs + .story-paragraphs { margin-top: 0; }
+.project-page--scripty .story-paragraphs + .story-media, .project-page--scripty .story-media + .story-paragraphs { margin-top: 14px; }
+.project-page--scripty .story-media + .story-media { margin-top: 28px; }
+/* Flip cards (Scripty): black front and back; stroke + corner marks come from .frame; no radii. */
+.flip-row { display: flex; flex-wrap: wrap; gap: 28px; }
+.flip-card { flex: 1 1 480px; min-width: 0; height: var(--flip-height, 330px); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 1200px; }
+.flip-row--strip .flip-card { flex-basis: 190px; }
 .flip-card__inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform calc(var(--motion-ms, 350ms) * 1.6) var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1)); }
 .flip-card--flipped .flip-card__inner { transform: rotateY(180deg); }
-.flip-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
-.flip-card__front { justify-content: space-between; background: #000; color: #fff; }
-.flip-card__back { transform: rotateY(180deg); justify-content: center; background: #000; color: #fff; font-size: 28px; line-height: 29.4px; }
-.flip-card__mark { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: var(--stroke) solid var(--border); border-radius: 50%; font-size: 18px; }
-.flip-card__mark img { width: 60%; height: 60%; object-fit: contain; }
+.flip-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 20px; padding: 20px; background: #000; color: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.flip-card__front { justify-content: space-between; }
+.flip-card__back { transform: rotateY(180deg); justify-content: center; font-size: 28px; line-height: 29.4px; }
+.flip-card__mark { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: var(--stroke) solid var(--border); font-size: 18px; }
 .flip-card__headline { font-size: 28px; line-height: 29.4px; }
-.flip-card__hint { font-size: 12px; line-height: 16.8px; color: var(--subtle); text-transform: uppercase; letter-spacing: .08em; }
-.flip-card__line { display: block; }
+.flip-card__title { font-size: 28px; line-height: 29.4px; }
 .flip-card__line + .flip-card__line { margin-top: 18px; }
-.flip-card__label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 16.8px; color: var(--subtle); text-transform: uppercase; letter-spacing: .06em; }
+/* Competitor strips: five narrow columns, name printed in full, text at the 20/24 callout size. */
+.flip-row--strip .flip-card__face { justify-content: flex-start; gap: 16px; }
+.flip-row--strip .flip-card__headline, .flip-row--strip .flip-card__back { font-size: 20px; line-height: 24px; }
+.flip-row--strip .flip-card__title { padding-bottom: 12px; border-bottom: var(--stroke) solid var(--border); }
 .flip-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .flip-card__inner { transition: none; } }
 .story-loop { background: #000; overflow: hidden; }

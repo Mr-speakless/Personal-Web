@@ -14,12 +14,13 @@ function FlipCardView({ card }: { card: FlipCard }) {
   return <button type="button" className={`flip-card ${flipped ? 'flip-card--flipped' : ''}`} aria-pressed={flipped} onClick={() => setFlipped((value) => !value)}>
     <span className="flip-card__inner">
       <span className="flip-card__face flip-card__front frame" aria-hidden={flipped}>
-        <span className="flip-card__mark">{card.icon ? <img src={card.icon} alt="" /> : card.mark}</span>
+        {card.mark && <span className="flip-card__mark">{card.mark}</span>}
+        {card.title && <span className="flip-card__title">{card.title}</span>}
         <span className="flip-card__headline">{card.front}</span>
-        <span className="flip-card__hint">Flip</span>
       </span>
       <span className="flip-card__face flip-card__back frame" aria-hidden={!flipped}>
-        {card.back.map((line, i) => <span className="flip-card__line" key={i}>{line.label && <span className="flip-card__label">{line.label}</span>}{line.text}</span>)}
+        {card.title && <span className="flip-card__title">{card.title}</span>}
+        {card.back.map((line, i) => <span className="flip-card__line" key={i}>{line.text}</span>)}
       </span>
     </span>
   </button>
@@ -69,8 +70,10 @@ export function ProjectBlocks({ blocks, projectTitle }: { blocks: Block[]; proje
         return <div className="story-media story-video" key={key}>
           <iframe src={`https://www.youtube-nocookie.com/embed/${block.id}${block.start ? `?start=${block.start}` : ''}`} title={block.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
         </div>
+      case 'sub':
+        return <div className="story-sub" key={key}><h3>{block.text}</h3></div>
       case 'flip':
-        return <div className="story-media flip-row" key={key} style={{ ['--flip-height' as string]: `${block.minHeight ?? 400}px` }}>{block.cards.map((card, i) => <FlipCardView card={card} key={i} />)}</div>
+        return <div className={`story-media flip-row ${block.variant === 'strip' ? 'flip-row--strip' : ''}`} key={key} style={{ ['--flip-height' as string]: `${block.minHeight ?? 400}px` }}>{block.cards.map((card, i) => <FlipCardView card={card} key={i} />)}</div>
       case 'journey':
         return <div className="story-media" key={key}><JourneyMap /></div>
       case 'sitemap':
