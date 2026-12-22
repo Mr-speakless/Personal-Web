@@ -12,6 +12,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .lightbox-open { overflow: hidden; }
 .lightbox { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
 .lightbox[open] { display: flex; flex-direction: column; }
+.lightbox:focus-visible { outline: none; }
 .lightbox__bar { display: flex; align-items: center; gap: 16px; padding: max(8px, env(safe-area-inset-top)) 12px 8px 20px; font-size: 15px; }
 .lightbox__bar span { flex: 1; }
 .lightbox__bar a, .lightbox__bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--subtle); background: none; color: #fff; font: inherit; text-decoration: none; }
@@ -33,19 +34,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 @media (max-width: 640px) {
-  :root { --page-padding: 20px; }
+  /* Whole-pixel strokes: half-pixel lines drop out or misalign on phone screens. Overrides config/frame.ts. */
+  :root { --page-padding: 20px; --stroke: 1px !important; --border: #b0b0b0; }
+  .footer .frame { border-color: #bbb; }
   p, li, h1, h2, h3, dd { overflow-wrap: break-word; }
 
   /* ── Top bar: the desktop navigation in one framed row: logo, Work, About | name. ── */
-  .site-header { position: sticky; top: 8px; margin: 8px 12px 0; transition: transform var(--transition); }
-  .site-header--hidden { transform: translateY(calc(-100% - 12px)); }
+  .site-header { position: sticky; top: 0; margin: 0; padding: 8px 12px; transition: transform var(--transition); }
+  .site-header--hidden { transform: translateY(-100%); }
   .site-header .navigation { flex-wrap: nowrap; min-height: 52px; font-size: 14px; line-height: 18px; }
   .navigation__links { flex: 1 1 auto; gap: 4px; padding-left: 4px; }
   .site-header .navigation__logo { flex: none; width: 50px; height: 50px; padding: 10px; }
   .site-header .navigation__email { display: none; }
-  .site-header .navigation__name { flex: 0 0 auto; padding: 0 12px; }
+  .site-header .navigation__name { flex: 0 0 auto; margin-right: calc(-1 * var(--stroke)); padding: 0 12px; }
   .pill-link { height: 34px; padding: 0 11px; font-size: 16px; line-height: 20px; }
-  [aria-current='page'].pill-link { color: #000; background: #fff; }
 
   /* ── Work: intro, the desktop cells stacked ── */
   .work-hero { padding: 16px 12px 0; }
@@ -58,7 +60,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .work-hero__contact a:first-of-type { flex-basis: 100%; }
   .work-hero__stage { height: 280px; min-height: 0; margin-top: 8px; }
 
-  /* ── Work: project cards. No hover on a phone, so the desktop metadata strip is always open. ── */
+  /* ── Work: project cards. Image and name only; a tap goes straight to the project. ── */
   .work-section { padding: 16px 12px 48px; }
   .work-section--more { margin-top: 0; padding-top: 32px; }
   .section-label, .about-cv h2 { font-size: 26px; line-height: 31px; margin: 0 8px 16px; }
@@ -68,14 +70,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .project-card { height: auto; }
   .project-card .project-card__image { flex: none; aspect-ratio: 3 / 2; border-radius: 0; }
   .project-card .project-card__image-default { opacity: 1; transform: none; }
-  .project-card .project-card__image-hover { display: none; }
+  .project-card .project-card__image-hover, .project-card .project-card__details { display: none; }
   .project-card .project-card__label span { transform: none; }
   .project-card__label { font-size: 17px; }
-  .project-card .project-card__details { height: auto; opacity: 1; }
-  .detail-row { height: auto; min-height: 40px; gap: 8px; padding: 6px 10px; line-height: 16px; }
-  .detail-row > span:first-child { flex-basis: 44px; }
-  .detail-row > span:last-child { white-space: normal; }
-  .project-card__symbol { width: 88px; flex-basis: 88px; }
 
   /* ── Work: disciplines. Every card shares one grid: number + title | 56px icon, then the list. ── */
   .disciplines { padding: 40px 12px 48px; }
@@ -91,17 +88,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .discipline-card li::before { content: '•'; display: inline-block; width: 14px; text-indent: 0; }
   .discipline-card img { position: absolute; top: 16px; right: 16px; width: 56px; height: 56px; }
 
-  /* ── About: the desktop cells, one column then two ── */
-  .about-intro { padding: 32px var(--page-padding); }
+  /* ── About: intro cell, then the four cells sharing its lines: two full rows and one pair. ── */
+  .about-intro { margin: 8px 12px 0; padding: 24px 16px; }
   .about-intro h1 { width: 100%; font-size: 20px; line-height: 30px; }
-  .about-intro__portrait { display: block; width: 160px; height: 160px; margin: 32px auto 0; }
-  .about-columns { flex-wrap: wrap; margin: 0 12px 48px; min-height: 0; }
-  .about-columns > div { flex: 1 1 100%; min-width: 0; padding: 16px; font-size: 17px; line-height: 26px; }
-  .about-columns.cells > div { margin: calc(-1 * var(--stroke)) 0 0; }
-  .about-columns > div:nth-child(n+3) { flex: 1 1 50%; padding: 16px 10px; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
-  .about-columns.cells > div:nth-child(4) { margin-left: calc(-1 * var(--stroke)); }
-  .about-columns span { margin-bottom: 8px; font-size: 12px; line-height: 16px; }
-  .about-cv { padding: 32px 12px 48px; }
+  .about-intro__portrait { display: block; width: 160px; height: 160px; margin: 24px auto 0; }
+  .about-columns { flex-wrap: wrap; margin: 0 12px; min-height: 0; }
+  .about-columns > div { flex: 1 1 100%; min-width: 0; padding: 16px; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; }
+  .about-columns.cells > .frame { margin: calc(-1 * var(--stroke)) 0 0; }
+  .about-columns > div:nth-child(n+3) { flex: 1 1 50%; }
+  .about-columns.cells > .frame:nth-child(4) { margin-left: calc(-1 * var(--stroke)); }
+  .about-columns span { margin-bottom: 12px; font-size: 12px; line-height: 16px; color: #aaa; }
+  .about-cv { padding: 40px 12px 48px; border-top: 0; }
   .about-cv__rows > div { flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; font-size: 17px; line-height: 24px; }
   .about-cv > div > div span:first-child { width: auto; flex: none; font-size: 13px; color: #aaa; }
   .about-cv > div > div span:nth-child(2) { display: none; }
@@ -112,7 +109,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .footer { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
   .footer__contact { min-height: 0; padding: 24px 16px; font-size: 26px; line-height: 32px; }
   .footer__contact-secondary { margin-top: 20px; font-size: 17px; line-height: 26px; }
+  .footer__contact-secondary br { display: none; }
   .footer__contact a { display: inline-block; padding: 6px 0; overflow-wrap: anywhere; }
+  .footer__columns { margin-top: 0; }
+  .footer__columns.cells > .info-cell { margin: calc(-1 * var(--stroke)) 0 0 calc(-1 * var(--stroke)); }
+  .footer__columns.cells > .info-cell:nth-child(odd) { margin-left: 0; }
   .info-cell { flex: 1 1 50%; min-width: 0; min-height: 0; padding: 16px 14px; font-size: 15px; line-height: 22px; }
   .info-cell a { display: inline-flex; align-items: center; min-height: 32px; }
   .info-cell > span { margin-bottom: 8px; font-size: 12px; }
@@ -122,20 +123,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .project-cover { padding: 16px 0 0; }
   .project-cover__image { aspect-ratio: 4 / 3; }
   .project-cover h1 { max-width: 90%; padding: 10px var(--page-padding) 4px 16px; font-size: 26px; line-height: 30px; white-space: normal; }
-  .project-link { padding: 20px var(--page-padding) 0; font-size: 17px; line-height: 24px; }
+  .project-link { padding: 24px 0 0; font-size: 17px; line-height: 24px; }
   .project-link a { display: flex; justify-content: space-between; }
   .project-intro { padding: 20px var(--page-padding) 0; }
   .project-intro p { font-size: 20px; line-height: 30px; }
 
-  /* ── Specifications: the desktop ruled list at readable size, framed symbol beside the label ── */
+  /* ── Specifications: the desktop ruled list at readable size, the category symbol is left out ── */
   .project-specs { position: relative; display: block; margin: 32px var(--page-padding) 0; padding: 0; }
-  .project-specs__label { display: flex; align-items: flex-end; min-height: 64px; padding-bottom: 8px; }
+  .project-specs__label { display: block; padding-bottom: 12px; }
   .project-specs__details { display: block; min-height: 0; }
   .project-specs dl { display: block; }
   .project-specs dl > div { gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px; }
   .project-specs dt { width: 60px; flex-basis: 60px; }
   .project-specs dd { flex: 1; }
-  .project-specs__symbol { position: absolute; top: 0; right: 0; width: 56px; height: 56px; }
+  .project-specs__symbol { display: none; }
 
   /* ── Story: headings and text ── */
   .story-heading { padding-top: 48px; }
@@ -145,7 +146,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .story-paragraphs, .project-page--scripty .story-paragraphs + .story-media + .story-paragraphs { padding: 12px 0; font-size: 18px; line-height: 27px; }
   .story-paragraphs p + p { margin-top: 18px; }
   .story-note { padding: 12px 0; font-size: 20px; line-height: 29px; }
-  .project-specs + .story-paragraphs, .project-specs + .story-media { margin-top: 32px; }
+  .project-specs + .story-paragraphs, .project-specs + .story-media, .project-link + .story-paragraphs, .project-link + .story-media { margin-top: 32px; }
   .story-media { margin-top: 8px; }
   .story-media + .story-media, .project-page--scripty .story-media + .story-media { margin-top: 8px; }
   .story-paragraphs + .story-media, .project-page--scripty .story-paragraphs + .story-media { margin-top: 12px; }
@@ -170,11 +171,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .flip-card__title img { width: 22px; height: 22px; }
   .flip-row--strip .flip-card__headline, .flip-row--strip .flip-card__back { font-size: 15px; line-height: 21px; }
 
-  /* ── Journey map: six aligned columns (number · curve · score), then the selected step. ── */
+  /* ── Journey map: step numbers, the curve, then the selected step in words (no score row). ── */
   .journey__steps, .journey__moods { flex-wrap: nowrap; }
   .journey__step, .journey__mood { flex: 1 1 0; justify-content: center; align-items: center; min-height: 44px; padding: 8px 0; text-align: center; }
   .journey .journey__step, .journey .journey__mood { text-align: center; }
-  .journey__title, .journey__moodtext { display: none; }
+  .journey__title, .journey__moods { display: none; }
   .journey__number { font-size: 13px; color: #aaa; }
   .journey__step--active .journey__number { color: #fff; }
   .journey__curve { height: 88px; }
@@ -185,7 +186,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .journey__summary p { margin: 0; font-size: 15px; line-height: 22px; color: #bbb; }
   .journey__cell { min-width: 0; padding: 16px; }
   .journey__cell:nth-child(n) { margin: var(--row-bleed) 0 0; }
-  .journey__cell h4 { font-size: 13px; line-height: 18px; }
+  .journey__cell h4 { font-size: 13px; line-height: 18px; color: #aaa; }
   .journey__cell p { font-size: 15px; line-height: 23px; }
 
   /* ── Sitemap ── */

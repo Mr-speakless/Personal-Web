@@ -1,12 +1,15 @@
 import { SiteHeader } from '../components/layout/SiteHeader'
 import { Footer } from '../components/layout/Footer'
+import { PHONE, useMediaQuery } from '../hooks/useMediaQuery'
 import { media } from '../content/media'
 
 export function AboutPage() {
+  // Phones frame the intro so it joins the grid of cells below.
+  const phone = useMediaQuery(PHONE)
   return <div className="about-page">
     <SiteHeader />
     <main>
-      <section className="about-intro">
+      <section className={`about-intro ${phone ? 'frame' : ''}`}>
         <h1>Hi, I’m Shuoyue Wu , an idealistic AI designer, developer, and new media artist. My work spans Consumer Product, B2B Solutions, and design agency, where I develop AI workflows to address complex commercial challenges. As an artist, I explore the subtle connection between people and their environments, turning hidden stories into compelling narratives.<br />Welcome to my website!</h1>
         <img className="about-intro__portrait" src={media.about.imgEllipse74} alt="Portrait of Shuoyue Wu" />
       </section>

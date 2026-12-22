@@ -41,7 +41,8 @@ ul { padding-left: 1.2em; }
 .navigation__name, .navigation__email { flex: 0 1 368px; min-width: 0; display: flex; align-items: center; padding: 0 20px; white-space: nowrap; }
 .navigation__email { text-decoration: underline; text-underline-offset: 2px; }
 .pill-link { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 12px; border: 2px solid var(--border); border-radius: 999px; text-decoration: none; font-size: 28px; line-height: 29.4px; white-space: nowrap; transition: color var(--transition), background var(--transition); }
-.pill-link:hover, .pill-link:focus-visible { color: #000; background: #fff; }
+.pill-link:focus-visible { color: #000; background: #fff; }
+@media (hover: hover) { .pill-link:hover { color: #000; background: #fff; } }
 /* Floating Work navigation: the logo slot animates from 0 width / off-left to its natural width. */
 .navigation--floating .navigation__logo { width: 54px; transform: translateX(0); opacity: 1; transition: width var(--transition), padding var(--transition), transform var(--transition), opacity var(--transition); }
 .work-floating-nav:not(.work-floating-nav--visible) .navigation__logo { width: 0; padding-left: 0; padding-right: 0; transform: translateX(-70px); opacity: 0; }
@@ -101,7 +102,7 @@ ul { padding-left: 1.2em; }
    midline. `.frame--subtle` uses the grey mark. Adjacent frames overlap strokes with -var(--stroke)
    margins (see .cells / .stack) so shared edges are one line and shared corners one mark. */
 .frame { position: relative; border: var(--stroke) solid var(--border); }
-.frame::after { content: ''; position: absolute; inset: calc(var(--stroke) / 2 - var(--corner) / 2); pointer-events: none; z-index: 2;
+.frame::after { content: ''; position: absolute; inset: calc(-1 * (var(--stroke) + var(--corner)) / 2); pointer-events: none; z-index: 2;
   background: linear-gradient(var(--mark), var(--mark)) left top / var(--corner) var(--corner) no-repeat,
     linear-gradient(var(--mark), var(--mark)) right top / var(--corner) var(--corner) no-repeat,
     linear-gradient(var(--mark), var(--mark)) left bottom / var(--corner) var(--corner) no-repeat,
@@ -132,11 +133,11 @@ ul { padding-left: 1.2em; }
 .footer { background: var(--surface); color: #000; padding: 24px var(--page-padding); }
 .footer__contact { min-height: 624px; padding: 20px; font-size: 56px; line-height: 61.6px; }
 .footer__contact > div { max-width: 720px; }
-.footer__contact-secondary { color: var(--subtle); }
+.footer__contact-secondary { color: #000; }
 .footer__contact a { text-underline-offset: 4px; }
 .footer__columns { flex-wrap: wrap; margin-top: calc(-1 * var(--stroke)); }
 .info-cell { flex: 1 1 25%; min-width: 180px; min-height: 178px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; font-size: 20px; line-height: 24px; }
-.info-cell > span { color: var(--subtle); font-size: 12px; line-height: 16.8px; margin-bottom: 16px; }
+.info-cell > span { color: #595959; text-transform: uppercase; font-size: 12px; line-height: 16.8px; margin-bottom: 16px; }
 .info-cell a { text-underline-offset: 2px; }
 .project-cover { position: relative; padding: 40px 0; }
 .project-cover__image { aspect-ratio: 1068 / 601; overflow: hidden; }
@@ -233,11 +234,11 @@ ul { padding-left: 1.2em; }
 .about-intro__portrait { width: 298px; height: 298px; margin: 0 auto; border-radius: 50%; object-fit: cover; object-position: 50% 17%; }
 .about-columns { flex-wrap: wrap; margin: 0 var(--page-padding) 120px; min-height: 370px; }
 .about-columns > div { flex: 1 1 25%; min-width: 200px; padding: 18px; font-size: 20px; line-height: 1.2; }
-.about-columns span { display: block; margin-bottom: 25px; font-size: 12px; }
+.about-columns span { display: block; text-transform: uppercase; margin-bottom: 25px; font-size: 12px; }
 /* Live-site call to action above a project intro (COVID19). */
-.project-link { padding: 0 var(--page-padding) 20px; font-size: 28px; line-height: 29.4px; }
+.project-link { width: min(1200px, calc(100% - 2 * var(--page-padding))); margin: 0 auto; padding: 0 0 40px; text-align: center; font-size: 28px; line-height: 29.4px; }
 .project-link a { display: inline-flex; gap: 12px; padding: 12px 20px; text-decoration: none; transition: color var(--transition), background var(--transition); }
-.project-link a:hover { color: #000; background: #fff; }
+@media (hover: hover) { .project-link a:hover { color: #000; background: #fff; } }
 .about-cv { padding: 20px var(--page-padding) 80px; border-top: 1px solid var(--border); }
 .about-cv h2 { font-size: 56px; margin-bottom: 80px; }
 /* Dense row group: one framed wrapper with marks, rows only separated by rules. */

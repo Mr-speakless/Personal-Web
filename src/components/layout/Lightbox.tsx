@@ -40,6 +40,8 @@ export function Lightbox() {
     if (!open) return
     const node = dialog.current!
     node.showModal()
+    // Focus the viewer itself so no button looks pre-selected.
+    node.focus()
     track.current!.scrollTo({ left: start.current * track.current!.clientWidth, behavior: 'instant' })
     document.documentElement.classList.add('lightbox-open')
     history.pushState({ lightbox: true }, '')
@@ -55,10 +57,10 @@ export function Lightbox() {
   if (!open) return null
   const dismiss = () => history.back()
   const slide = slides[index]
-  return <dialog ref={dialog} className="lightbox" aria-label="Image viewer" onCancel={(event) => { event.preventDefault(); dismiss() }}>
+  return <dialog ref={dialog} className="lightbox" tabIndex={-1} aria-label="Image viewer" onCancel={(event) => { event.preventDefault(); dismiss() }}>
     <div className="lightbox__bar">
       <span>{index + 1} / {slides.length}</span>
-      {slide?.href && <a href={slide.href} target="_blank" rel="noreferrer">Open link ↗</a>}
+      {slide?.href && <a href={slide.href} target="_blank" rel="noreferrer">Open link {'↗\uFE0E'}</a>}
       <button type="button" onClick={dismiss}>Close</button>
     </div>
     <div ref={track} className={`lightbox__track ${zoomed ? 'lightbox__track--zoomed' : ''}`} onScroll={(event) => {
