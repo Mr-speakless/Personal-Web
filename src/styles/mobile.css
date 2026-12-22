@@ -243,3 +243,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .navigation__links { justify-content: flex-end; }
   .site-header .navigation__logo { margin-right: auto; }
 }
+
+/* Landscape phones and small tablets: the 28px desktop bar is wider than the screen, so step it down. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .navigation { font-size: 17px; line-height: 22px; }
+  .navigation__name, .navigation__email { flex: 0 1 auto; padding: 0 14px; }
+  .navigation__links { flex: 1 1 0; }
+  .site-header .pill-link, .work-floating-nav .pill-link { height: 36px; font-size: 18px; line-height: 22px; }
+  .cape__award-certificate { flex: none; width: 38%; min-width: 0; }
+}
