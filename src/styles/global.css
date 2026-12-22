@@ -234,6 +234,10 @@ ul { padding-left: 1.2em; }
 .about-columns { flex-wrap: wrap; margin: 0 var(--page-padding) 120px; min-height: 370px; }
 .about-columns > div { flex: 1 1 25%; min-width: 200px; padding: 18px; font-size: 20px; line-height: 1.2; }
 .about-columns span { display: block; margin-bottom: 25px; font-size: 12px; }
+/* Live-site call to action above a project intro (COVID19). */
+.project-link { padding: 0 var(--page-padding) 20px; font-size: 28px; line-height: 29.4px; }
+.project-link a { display: inline-flex; gap: 12px; padding: 12px 20px; text-decoration: none; transition: color var(--transition), background var(--transition); }
+.project-link a:hover { color: #000; background: #fff; }
 .about-cv { padding: 20px var(--page-padding) 80px; border-top: 1px solid var(--border); }
 .about-cv h2 { font-size: 56px; margin-bottom: 80px; }
 /* Dense row group: one framed wrapper with marks, rows only separated by rules. */
@@ -250,69 +254,6 @@ ul { padding-left: 1.2em; }
   .disciplines__intro { width: 90%; }
   .navigation__links { flex-basis: 45%; }
   .navigation__name, .navigation__email { flex-basis: 27.5%; }
-}
-@media (max-width: 640px) {
-  :root { --page-padding: 12px; }
-  .site-header { top: 12px; margin-top: 12px; }
-  .navigation { flex-wrap: wrap; font-size: 13px; }
-  .navigation__links { flex-basis: 100%; }
-  .navigation__name, .navigation__email { padding: 8px; }
-  .pill-link { height: 34px; font-size: 20px; line-height: 24px; }
-  .work-floating-nav { top: 12px; }
-  .work-hero { padding-top: 12px; }
-  .work-hero__intro > p, .work-hero__contact { flex-basis: 100%; padding: 12px; font-size: 20px; }
-  /* Stacked cells: each overlaps the previous one's bottom stroke and the outer side strokes. */
-  .work-hero__intro > .frame { margin: calc(-1 * var(--stroke)) calc(-1 * var(--stroke)) 0; }
-  .work-hero__intro > .frame:last-child { margin-bottom: calc(-1 * var(--stroke)); }
-  .navigation > .frame { margin: calc(-1 * var(--stroke)) calc(-1 * var(--stroke)) 0 !important; }
-  .navigation > .frame:last-child { margin-bottom: calc(-1 * var(--stroke)) !important; }
-  .navigation__name, .navigation__email { flex-basis: 100%; }
-  .work-hero__stage { height: 340px; min-height: 0; }
-  .section-label, .about-cv h2 { font-size: 36px; }
-  .work-section { padding-bottom: 48px; }
-  .work-cards__row { flex-direction: column; }
-  .work-cards__row > .project-card { flex: none; }
-  .project-card { height: 250px; }
-  .project-card__symbol { width: 94px; flex-basis: 94px; }
-  .detail-row { gap: 6px; padding: 0 7px; }
-  .detail-row > span:first-child { flex-basis: 42px; }
-  .disciplines { padding-bottom: 48px; }
-  .disciplines__intro { width: 100%; font-size: 28px; }
-  .disciplines__cards { padding-top: 50px; }
-  .discipline-card { min-width: 0; flex-basis: 100%; }
-  .footer__contact { min-height: 380px; font-size: 34px; }
-  .info-cell { flex-basis: 50%; min-width: 0; font-size: 16px; }
-  .project-cover { padding: 20px 0; }
-  .project-cover__image { aspect-ratio: 4 / 3; }
-  .project-cover h1 { padding: 12px 20px; font-size: 34px; line-height: 1.1; white-space: normal; max-width: 90%; }
-  .project-intro p { font-size: 28px; line-height: 1.1; }
-  .project-specs { padding: 60px 12px 30px; flex-direction: column; align-items: stretch; gap: 16px; }
-  .project-specs__label { flex-basis: auto; }
-  .project-specs__details { flex-wrap: wrap; }
-  .project-specs__symbol { flex-basis: 88px; width: 88px; height: 88px; }
-  .project-specs dt { width: 56px; flex-basis: 56px; }
-  .story-heading { padding-top: 24px; }
-  .story-heading h2 { padding: 16px 12px; font-size: 34px; line-height: 1.1; }
-  .story-paragraphs { font-size: 20px; line-height: 1.25; }
-  .story-paragraphs p + p { margin-top: 16px; }
-  .story-note { font-size: 24px; line-height: 1.15; }
-  .story-media + .story-media { margin-top: 12px; }
-  .story-row { flex-wrap: wrap; gap: 12px; }
-  .story-row > .media-box, .story-row > .media-link { flex-basis: calc(50% - 6px); }
-  .story-columns { flex-wrap: wrap; gap: 12px !important; }
-  .story-columns .story-column { flex: 1 1 calc(50% - 6px) !important; gap: 12px !important; }
-  .project-page main { padding-bottom: 40px; }
-  .cape__research h3 { font-size: 28px; line-height: 1.1; }
-  .cape__award { flex-wrap: wrap; }
-  .cape__award-certificate { width: 100%; }
-  .about-intro { padding: 40px 12px; }
-  .about-intro h1 { width: 100%; font-size: 28px; }
-  .about-intro__portrait { width: 180px; height: 180px; margin-top: 24px; }
-  .about-columns { margin: 0 12px 50px; }
-  .about-columns > div { flex-basis: 100%; }
-  .about-cv > div > div { flex-wrap: wrap; gap: 8px; }
-  .about-cv > div > div span:first-child { flex-basis: 90px; }
-  .about-cv > div > div span:nth-child(3) { flex-basis: calc(100% - 120px); width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

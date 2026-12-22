@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { JourneyMap } from '../../features/scripty/JourneyMap'
 import { SiteMap } from '../../features/scripty/SiteMap'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import type { Block, FlipCard, MediaItem, RichText } from '../../content/projects'
 
 function Text({ text }: { text: RichText }) {
@@ -32,6 +33,8 @@ function FlipCardView({ card }: { card: FlipCard }) {
 function LoopVideo({ src, poster, ratio, title }: { src?: string; poster: string; ratio: number; title: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Touch screens get native controls so the small recording can be opened full screen.
+  const touch = useMediaQuery('(pointer: coarse)')
   useEffect(() => {
     const video = ref.current
     if (!video || reduced) return
@@ -41,7 +44,7 @@ function LoopVideo({ src, poster, ratio, title }: { src?: string; poster: string
   }, [reduced, src])
   return <div className="story-media story-loop" style={{ aspectRatio: `${ratio}` }}>
     {src
-      ? <video ref={ref} src={src} poster={poster} title={title} aria-label={title} muted loop playsInline preload="metadata" controls={reduced} />
+      ? <video ref={ref} src={src} poster={poster} title={title} aria-label={title} muted loop playsInline preload="metadata" controls={reduced || touch} />
       : <img src={poster} alt={title} loading="lazy" />}
   </div>
 }

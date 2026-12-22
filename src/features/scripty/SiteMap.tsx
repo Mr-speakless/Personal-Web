@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PHONE } from '../../hooks/useMediaQuery'
 import { siteMap, type SiteNode } from '../../content/scriptyResearch'
 import './scripty.css'
 
@@ -10,7 +11,7 @@ function collect(node: SiteNode, path: string, level: number, max: number, out: 
   out.add(path)
   node.children!.forEach((child, i) => collect(child, `${path}.${i}`, level + 1, max, out))
 }
-const initiallyOpen = () => { const out = new Set<string>(); collect(siteMap, '0', 0, 3, out); return out }
+const initiallyOpen = () => { const out = new Set<string>(); collect(siteMap, '0', 0, window.matchMedia(PHONE).matches ? 2 : 3, out); return out }
 
 function Branch({ node, path, open, toggle }: { node: SiteNode; path: string; open: Set<string>; toggle: (path: string) => void }) {
   const expandable = hasChildren(node)

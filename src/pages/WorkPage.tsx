@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Navigation } from '../components/layout/Navigation'
+import { SiteHeader } from '../components/layout/SiteHeader'
+import { PHONE, useMediaQuery } from '../hooks/useMediaQuery'
 import { Footer } from '../components/layout/Footer'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { DotField } from '../features/hero/DotField'
@@ -23,6 +25,8 @@ function ProjectRow({ slugs }: { slugs: string[] }) {
 export function WorkPage() {
   const introRef = useRef<HTMLDivElement>(null)
   const [floating, setFloating] = useState(false)
+  // Phones get the same slim bar as every other page instead of the floating desktop navigation.
+  const phone = useMediaQuery(PHONE)
   useEffect(() => {
     const element = introRef.current
     if (!element) return
@@ -31,7 +35,9 @@ export function WorkPage() {
     return () => observer.disconnect()
   }, [])
   return <>
-    <div className={`work-floating-nav ${floating ? 'work-floating-nav--visible' : ''}`} inert={!floating} aria-hidden={!floating}><Navigation floating /></div>
+    {phone
+      ? <SiteHeader />
+      : <div className={`work-floating-nav ${floating ? 'work-floating-nav--visible' : ''}`} inert={!floating} aria-hidden={!floating}><Navigation floating /></div>}
     <main>
       <h1 className="visually-hidden">Selected work by Shuoyue Wu</h1>
       <section className="work-hero">
@@ -51,7 +57,7 @@ export function WorkPage() {
       </section>
       <section className="disciplines">
         <div className="disciplines__intro"><p>Continuously exploring and applying emerging AI tools to optimize creative workflows and deliver high-quality design solutions.</p><p>Throughout my studies and recent work experience, the following disciplines have emerged and evolved as key areas of focus.</p></div>
-        <div className="disciplines__cards">{disciplines.map((discipline) => <article className="discipline-card frame" key={discipline.number}><div><span>{discipline.number}</span><h3>{discipline.title}</h3><ul>{discipline.points.map((point) => <li key={point}>{point}</li>)}</ul></div><img src={discipline.icon} alt="" /></article>)}</div>
+        <div className="disciplines__cards">{disciplines.map((discipline) => <article className="discipline-card frame" key={discipline.number}><div><span>{discipline.number}</span><h3>{discipline.title.split('&').map((part, i) => i ? <Fragment key={i}>&amp;<wbr />{part}</Fragment> : part)}</h3><ul>{discipline.points.map((point) => <li key={point}>{point}</li>)}</ul></div><img src={discipline.icon} alt="" /></article>)}</div>
       </section>
       <section className="work-section work-section--more">
         <h2 className="section-label">More works</h2>

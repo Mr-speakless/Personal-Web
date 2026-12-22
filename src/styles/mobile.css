@@ -1,0 +1,245 @@
+/*
+ * Phone layout (≤640px). Loaded after global.css; desktop is untouched.
+ *
+ * Same design language as desktop (hairline frames, corner marks, pill labels, ruled headings);
+ * only the type scale, leading, spacing and navigation are tuned for reading on a phone.
+ *   display 26/30 · title 26/31 · section 20/26 · lede 20/29 · body 18/27 · callout 15/22 · meta 13/18
+ *   space   8 · 12 · 16 · 24 · 32 · 48        gutter 20 (text) · 12 (framed blocks)
+ * Leading follows Butterick's Practical Typography; the size steps follow the GOV.UK small-screen scale.
+ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Lightbox (touch screens, see components/layout/Lightbox.tsx). */
+.lightbox-open { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
+.lightbox[open] { display: flex; flex-direction: column; }
+.lightbox__bar { display: flex; align-items: center; gap: 16px; padding: max(8px, env(safe-area-inset-top)) 12px 8px 20px; font-size: 15px; }
+.lightbox__bar span { flex: 1; }
+.lightbox__bar a, .lightbox__bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--subtle); background: none; color: #fff; font: inherit; text-decoration: none; }
+.lightbox__track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.lightbox__track--zoomed { overflow-x: hidden; }
+.lightbox__slide { flex: 0 0 100%; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; scroll-snap-stop: always; }
+.lightbox__slide img { width: 100%; height: 100%; object-fit: contain; }
+.lightbox__slide--zoomed { display: block; overflow: auto; overscroll-behavior: contain; }
+.lightbox__slide--zoomed img { width: 300%; max-width: none; height: auto; min-height: 100%; }
+.lightbox__hint { padding: 12px 20px max(16px, env(safe-area-inset-bottom)); font-size: 13px; text-align: center; color: #999; }
+
+/* No hover on touch screens: cards must not get stuck in their hover state after a tap. */
+@media (hover: none) {
+  .project-card:is(:hover, :focus-visible) .project-card__image { border-radius: 0; }
+  .project-card:is(:hover, :focus-visible) .project-card__image-default { opacity: 1; transform: none; }
+  .project-card:is(:hover, :focus-visible) .project-card__image-hover { opacity: 0; }
+  .project-card:is(:hover, :focus-visible) .project-card__label span { transform: none; }
+  .project-card:is(:hover, :focus-visible) .project-card__details { height: var(--stroke); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --page-padding: 20px; }
+  p, li, h1, h2, h3, dd { overflow-wrap: break-word; }
+
+  /* ── Top bar: the desktop navigation in one framed row: logo, Work, About | name. ── */
+  .site-header { position: sticky; top: 8px; margin: 8px 12px 0; transition: transform var(--transition); }
+  .site-header--hidden { transform: translateY(calc(-100% - 12px)); }
+  .site-header .navigation { flex-wrap: nowrap; min-height: 52px; font-size: 14px; line-height: 18px; }
+  .navigation__links { flex: 1 1 auto; gap: 4px; padding-left: 4px; }
+  .site-header .navigation__logo { flex: none; width: 50px; height: 50px; padding: 10px; }
+  .site-header .navigation__email { display: none; }
+  .site-header .navigation__name { flex: 0 0 auto; padding: 0 12px; }
+  .pill-link { height: 34px; padding: 0 11px; font-size: 16px; line-height: 20px; }
+  [aria-current='page'].pill-link { color: #000; background: #fff; }
+
+  /* ── Work: intro, the desktop cells stacked ── */
+  .work-hero { padding: 16px 12px 0; }
+  .work-hero__intro { display: flex; flex-direction: column; min-height: 0; }
+  .work-hero__nav { display: none; }
+  .work-hero__intro > p, .work-hero__intro > .work-hero__contact { flex: none; margin: calc(-1 * var(--stroke)) calc(-1 * var(--stroke)) 0; padding: 16px; font-size: 18px; line-height: 26px; }
+  .work-hero__intro > .work-hero__contact { flex-direction: row; flex-wrap: wrap; gap: 0 20px; margin-bottom: calc(-1 * var(--stroke)); padding-block: 8px; font-size: 15px; line-height: 22px; }
+  .work-hero__contact p { display: none; }
+  .work-hero__contact a { display: inline-flex; align-items: center; min-height: 40px; }
+  .work-hero__contact a:first-of-type { flex-basis: 100%; }
+  .work-hero__stage { height: 280px; min-height: 0; margin-top: 8px; }
+
+  /* ── Work: project cards. No hover on a phone, so the desktop metadata strip is always open. ── */
+  .work-section { padding: 16px 12px 48px; }
+  .work-section--more { margin-top: 0; padding-top: 32px; }
+  .section-label, .about-cv h2 { font-size: 26px; line-height: 31px; margin: 0 8px 16px; }
+  .work-cards, .work-cards__row { flex-direction: column; gap: 16px; }
+  .work-section--more .work-cards__row + .work-cards__row { margin-top: 16px; }
+  .work-cards__row > .project-card { flex: none; }
+  .project-card { height: auto; }
+  .project-card .project-card__image { flex: none; aspect-ratio: 3 / 2; border-radius: 0; }
+  .project-card .project-card__image-default { opacity: 1; transform: none; }
+  .project-card .project-card__image-hover { display: none; }
+  .project-card .project-card__label span { transform: none; }
+  .project-card__label { font-size: 17px; }
+  .project-card .project-card__details { height: auto; opacity: 1; }
+  .detail-row { height: auto; min-height: 40px; gap: 8px; padding: 6px 10px; line-height: 16px; }
+  .detail-row > span:first-child { flex-basis: 44px; }
+  .detail-row > span:last-child { white-space: normal; }
+  .project-card__symbol { width: 88px; flex-basis: 88px; }
+
+  /* ── Work: disciplines. Every card shares one grid: number + title | 56px icon, then the list. ── */
+  .disciplines { padding: 40px 12px 48px; }
+  .disciplines__intro { width: 100%; padding: 0 8px; font-size: 20px; line-height: 29px; }
+  .disciplines__intro p + p { margin-top: 16px; }
+  .disciplines__cards { flex-direction: column; gap: 12px; padding-top: 32px; }
+  .discipline-card { display: block; flex: none; min-width: 0; min-height: 0; padding: 16px; }
+  .discipline-card > div > span { display: block; font-size: 13px; line-height: 18px; color: #aaa; }
+  .discipline-card h3 { display: flex; flex-direction: column; justify-content: center; min-height: 52px; margin: 4px 0 12px; padding-right: 68px; font-size: 22px; line-height: 26px; }
+  .discipline-card ul { font-size: 15px; line-height: 22px; }
+  .discipline-card li { padding-left: 14px; text-indent: -14px; }
+  .discipline-card li + li { margin-top: 8px; }
+  .discipline-card li::before { content: '•'; display: inline-block; width: 14px; text-indent: 0; }
+  .discipline-card img { position: absolute; top: 16px; right: 16px; width: 56px; height: 56px; }
+
+  /* ── About: the desktop cells, one column then two ── */
+  .about-intro { padding: 32px var(--page-padding); }
+  .about-intro h1 { width: 100%; font-size: 20px; line-height: 30px; }
+  .about-intro__portrait { display: block; width: 160px; height: 160px; margin: 32px auto 0; }
+  .about-columns { flex-wrap: wrap; margin: 0 12px 48px; min-height: 0; }
+  .about-columns > div { flex: 1 1 100%; min-width: 0; padding: 16px; font-size: 17px; line-height: 26px; }
+  .about-columns.cells > div { margin: calc(-1 * var(--stroke)) 0 0; }
+  .about-columns > div:nth-child(n+3) { flex: 1 1 50%; padding: 16px 10px; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+  .about-columns.cells > div:nth-child(4) { margin-left: calc(-1 * var(--stroke)); }
+  .about-columns span { margin-bottom: 8px; font-size: 12px; line-height: 16px; }
+  .about-cv { padding: 32px 12px 48px; }
+  .about-cv__rows > div { flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; font-size: 17px; line-height: 24px; }
+  .about-cv > div > div span:first-child { width: auto; flex: none; font-size: 13px; color: #aaa; }
+  .about-cv > div > div span:nth-child(2) { display: none; }
+  .about-cv > div > div span:nth-child(3) { width: auto; flex: none; }
+  .about-cv > div > div span:nth-child(4) { font-size: 14px; line-height: 21px; color: #bbb; }
+
+  /* ── Footer: same framed cells, smaller type ── */
+  .footer { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .footer__contact { min-height: 0; padding: 24px 16px; font-size: 26px; line-height: 32px; }
+  .footer__contact-secondary { margin-top: 20px; font-size: 17px; line-height: 26px; }
+  .footer__contact a { display: inline-block; padding: 6px 0; overflow-wrap: anywhere; }
+  .info-cell { flex: 1 1 50%; min-width: 0; min-height: 0; padding: 16px 14px; font-size: 15px; line-height: 22px; }
+  .info-cell a { display: inline-flex; align-items: center; min-height: 32px; }
+  .info-cell > span { margin-bottom: 8px; font-size: 12px; }
+
+  /* ── Project header: cover with the black title tab, as on desktop ── */
+  .project-page main { padding-bottom: 48px; }
+  .project-cover { padding: 16px 0 0; }
+  .project-cover__image { aspect-ratio: 4 / 3; }
+  .project-cover h1 { max-width: 90%; padding: 10px var(--page-padding) 4px 16px; font-size: 26px; line-height: 30px; white-space: normal; }
+  .project-link { padding: 20px var(--page-padding) 0; font-size: 17px; line-height: 24px; }
+  .project-link a { display: flex; justify-content: space-between; }
+  .project-intro { padding: 20px var(--page-padding) 0; }
+  .project-intro p { font-size: 20px; line-height: 30px; }
+
+  /* ── Specifications: the desktop ruled list at readable size, framed symbol beside the label ── */
+  .project-specs { position: relative; display: block; margin: 32px var(--page-padding) 0; padding: 0; }
+  .project-specs__label { display: flex; align-items: flex-end; min-height: 64px; padding-bottom: 8px; }
+  .project-specs__details { display: block; min-height: 0; }
+  .project-specs dl { display: block; }
+  .project-specs dl > div { gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px; }
+  .project-specs dt { width: 60px; flex-basis: 60px; }
+  .project-specs dd { flex: 1; }
+  .project-specs__symbol { position: absolute; top: 0; right: 0; width: 56px; height: 56px; }
+
+  /* ── Story: headings and text ── */
+  .story-heading { padding-top: 48px; }
+  .story-heading h2 { padding: 20px var(--page-padding) 8px; font-size: 26px; line-height: 31px; }
+  .story-sub { margin-top: 32px; padding: 0; font-size: 20px; line-height: 26px; }
+  .story-heading + .story-sub { margin-top: 16px; }
+  .story-paragraphs, .project-page--scripty .story-paragraphs + .story-media + .story-paragraphs { padding: 12px 0; font-size: 18px; line-height: 27px; }
+  .story-paragraphs p + p { margin-top: 18px; }
+  .story-note { padding: 12px 0; font-size: 20px; line-height: 29px; }
+  .project-specs + .story-paragraphs, .project-specs + .story-media { margin-top: 32px; }
+  .story-media { margin-top: 8px; }
+  .story-media + .story-media, .project-page--scripty .story-media + .story-media { margin-top: 8px; }
+  .story-paragraphs + .story-media, .project-page--scripty .story-paragraphs + .story-media { margin-top: 12px; }
+  .story-media + .story-paragraphs, .project-page--scripty .story-media + .story-paragraphs { margin-top: 8px; }
+  .story-row { flex-wrap: wrap; gap: 8px; }
+  .story-row > .media-box, .story-row > .media-link { flex-basis: calc(50% - 4px); }
+  .story-columns { flex-wrap: wrap; gap: 8px !important; }
+  .story-columns .story-column { flex: 1 1 calc(50% - 4px) !important; gap: 8px !important; }
+
+  /* ── Flip cards: compact; competitors two-up. ── */
+  .flip-row { gap: 8px; }
+  .flip-card { flex-basis: 100%; }
+  .flip-card__inner { min-height: 148px; }
+  .flip-card__face { gap: 16px; padding: 16px; }
+  .flip-card__mark { width: 32px; height: 32px; font-size: 13px; }
+  .flip-card__headline { font-size: 20px; line-height: 26px; }
+  .flip-card__back { font-size: 15px; line-height: 23px; }
+  .flip-row--strip .flip-card { flex: 1 1 calc(50% - 4px); }
+  .flip-row--strip .flip-card__inner { min-height: 168px; }
+  .flip-row--strip .flip-card__face { gap: 12px; padding: 14px; }
+  .flip-card__title { gap: 8px; font-size: 17px; line-height: 22px; }
+  .flip-card__title img { width: 22px; height: 22px; }
+  .flip-row--strip .flip-card__headline, .flip-row--strip .flip-card__back { font-size: 15px; line-height: 21px; }
+
+  /* ── Journey map: six aligned columns (number · curve · score), then the selected step. ── */
+  .journey__steps, .journey__moods { flex-wrap: nowrap; }
+  .journey__step, .journey__mood { flex: 1 1 0; justify-content: center; align-items: center; min-height: 44px; padding: 8px 0; text-align: center; }
+  .journey .journey__step, .journey .journey__mood { text-align: center; }
+  .journey__title, .journey__moodtext { display: none; }
+  .journey__number { font-size: 13px; color: #aaa; }
+  .journey__step--active .journey__number { color: #fff; }
+  .journey__curve { height: 88px; }
+  .journey__mood b { font-size: 17px; line-height: 22px; }
+  .journey__detail { display: block; }
+  .journey__summary { display: block; padding: 16px; background: #1c1c1c; }
+  .journey__summary h4 { margin: 0 0 4px; font-weight: 400; font-size: 20px; line-height: 26px; }
+  .journey__summary p { margin: 0; font-size: 15px; line-height: 22px; color: #bbb; }
+  .journey__cell { min-width: 0; padding: 16px; }
+  .journey__cell:nth-child(n) { margin: var(--row-bleed) 0 0; }
+  .journey__cell h4 { font-size: 13px; line-height: 18px; }
+  .journey__cell p { font-size: 15px; line-height: 23px; }
+
+  /* ── Sitemap ── */
+  .sitemap { padding: 20px 12px 24px; }
+  .sitemap__node { max-width: 100%; white-space: normal; min-height: 34px; font-size: 14px; line-height: 19px; }
+  .sitemap__root .sitemap__node { font-size: 17px; line-height: 22px; }
+  .sitemap__top > .sitemap__item > .sitemap__node { font-size: 16px; line-height: 21px; }
+
+  /* ── CAPE ── */
+  .cape__dark { padding: 16px 0; }
+  .cape__research { gap: 16px; padding-top: 16px; }
+  .cape__research h3 { margin-top: 24px; font-size: 20px; line-height: 26px; }
+  .cape__research h4 { font-size: 17px; line-height: 24px; }
+  .cape__callout { padding: 16px; font-size: 15px; line-height: 23px; }
+  .cape__award { flex-direction: column; padding: 32px var(--page-padding) 0; }
+  .cape__award-render { flex: none; width: 100%; }
+  .cape__award-certificate { width: 100%; }
+  .cape__end { height: 48px; }
+  .project-page--cape main { padding-bottom: 0; }
+
+  /* ── Eros Trilogy ── */
+  .eros__section, .eros__chapters { gap: 16px; padding-top: 16px; }
+  .eros__section h3, .eros__chapters h3 { margin-top: 16px; font-size: 20px; line-height: 26px; }
+  .eros__section .story-paragraphs { width: 100%; }
+  .eros__body, .eros__lead, .eros__bubble-text, .eros__idea p:first-child { font-size: 18px; line-height: 27px; }
+  .eros__body p + p { margin-top: 18px; }
+  .eros__smoking .eros__body { flex: none; letter-spacing: 0; }
+  .eros__smoking-pics { max-width: 100%; margin: 0 auto; }
+  .eros__theory-left figure { gap: 12px; }
+  .eros__theory-left figure img { width: 100%; }
+  .eros__callout { flex: 1 1 0; min-width: 0; padding: 14px 16px; font-size: 15px; line-height: 23px; }
+  .eros__freud img { width: 112px; }
+  .eros__idea { padding: 24px 12px; }
+  .eros__idea p:last-child { font-size: 20px; line-height: 28px; }
+  /* Collages: artwork stays composed, its caption drops underneath at reading size. */
+  .eros__collage { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .eros__collage-box { display: none; }
+  .eros__collage p { position: static; width: auto; order: 2; margin-top: 12px; font-size: 15px; line-height: 23px; }
+  .eros__collage--lines { display: block; position: relative; padding-top: 40%; }
+  .eros__collage--lines p, .eros__collage--bags p { position: static; width: auto; }
+  .eros__collage--lines .eros__collage-gum { width: 40%; height: auto; aspect-ratio: 188 / 220; top: 0; left: 6%; }
+  .eros__collage--lines .eros__collage-proto { left: 46%; width: 46%; height: auto; aspect-ratio: 216 / 234; }
+  .eros__collage--bags { display: block; position: relative; padding-top: 44%; }
+  .eros__collage--bags .eros__collage-bag { top: 2%; height: auto; aspect-ratio: 251 / 213; }
+  .eros__collage--bags .eros__collage-bubble { height: auto; aspect-ratio: 386 / 257; }
+  .eros__bleed { margin-top: 24px; }
+  .eros__chapter-row { gap: 32px; }
+  .eros__chapter-row > .eros__chapter { flex: none; width: 100%; }
+  .eros__chapter h3 { margin-bottom: 4px; }
+}
+
+/* Very narrow phones: the name would collide with the links; it is still on every page's content. */
+@media (max-width: 359px) {
+  .site-header .navigation__name { display: none; }
+  .navigation__links { justify-content: flex-end; }
+  .site-header .navigation__logo { margin-right: auto; }
+}

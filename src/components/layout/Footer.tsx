@@ -3,7 +3,7 @@ export function Footer() {
     <div className="footer__contact frame frame--subtle">
       <div>
         <p>Wanna work together?<br />Let’s get in touch and chat.</p>
-        <p className="footer__contact-secondary">Or reach out directly<br />to <a href="mailto:wu11023416@gmail.com">wu11023416@gmail.com</a></p>
+        <p className="footer__contact-secondary">Or reach out directly <br />to <a href="mailto:wu11023416@gmail.com">wu11023416@gmail.com</a></p>
       </div>
     </div>
     <div className="footer__columns cells">

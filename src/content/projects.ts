@@ -55,6 +55,8 @@ export type Project = {
   introLink?: { label: string; href: string }
   /** Optional link on the cover title (COVID19 links to the live dashboard). */
   titleHref?: string
+  /** Visible call-to-action above the intro, for projects that are a live website. */
+  siteLink?: { label: string; href: string }
   /** Cover crop; Figma uses contain for Eureka, cover elsewhere. */
   coverFit?: 'contain'
   specifications: readonly [string, string][]
@@ -178,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'covid19', path: '/work/covid19', title: 'COVID19 Dashboard', cardTitle: 'Covid 19 Dashboard', titleHref: 'https://mr-speakless.github.io/ITP-dataVisualize-dashboard/',
+    siteLink: { label: 'Visit the live dashboard', href: 'https://mr-speakless.github.io/ITP-dataVisualize-dashboard/' },
     cardType: 'Non-Profit Project, Web Dashboard', cardSector: 'In Collaboration with NYU Faculty', cardDate: 'Mar / 2026',
     cardImage: `${cards}/covid19-default.webp`, cover: media.covid19.imgPlaceHolder, symbol: media.covid19.imgSkillVi,
     intro: 'I worked with John Henry Thompson and Shindy Johnson to redesign the dashboard for their COVID-19 Impact project.',

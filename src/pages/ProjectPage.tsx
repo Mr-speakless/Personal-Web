@@ -1,4 +1,5 @@
-import { Navigation } from '../components/layout/Navigation'
+import { SiteHeader } from '../components/layout/SiteHeader'
+import { Lightbox } from '../components/layout/Lightbox'
 import { Footer } from '../components/layout/Footer'
 import { ProjectBlocks } from '../components/projects/ProjectBlocks'
 import { CapeStory } from './CapeStory'
@@ -18,12 +19,13 @@ export function ProjectPage({ project }: { project: Project }) {
     })()
     : project.intro
   return <div className={`project-page project-page--${project.slug}`}>
-    <header className="site-header"><Navigation /></header>
+    <SiteHeader />
     <main>
       <div className="project-cover">
         <div className="project-cover__image"><img src={project.cover} alt={`${project.title} project cover`} style={project.coverFit ? { objectFit: project.coverFit } : undefined} /></div>
         <h1>{project.titleHref ? <a href={project.titleHref} target="_blank" rel="noreferrer">{project.title}</a> : project.title}</h1>
       </div>
+      {project.siteLink && <p className="project-link"><a className="frame" href={project.siteLink.href} target="_blank" rel="noreferrer">{project.siteLink.label}<span aria-hidden="true">↗</span></a></p>}
       <div className="project-intro"><p><span>/INTRO</span>{intro}</p></div>
       <section className="project-specs" aria-label="Project specifications">
         <span className="project-specs__label">/SPECIFICATIONS</span>
@@ -35,5 +37,6 @@ export function ProjectPage({ project }: { project: Project }) {
       {project.slug === 'cape' ? <CapeStory /> : project.slug === 'eros-trilogy' ? <ErosStory /> : <ProjectBlocks blocks={project.blocks} projectTitle={project.title} />}
     </main>
     <Footer />
+    <Lightbox />
   </div>
 }

@@ -1,10 +1,10 @@
-import { Navigation } from '../components/layout/Navigation'
+import { SiteHeader } from '../components/layout/SiteHeader'
 import { Footer } from '../components/layout/Footer'
 import { media } from '../content/media'
 
 export function AboutPage() {
   return <div className="about-page">
-    <header className="site-header"><Navigation /></header>
+    <SiteHeader />
     <main>
       <section className="about-intro">
         <h1>Hi, I’m Shuoyue Wu , an idealistic AI designer, developer, and new media artist. My work spans Consumer Product, B2B Solutions, and design agency, where I develop AI workflows to address complex commercial challenges. As an artist, I explore the subtle connection between people and their environments, turning hidden stories into compelling narratives.<br />Welcome to my website!</h1>

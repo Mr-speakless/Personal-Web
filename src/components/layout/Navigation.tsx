@@ -1,4 +1,5 @@
 import { media } from '../../content/media'
+import { PHONE, useMediaQuery } from '../../hooks/useMediaQuery'
 
 type Props = {
   /** Fixed navigation shown on Work once the intro scrolls away; the logo slides in from the left. */
@@ -12,15 +13,16 @@ type Props = {
  * The 2D logo fills the row height (h-full + 8px padding) so it scales with the navigation.
  */
 export function Navigation({ floating = false, compact = false }: Props) {
+  const phone = useMediaQuery(PHONE)
   const logo = <img src={media.about.imgGroup22} alt="" />
   return (
     <nav className={`navigation ${compact ? 'navigation--compact' : 'frame'} ${floating ? 'navigation--floating' : ''}`} aria-label="Main navigation">
       <div className="navigation__links">
-        {!compact && (floating
+        {!compact && (floating || phone
           ? <a className="navigation__logo" href="/" aria-label="Shuoyue Wu, Work">{logo}</a>
           : <span className="navigation__logo" aria-hidden="true">{logo}</span>)}
-        <a className="pill-link" href="/">Work</a>
-        <a className="pill-link" href="/about/">About</a>
+        <a className="pill-link" href="/" aria-current={window.location.pathname === '/' ? 'page' : undefined}>Work</a>
+        <a className="pill-link" href="/about/" aria-current={window.location.pathname.startsWith('/about') ? 'page' : undefined}>About</a>
       </div>
       {!compact && <>
         <span className="navigation__name frame">Shuoyue (Lucas) Wu</span>

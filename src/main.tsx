@@ -6,6 +6,7 @@ import { projectByPath } from './content/projects'
 import { motion } from './config/motion'
 import { frame } from './config/frame'
 import './styles/global.css'
+import './styles/mobile.css'
 
 const WorkPage = lazy(() => import('./pages/WorkPage').then((module) => ({ default: module.WorkPage })))
 

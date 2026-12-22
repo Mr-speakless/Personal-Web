@@ -24,7 +24,7 @@ export function JourneyMap() {
   return <div className="journey frame">
     <div className="journey__steps" role="group" aria-label="Journey steps">
       {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__step frame ${open === i ? 'journey__step--active' : ''}`} aria-pressed={open === i} aria-controls="journey-detail" onClick={() => setOpen(i)}>
-        <span className="journey__number">{p.number}</span>{p.title}
+        <span className="journey__number">{p.number}</span><span className="journey__title">{p.title}</span>
       </button>)}
     </div>
     <div className="journey__table">
@@ -37,11 +37,13 @@ export function JourneyMap() {
       </div>
       <div className="journey__moods">
         {journeyPhases.map((p, i) => <button type="button" key={p.number} className={`journey__mood frame ${open === i ? 'journey__mood--active' : ''}`} tabIndex={-1} aria-hidden="true" onClick={() => setOpen(i)}>
-          <b>{p.score}</b>{p.mood}
+          <b>{p.score}</b><span className="journey__moodtext">{p.mood}</span>
         </button>)}
       </div>
     </div>
     <div id="journey-detail" className="journey__detail" role="region" aria-label={`Step ${phase.number}: ${phase.title}`}>
+      {/* Phones hide titles in the six-column bar, so the selected step is named here. */}
+      <div className="journey__summary frame"><h4>{phase.number} · {phase.title}</h4><p>{phase.mood}</p></div>
       <div className="journey__cell frame"><h4>Touchpoints &amp; friction</h4><p>{phase.touchpoints}</p></div>
       <div className="journey__cell frame"><h4>Actions</h4><p>{phase.actions}</p></div>
       <div className="journey__cell frame"><h4>Thoughts &amp; needs</h4><p>{phase.thoughts}</p></div>

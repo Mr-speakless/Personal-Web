@@ -24,6 +24,7 @@
 .journey__mood { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #000; font-size: 16px; line-height: 21px; }
 .journey__mood b { font-weight: 400; font-size: 28px; line-height: 29.4px; }
 .journey__mood--active { background: #1c1c1c; }
+.journey__summary { display: none; }
 .journey__cell { flex: 1 1 50%; min-width: 260px; padding: 20px; background: #000; }
 .journey__cell:nth-child(even) { margin-left: var(--row-bleed); }
 .journey__cell:nth-child(n+3) { margin-top: var(--row-bleed); }
