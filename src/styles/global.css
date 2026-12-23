@@ -75,6 +75,7 @@ ul { padding-left: 1.2em; }
 .work-cards { flex-direction: column; }
 .work-section--more .work-cards__row + .work-cards__row { margin-top: 16px; }
 .work-cards__row > .project-card { flex: 0 0 calc((100% - 16px) / 2); min-width: 0; }
+.work-cards__row--wide > .project-card { flex-basis: 100%; }
 /* JG / Project Card: 485px tall at 1512 (32vw). Default = full-bleed teaser; hover reveals 144px metadata. */
 .project-card { display: flex; flex-direction: column; height: clamp(280px, 32vw, 485px); min-width: 0; background: #000; color: #fff; text-decoration: none; }
 .project-card__image { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 0; overflow: hidden; transition: border-radius var(--transition); }

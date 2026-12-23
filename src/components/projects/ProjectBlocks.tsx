@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { JourneyMap } from '../../features/scripty/JourneyMap'
+import { Fresco } from '../../features/stjornur/Fresco'
 import { SiteMap } from '../../features/scripty/SiteMap'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import type { Block, FlipCard, MediaItem, RichText } from '../../content/projects'
@@ -80,6 +81,8 @@ export function ProjectBlocks({ blocks, projectTitle }: { blocks: Block[]; proje
         return <div className="story-media" key={key}><JourneyMap /></div>
       case 'sitemap':
         return <div className="story-media" key={key}><SiteMap /></div>
+      case 'fresco':
+        return <Fresco key={key} />
       case 'loop':
         return <LoopVideo key={key} src={block.src} poster={block.poster} ratio={block.ratio} title={block.title} />
       case 'embed':

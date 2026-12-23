@@ -61,6 +61,7 @@ export function WorkPage() {
       </section>
       <section className="work-section work-section--more">
         <h2 className="section-label">More works</h2>
+        <div className="work-cards__row work-cards__row--wide"><ProjectCard project={projectByPath.get('/work/stjornur')!} /></div>
         <ProjectRow slugs={['jingdong', 'cue']} />
         <ProjectRow slugs={['covid19', 'cape']} />
       </section>

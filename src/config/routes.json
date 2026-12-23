@@ -8,5 +8,6 @@
   { "path": "/work/eureka", "title": "Eureka — Shuoyue Wu", "description": "Eureka, an AI-animated short film." },
   { "path": "/work/cape", "title": "CAPE — Shuoyue Wu", "description": "CAPE, an award-winning wearable product design for posture awareness." },
   { "path": "/work/eros-trilogy", "title": "Eros Trilogy — Shuoyue Wu", "description": "Eros Trilogy, an interactive installation and experimental film." },
+  { "path": "/work/stjornur", "title": "Stjörnur — Shuoyue Wu", "description": "Stjörnur, a sci-fi world of ring creatures that feed on meteorites, told as an interactive 3D page." },
   { "path": "/work/scripty", "title": "Scripty — Shuoyue Wu", "description": "Scripty is a shot-based workspace for making AI short films. Connect your AI agent through MCP to generate and organize takes." }
 ]

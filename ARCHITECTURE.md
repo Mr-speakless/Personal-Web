@@ -48,3 +48,27 @@ GitHub Actions 使用 Node 22，并分别以根目录和 `Archive/` 的 lockfile
 ## Scripty
 
 `WorkPage` 按路径查找项目，首页排序独立于数据数组。Scripty 复用 `ProjectPage` 和 `ProjectBlocks`。翻转卡两面用 Flex 重叠，由内容较长的一面决定最小高度。旅程图与可折叠站点地图位于 `src/features/scripty/`，数据位于 `src/content/scriptyResearch.ts`。本地录屏由 `LoopVideo` 通过 IntersectionObserver 控制播放，减少动画模式下改为手动播放。
+
+## Stjörnur 3D 世界
+
+`ProjectPage` 在 `/work/stjornur/` 的封面、简介、规格区之后渲染 `src/features/stjornur/StjornurWorld.tsx`。它是一条长滚动轨道里的一屏 sticky 画布，滚动位置就是时间：它推动机位，也推动生态系统逐步形成（撞击 → 碎石 → 造物 → 吞噬 → 星环 → 保护区 → 地面 → 壁画 → 全貌），倒着滚会退回。 3D 区之后用通用的 `ProjectBlocks` 渲染 `projects.ts` 里该项目的 `blocks`（影片、分镜、视觉研究、地形模型、动画）。
+
+- `chapters.ts`：14 个章节的文案、文字位置（视口百分比）、引线说明和相机。说明的 `from` 是它在章节内出现的时刻，`at` 是引线指向的位置。`*文字*` 显示为能量蓝。`phoneReach`、`phoneShift` 只影响手机构图。
+- `scene/createWorld.ts`：渲染循环、相机、生长时间线（`during`）、点击与拖拽、后期（`lensShader`：弱场空间弯曲 + 按场景深度计算的背景景深，造物在其上单独再画一遍）、引线投影、释放资源。接近视口时才动态加载。
+- `scene/planet.ts` 行星、大气、星空；`corona.ts` 外溢能量（磁力线、气体、火花）；`ring.ts` 薄片叠成的星环，`haze.ts` 环上的淡尘雾；`rocks.ts` 碎石群、近景岩石、陨石；`creature.ts` 造物、吞噬特效、族群；`ground.ts` 地面营地与夜空；`mural.ts` 火光下的壁画。`impact.ts` 撞击后穿过云层升起的体积尘柱（光线步进）。`glsl.ts` 放共用噪声。
+- 文字排版：12 栏网格，正文从第 2 栏或第 8 栏开始，宽 4 栏；`layout: 'split'` 为主体左右两侧各一组，`'end'` 为落在底线。只有写了 `at` 的注释才有引线，引线从文字边缘直接连到目标。
+- 碎石飞出大气的特写：`scene/escape.ts`。进入这一章时喷发一次，撞击由 `meteors.strike` 触发。镜头跟随的是同一次喷发里的 0 号碎石，其余碎石按 `follow` 比例陪它飞一段。
+- 星环：`ring.ts` 用 `ring.layers` 张薄片叠出薄环，每张有自己的团块、起伏和自阴影。`ringTexture` 按 `ring.look.zones`（位置、细环典型宽度、密度、亮度）逐条排布细环，每条宽度随机；不要改回等间隔采样或正弦，那会变成规则的年轮。营地天空里的环用另一张 `skyRingTexture`。薄环之上由 `haze.ts` 叠一层淡尘雾（低分辨率光线步进，画在 `stage` 之后、`LATE` 层的光点之前）：远处很薄，靠近镜头变浓，内圈带能量光，外圈是暖灰粉尘；环缝处尘雾变薄。镜头越近尘雾总量越少，避免盖住环纹。环纹本身也随距离失焦（`ring.ts` 的 `blur`）。用户不接受只有厚雾、看不清环纹的版本。参数在 `ring.haze`。
+- `Fresco.tsx` 是 `ProjectBlocks` 的 `{ kind: 'fresco' }`：原生横向滚动加鼠标拖动，旁白的位置和明暗由滚动位置决定。图片带 `data-no-zoom`，`Lightbox` 会跳过它。
+- 预热：`createWorld` 编译完着色器后把每一章各画一帧再显示，否则 iPhone Safari 会在造物首次出现时停顿数秒。新增章节会自动包含在内。
+- 星环调参：`world.ring` 的外观参数由 `scene/ringLook.ts` 转成 uniform，`WorldApi.refreshRing()` 可在运行中重新读取。开发服务器打开 `/work/stjornur/?tune` 会加载 `tuner/`（中文面板，仅 DEV，不进构建产物），改动存在浏览器 localStorage 的 `stjornur-ring`，只在带 `?tune` 时生效；“复制全部参数”得到的 JSON 对应 `src/config/stjornur.ts` 的 `ring`。
+- Escape → Debris 是一个连续镜头：`createWorld.ts` 的 `followRock` 依次抬头、追上、同行、拉远，前半段在撞击后自动播放（`flight.auto`：延迟、时长、占比），滚动可以提前推进并接上后半段，也可以倒着滚；参数在 `flight`。
+- 地面夜空：柔和部分（大气、银河、天环、极光）先以一半分辨率画进 `half`，星星和流星以全分辨率叠加。每帧由 `ground.prepare` 更新。
+- 最后一章带 `to` 的注释是钉在画面上的标签（`world__note--pin`），没有引线；手机上仍是列表。
+- 赤道保护区：`uLife` 控制地貌与云带重塑，`uCity` 控制夜面火光，在进入 Humans 一章的途中点亮。
+- 壁画行走路线：`createWorld.ts` 的 `WALK`（章节位置 → 画面横向位置）。
+- 尺度：行星半径 10，造物半径 0.3，族群 0.13–0.28；地面以人高 0.056 为基准，帐篷约三倍，远山约两百倍以上。
+- 吞噬：岩石每个顶点沿同一条下落路径错开时间（`PATH`），靠近洞口的一侧落得更快，因此自然拉长、沿裂缝断开；JS 端 `pathPoint` 与 GLSL 端公式须同步。
+- `src/config/stjornur.ts`：可手调的光照、辉光、数量、速度。
+- 离屏或页面隐藏时停止渲染；帧率不足时自动降低分辨率；减少动画模式只在滚动时更新；WebGL 不可用时改为静态图文。
+- 开发环境有 `window.__stjornur.jump(章节序号)`，便于调机位；生产构建不包含。

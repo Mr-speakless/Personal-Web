@@ -1,0 +1,39 @@
+/* Console for the ring (dev server only). */
+.tuner, .tuner-open { position: fixed; z-index: 100; right: 16px; color: #fff; background: rgb(0 0 0 / 0.94); border: 1px solid rgb(255 255 255 / 0.55); font: 400 13px/1.4 "Didact Gothic", "PingFang SC", sans-serif; }
+.tuner { top: 16px; bottom: 16px; width: min(320px, calc(100vw - 32px)); display: flex; flex-direction: column; box-sizing: border-box; }
+.tuner button, .tuner-open { cursor: pointer; }
+.tuner-open { top: 50%; padding: 10px 14px; }
+.tuner button { min-height: 28px; padding: 3px 9px; border: 1px solid rgb(255 255 255 / 0.4); background: none; color: inherit; font: inherit; white-space: nowrap; }
+.tuner button:hover, .tuner button[aria-pressed="true"], .tuner-open:hover { background: #fff; color: #000; }
+.tuner :focus-visible, .tuner-open:focus-visible { outline: 2px solid #86e3f2; outline-offset: 1px; }
+.tuner header, .tuner footer { display: flex; flex-direction: column; gap: 9px; padding: 12px; flex: none; }
+.tuner header { border-bottom: 1px solid rgb(255 255 255 / 0.25); }
+.tuner footer { border-top: 1px solid rgb(255 255 255 / 0.25); }
+.tuner__bar { display: flex; align-items: center; justify-content: space-between; }
+.tuner strong { font-weight: 400; font-size: 17px; }
+.tuner__buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+.tuner__buttons button { flex: 1 1 auto; padding: 3px 5px; }
+.tuner .tuner__main { min-height: 36px; background: #fff; color: #000; font-size: 14px; }
+.tuner .tuner__main:hover { background: #86e3f2; }
+.tuner__profile { margin: 0; }
+.tuner__profile canvas { display: block; width: 100%; height: 22px; border: 1px solid rgb(255 255 255 / 0.25); box-sizing: border-box; }
+.tuner__profile figcaption { display: flex; justify-content: space-between; margin-top: 3px; font-size: 12px; color: #b5bcc4; }
+.tuner__body { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tuner details { padding: 0 12px; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+.tuner details[open] { padding-bottom: 10px; }
+.tuner summary { padding: 9px 0; font-size: 14px; cursor: pointer; }
+.tuner summary small { margin-left: 8px; font-size: 12px; color: #b5bcc4; }
+.tuner .tuner__zone { padding: 0; border-bottom: 0; }
+.tuner .tuner__zone summary { padding: 4px 0; font-size: 13px; }
+.tuner__row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.tuner__row input[type="range"] { flex: 1 1 0; min-width: 0; accent-color: #fff; }
+.tuner__row input[type="number"] { flex: 0 0 62px; width: 62px; box-sizing: border-box; padding: 2px 4px; border: 1px solid rgb(255 255 255 / 0.3); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.tuner .tuner__name { flex: 0 0 78px; min-height: 0; padding: 0; border: 0; text-align: left; }
+.tuner .tuner__name:hover { background: none; color: #86e3f2; }
+.tuner__row--changed .tuner__name { color: #86e3f2; }
+.tuner__swatches { display: flex; gap: 10px; padding: 2px 0 8px; }
+.tuner__swatches label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.tuner__swatches input { width: 34px; height: 24px; padding: 0; border: 1px solid rgb(255 255 255 / 0.5); background: none; cursor: pointer; }
+.tuner textarea { height: 120px; box-sizing: border-box; width: 100%; resize: vertical; background: #000; color: #fff; border: 1px solid rgb(255 255 255 / 0.4); font: 11px/1.4 ui-monospace, monospace; }
+.tuner__message { margin: 0; color: #86e3f2; }
+.tuner-plain :is(.world__chapter, .world__lines, .world__index) { opacity: 0; }

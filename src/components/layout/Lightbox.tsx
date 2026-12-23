@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 /** Phones and touch screens only: desktop keeps its direct image links. */
 const TOUCH = '(max-width: 640px), (pointer: coarse)'
-/** Content images that can be enlarged (decorative images carry alt=""). */
-const ZOOMABLE = ['.project-cover__image', '.story-media', '.cape', '.eros'].map((scope) => `.project-page ${scope} img:not([alt=""])`).join(',')
+/** Content images that can be enlarged (decorative images carry alt=""; `data-no-zoom` opts out). */
+const ZOOMABLE = ['.project-cover__image', '.story-media', '.cape', '.eros'].map((scope) => `.project-page ${scope} img:not([alt=""]):not([data-no-zoom])`).join(',')
 
 type Slide = { src: string; alt: string; href?: string }
 

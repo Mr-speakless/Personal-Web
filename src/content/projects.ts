@@ -14,6 +14,7 @@ export type RichText = string | { before: string; label: string; href: string; a
  * - sub: small “/Title” sub-section label (28px, 80px of space above)
  * - flip: row of click-to-flip cards (Scripty pain points, competitors)
  * - journey / sitemap: interactive Scripty research visuals (features/scripty)
+ * - fresco: sideways-sliding fresco with narration (features/stjornur)
  * - loop: silent, looping local screen recording in the column (Scripty); `poster` is the placeholder/still shown
  *   until `src` (an mp4/webm in public/assets/<project>/) exists
  * - media: one row of cropped images (one item = full width, two = pair), 28px gap
@@ -29,6 +30,7 @@ export type Block =
   | { kind: 'flip'; cards: FlipCard[]; minHeight?: number; variant?: 'strip' }
   | { kind: 'journey' }
   | { kind: 'sitemap' }
+  | { kind: 'fresco' }
   | { kind: 'loop'; poster: string; ratio: number; title: string; src?: string }
   /** Generic iframe embed (e.g. LinkedIn post); `ratio` is the Figma box width / height. */
   | { kind: 'embed'; src: string; title: string; ratio: number }
@@ -66,12 +68,17 @@ export type Project = {
 /** Card images supplied by the user on 2026-09-19 (replacing the Figma teasers they flagged as wrong). */
 const cards = '/assets/cards'
 const scripty = '/assets/scripty'
+const stjornur = '/assets/stjornur'
+const process = `${stjornur}/process`
 
 const ratio = (width: number, height: number) => width / height
 /** Full-width image in the 1200px column, cropped to the given Figma height. */
 const full = (src: string, height: number, extra: Partial<MediaItem> = {}): MediaItem => ({ src, ratio: ratio(1200, height), ...extra })
 /** One of two side-by-side images (586px each at 1512, 28px gap), cropped to the given height. */
 const half = (src: string, height: number, extra: Partial<MediaItem> = {}): MediaItem => ({ src, ratio: ratio(586, height), ...extra })
+
+/** Stjörnur storyboard frame, three to a row. */
+const board = (n: number, alt: string): MediaItem => ({ src: `${process}/board-${n}.webp`, ratio: ratio(1200, 598), alt })
 
 export const projects: Project[] = [
   {
@@ -266,6 +273,44 @@ export const projects: Project[] = [
     ],
     // Rendered by pages/ErosStory.tsx (Figma 80:8779 is a bespoke layout).
     blocks: [],
+  },
+  {
+    slug: 'stjornur', path: '/work/stjornur', title: 'Stjörnur', cardTitle: 'Stjörnur',
+    cardType: 'Sci-Fi Animation, World Building, 3D', cardSector: 'Fine Art', cardDate: 'Apr – Aug / 2024',
+    cardImage: `${stjornur}/still-orbit.webp`, cardHover: `${stjornur}/sketch-impact.webp`, cover: `${stjornur}/still-orbit.webp`, symbol: media.work.imgSkillVi3,
+    intro: 'What if humans were only a by-product of their world? Stjörnur is a sci-fi animation about a planet, the creatures that feed on its meteorites, and the people who live under the ring those creatures leave behind. With post-humanism at its core, the work explores a world and a narrative that are not centered on humans.',
+    // Author's choice, 2026-12-23 (docs/stjornur-copy.md).
+    specifications: [
+      ['Genre', 'Sci-Fi Animation'],
+      ['Media', '2D and 3D animation, physical terrain model'],
+      ['Keywords', 'Post-humanism, planetary ecosystem, shamanism'],
+      ['Date', 'Apr – Aug / 2024'],
+    ],
+    // Shown below the scroll-driven world (features/stjornur). Order of the author's boards, shortened: film,
+    // storyboard, visual research, terrain model, animation. Pictures speak; no body copy. Nothing from the ending.
+    blocks: [
+      { kind: 'heading', text: 'Film' },
+      { kind: 'sub', text: '/Early cut. The film is being remade.' },
+      { kind: 'video', id: '3k7AbJDKz3k', title: 'Stjörnur, early cut' },
+      { kind: 'heading', text: 'Storyboard' },
+      { kind: 'media', topGap: 28, items: [board(1, 'Three horned figures at a ritual'), board(2, 'A spear flies towards a horned figure'), board(3, 'A crowd prays to a glowing stone')] },
+      { kind: 'media', items: [board(4, 'A stone falls into rings of blue'), board(5, 'Craters seen from above'), board(6, 'Three tall stones with blue veins')] },
+      { kind: 'media', items: [board(7, 'Chacha stands above a blue sea'), board(8, 'The edge of the blue sea from above'), board(9, 'A hand reaches into the blue')] },
+      { kind: 'heading', text: 'Visual Research' },
+      { kind: 'sub', text: '/Fresco' },
+      { kind: 'fresco' },
+      { kind: 'sub', text: '/Character' },
+      { kind: 'media', items: [half(`${process}/character-1.webp`, 648, { alt: 'Chalk drawing of Chacha in a long patterned cloak' }), half(`${process}/character-2.webp`, 648, { alt: 'Chalk drawing of a shaman with a feather headdress and a spear' })] },
+      { kind: 'heading', text: 'Terrain Model' },
+      { kind: 'columns', columns: [
+        [{ src: `${process}/model.webp`, ratio: ratio(1300, 1728), alt: 'Finished terrain model: craters at the top, moss and water at the bottom' }],
+        [{ src: `${process}/model-craters.webp`, ratio: ratio(586, 375), alt: 'Close-up of the craters' }, { src: `${process}/model-moss.webp`, ratio: ratio(586, 376), alt: 'Close-up of moss and water' }],
+      ] },
+      { kind: 'media', items: ['Foam base', 'Plaster surface', 'First paint', 'Moss and water'].map((alt, i) => ({ src: `${process}/build-${i + 1}.webp`, ratio: ratio(426, 210), alt: `Building the terrain model, step ${i + 1}: ${alt.toLowerCase()}` })) },
+      { kind: 'heading', text: 'Animation' },
+      { kind: 'loop', src: `${process}/space.mp4`, poster: `${process}/space.webp`, ratio: ratio(16, 9), title: 'Stjörnur among asteroids, shots from the film' },
+      { kind: 'media', items: ['modeling the creature', 'texturing the creature', 'placing the asteroids', 'framing the shot'].map((alt, i) => ({ src: `${process}/blender-${i + 1}.webp`, ratio: ratio(312, 184), alt: `3D workflow: ${alt}` })) },
+    ],
   },
   {
     slug: 'scripty', path: '/work/scripty', title: 'Scripty', cardTitle: 'Scripty',

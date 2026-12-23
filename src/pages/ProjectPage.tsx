@@ -4,12 +4,13 @@ import { Footer } from '../components/layout/Footer'
 import { ProjectBlocks } from '../components/projects/ProjectBlocks'
 import { CapeStory } from './CapeStory'
 import { ErosStory } from './ErosStory'
+import { StjornurWorld } from '../features/stjornur/StjornurWorld'
 import { media } from '../content/media'
 import type { Project } from '../content/projects'
 
 /**
  * Shared detail page (Figma CoverImage 28:3055, ProjectIntro 28:3062, ProjectGenre 28:3202,
- * then the project's Heading/Paragraph/media blocks). CAPE and Eros Trilogy have bespoke bodies.
+ * then the project's Heading/Paragraph/media blocks). CAPE, Eros Trilogy and Stjörnur have bespoke bodies.
  */
 export function ProjectPage({ project }: { project: Project }) {
   const intro = project.introLink
@@ -34,7 +35,7 @@ export function ProjectPage({ project }: { project: Project }) {
         </div>
       </section>
       {project.siteLink && <p className="project-link"><a className="frame" href={project.siteLink.href} target="_blank" rel="noreferrer">{project.siteLink.label}<span aria-hidden="true">{'↗\uFE0E'}</span></a></p>}
-      {project.slug === 'cape' ? <CapeStory /> : project.slug === 'eros-trilogy' ? <ErosStory /> : <ProjectBlocks blocks={project.blocks} projectTitle={project.title} />}
+      {project.slug === 'cape' ? <CapeStory /> : project.slug === 'eros-trilogy' ? <ErosStory /> : project.slug === 'stjornur' ? <><StjornurWorld /><ProjectBlocks blocks={project.blocks} projectTitle={project.title} /></> : <ProjectBlocks blocks={project.blocks} projectTitle={project.title} />}
     </main>
     <Footer />
     <Lightbox />

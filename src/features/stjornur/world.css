@@ -1,0 +1,104 @@
+/* Stjörnur 3D world: a sticky full-viewport canvas with the site's hairline / small-square language on top. */
+.world { --energy: #86e3f2; position: relative; margin-top: 80px; background: #000; color: #fff; }
+.world__track { position: relative; }
+.world__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
+.world__canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity 1.4s ease; }
+.world--ready .world__canvas { opacity: 1; }
+.world__canvas:active { cursor: grabbing; }
+.world__canvas canvas { width: 100%; height: 100%; }
+/* Only blends the stage into the black page; each text block brings its own soft shade. */
+.world__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#000, transparent 9%, transparent 93%, #000); }
+
+/* Text sits on a 12-column grid: it starts on column 2 or column 8 and is four columns wide. Titles
+   share one top line. */
+.world { --gap: 24px; --col: calc((100vw - 2 * var(--page-padding) - 11 * var(--gap)) / 12); --text: calc(4 * var(--col) + 3 * var(--gap)); --inset: calc(var(--page-padding) + var(--col) + var(--gap)); }
+.world__chapter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: 21svh var(--inset) 9svh; pointer-events: none; visibility: hidden; transition: visibility 0.5s; }
+.world__chapter--right { padding-left: calc(var(--page-padding) + 7 * (var(--col) + var(--gap))); }
+.world__chapter--end { justify-content: flex-end; }
+.world__chapter--on { visibility: visible; }
+/* One even shade per layout, strongest behind the text, so type is as clear over the planet as over space. */
+.world__chapter::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.77) 36%, rgb(0 0 0 / 0.46) 48%, transparent 66%); opacity: 0; transition: opacity 0.8s ease; }
+.world__chapter--right::before { transform: scaleX(-1); }
+.world__chapter--split::before { background: linear-gradient(90deg, rgb(0 0 0 / 0.74), rgb(0 0 0 / 0.62) 26%, transparent 44%, transparent 58%, rgb(0 0 0 / 0.6) 76%, rgb(0 0 0 / 0.72)); }
+.world__chapter--end::before { transform: none; background: linear-gradient(0deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.6) 30%, transparent 56%); }
+.world__chapter--on::before { opacity: 1; }
+.world__lead, .world__notes { width: var(--text); text-shadow: 0 0 3px rgb(0 0 0 / 0.7), 0 0 22px rgb(0 0 0 / 0.9); }
+.world__lead { opacity: 0; transform: translateY(28px); transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.world__chapter--on .world__lead { opacity: 1; transform: none; transition-delay: 0.1s; }
+.world__lead h2 { margin: 0 0 22px; font-size: clamp(40px, 4.1vw, 72px); line-height: 1.05; text-wrap: balance; }
+.world__lead p { font-size: clamp(19px, 1.5vw, 26px); line-height: 1.42; color: #fff; text-wrap: pretty; }
+.world__notes { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 40px; }
+.world__chapter--split { flex-direction: row; justify-content: space-between; --text: calc(3 * var(--col) + 2 * var(--gap)); }
+.world__chapter--split > .world__notes { align-self: center; margin: 0; }
+.world__note { position: relative; margin: 0; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: clamp(16px, 1.2vw, 21px); line-height: 1.42; text-align: left; text-wrap: pretty; opacity: 0; transition: opacity 0.6s ease; }
+.world__note--on { opacity: 1; }
+.world em { font-style: normal; color: var(--energy); }
+/* A label that stands on the picture, right beside the point it names (moved by StjornurWorld). */
+.world__note--pin { position: absolute; left: 20px; top: -0.71em; white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 10px rgb(0 0 0 / 0.9), 0 0 26px #000; }
+.world__chapter:has(.world__note--pin) .world__notes { position: absolute; left: 0; top: 0; width: 0; margin: 0; }
+button.world__note { cursor: pointer; }
+button.world__note--on { pointer-events: auto; }
+@media (hover: hover) { button.world__note:hover { color: var(--energy); } }
+
+.world__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.world__line { opacity: 0; transition: opacity 0.35s ease; }
+.world__line--on { opacity: 1; transition: opacity 0.6s ease 0.5s; }
+.world__line path { fill: none; stroke: rgb(255 255 255 / 0.75); stroke-width: 1; }
+.world__line rect { fill: #fff; }
+
+.world__index { position: absolute; right: var(--page-padding); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; }
+.world__index button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 32px; height: 28px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.world__index i { width: 6px; height: 6px; background: var(--subtle); transition: background var(--transition), transform var(--transition); }
+.world__index span { opacity: 0; transform: translateX(8px); transition: opacity var(--transition), transform var(--transition); text-shadow: 0 0 8px #000; }
+.world__index [aria-current] i { background: #fff; transform: scale(1.7); }
+.world__index [aria-current] span, .world__index button:focus-visible span { opacity: 1; transform: none; }
+@media (hover: hover) { .world__index:hover span { opacity: 1; transform: none; } }
+
+.world__loading { position: absolute; left: 50%; top: 50%; width: 220px; transform: translate(-50%, -50%); font-size: 14px; line-height: 20px; }
+.world__loading i { display: block; height: 1px; margin-top: 10px; background: #fff; transform-origin: left; transition: transform 0.3s ease; }
+
+/* No WebGL: the author's renders and the same text. */
+.world--still { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 0 var(--page-padding); }
+.world__still { width: min(1200px, 100%); }
+.world__still img { width: 100%; margin-bottom: 28px; }
+.world__still h2 { font-size: 44px; line-height: 46px; margin: 6px 0 12px; }
+.world__still p { max-width: 720px; margin-bottom: 12px; font-size: 20px; line-height: 28px; }
+@media (max-width: 640px) { .world__still h2 { font-size: 28px; line-height: 32px; } .world__still p { font-size: 17px; line-height: 24px; } }
+
+@media (max-width: 640px) {
+  .world { margin-top: 48px; }
+  .world__shade { background: linear-gradient(#000, transparent 7%, transparent 42%, rgb(0 0 0 / 0.8) 78%, #000); }
+  .world__chapter::before { display: none; }
+  .world__chapter { inset: auto calc(var(--page-padding) + 22px) 84px var(--page-padding); justify-content: flex-end; min-height: 236px; padding: 0; }
+  .world__chapter--split { flex-direction: column; }
+  .world__text, .world__lead, .world__notes { width: 100%; margin: 0; }
+  .world__notes { gap: 0; }
+  .world__lead h2 { margin: 0 0 10px; font-size: 28px; line-height: 32px; }
+  .world__lead p, .world__note { font-size: 17px; line-height: 24px; }
+  .world__note { padding: 0; }
+  /* One paragraph at a time: a note takes the place of the text before it. */
+  .world__chapter:has(.world__note--on) .world__lead p, .world__note:not(.world__note--on.world__note--last) { display: none; }
+  .world__chapter:has(button.world__note--on) .world__lead p { display: block; margin-bottom: 8px; }
+  .world__chapter button.world__note.world__note--on { display: block; margin-top: 6px; }
+  /* Every chapter uses the same spot, so the old text leaves before the new one comes in. */
+  .world__lead { transition-duration: 0.2s, 0.9s; }
+  .world__chapter { transition-duration: 0.2s; }
+  .world__chapter--on .world__lead { transition-duration: 0.5s, 0.9s; transition-delay: 0.25s; }
+  .world__lines { display: none; }
+  .world__index { right: 10px; top: 38%; }
+  .world__index span { display: none; }
+}
+/* Phones held sideways: desktop layout in very little height. Text starts below the menu and shrinks. */
+@media (min-width: 641px) and (max-height: 500px) {
+  .world__stage { height: 100vh; height: 100lvh; }
+  .world__chapter { --text: calc(5 * var(--col) + 4 * var(--gap)); padding-top: 92px; padding-bottom: 28px; }
+  .world__chapter--split { --text: calc(4 * var(--col) + 3 * var(--gap)); }
+  .world__lead h2 { margin-bottom: 8px; font-size: 26px; line-height: 29px; }
+  .world__lead p { font-size: 15px; line-height: 21px; }
+  .world__notes { gap: 10px; margin-top: 12px; }
+  .world__note { font-size: 14px; line-height: 20px; }
+  .world__index { top: calc(50% + 40px); }
+  .world__index button { height: 18px; }
+  .world__index span, .world__lines { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .world__chapter, .world__lead, .world__canvas, .world__note, .world__line { transition: none; } }

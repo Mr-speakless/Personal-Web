@@ -49,3 +49,7 @@ Didact Gothic 由 `index.html` 中 Google Fonts 的 link 加载，正常体 400�
 ## Scripty
 
 本地运行后打开 `/work/scripty/`。首页分组在 `src/pages/WorkPage.tsx`，详情块在 `src/content/projects.ts`。录屏放在 `public/assets/scripty/`，每段配同名 MP4（H.264、无声、faststart）和 WebP 首帧，使用 16:10 播放框。修改后检查首页、详情页和减少动画模式。
+
+## Stjörnur
+
+本地运行后打开 `/work/stjornur/`。改文案或机位看 `src/features/stjornur/chapters.ts`，改光照、辉光、数量和速度看 `src/config/stjornur.ts`。模型与贴图在 `public/assets/stjornur/`，由作者的 Blender 文件和贴图转换而来，原文件未改动；`plants.glb` 除外，它来自 Poly Haven 的 CC0 模型。
