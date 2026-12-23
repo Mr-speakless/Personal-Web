@@ -25,7 +25,7 @@ function ProjectRow({ slugs }: { slugs: string[] }) {
 export function WorkPage() {
   const introRef = useRef<HTMLDivElement>(null)
   const [floating, setFloating] = useState(false)
-  // Phones get the same slim bar as every other page instead of the floating desktop navigation.
+  // Phones get the slim bar (top of the page, then docked at the bottom) instead of the floating desktop navigation.
   const phone = useMediaQuery(PHONE)
   useEffect(() => {
     const element = introRef.current
@@ -36,7 +36,7 @@ export function WorkPage() {
   }, [])
   return <>
     {phone
-      ? <SiteHeader />
+      ? <SiteHeader home />
       : <div className={`work-floating-nav ${floating ? 'work-floating-nav--visible' : ''}`} inert={!floating} aria-hidden={!floating}><Navigation floating /></div>}
     <main>
       <h1 className="visually-hidden">Selected work by Shuoyue Wu</h1>

@@ -42,6 +42,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* ── Bottom bar (trial): the desktop navigation in one framed row, docked within thumb reach: logo, Work, About | name. ── */
   .site-header { position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); transition: transform var(--transition); }
   .site-header--hidden { transform: translateY(100%); }
+  .site-header.site-header--top { position: relative; bottom: auto; padding: 8px 12px 0; }
+  .site-header--top + main .work-hero { padding-top: 8px; }
   .site-header .navigation { flex-wrap: nowrap; min-height: 52px; font-size: 14px; line-height: 18px; }
   .navigation__links { flex: 1 1 auto; gap: 4px; padding-left: 4px; }
   .site-header .navigation__logo { flex: none; width: 50px; height: 50px; padding: 10px; }
