@@ -58,7 +58,7 @@ Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 
 
 `src/content/media.ts` 把当前页面 Figma context 中的素材映射到 `public/assets/figma/<页面>/`。2026-09-19 起全部位图重新从 Figma 原图导出为 WebP（长边 ≤3072、保留透明），CAPE 研究图按 2.5× 重新导出；见 README「图片质量与素材流程」。CAPE 的复杂信息图从已读取的子节点导出成局部媒体，标题与页段为 HTML。未使用 Assests 的 Archived 历史设计。根目录用户文件 `LOGO3D.obj` 原样保留，副本用于运行。
 
-Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 Flexbox 的比例、换行和最小宽度补齐，页高由文字驱动；卡片的图像区域保持比例与裁切意图。手机端（≤640px）无 Figma 画板：按用户指示沿用桌面设计语言，只调整字号、行距、间距和顶栏（`src/styles/mobile.css`），待用户视觉验收。COVID19 在简介上方增加了线上网站按钮（用户要求，Figma 无此元素）。没有用 Grid。
+Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 Flexbox 的比例、换行和最小宽度补齐，页高由文字驱动；卡片的图像区域保持比例与裁切意图。手机端（≤640px）无 Figma 画板：按用户指示沿用桌面设计语言，只调整字号、行距、间距和导航位置（手机端固定在底部，用户确认；`src/styles/mobile.css`），待用户视觉验收。COVID19 在简介上方增加了线上网站按钮（用户要求，Figma 无此元素）。没有用 Grid。
 
 ## 待用户确认与视觉复核
 

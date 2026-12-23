@@ -3,7 +3,7 @@ import { Navigation } from './Navigation'
 import { PHONE, useMediaQuery } from '../../hooks/useMediaQuery'
 
 /**
- * Sticky top navigation. On phones it is a single slim bar that slides away while reading
+ * Site navigation: sticky at the top on desktop. On phones it is a single slim bar docked at the bottom that slides away while reading
  * (scrolling down) and returns as soon as the reader scrolls up, so it never covers content.
  */
 export function SiteHeader() {
