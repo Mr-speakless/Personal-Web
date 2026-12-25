@@ -100,6 +100,9 @@ export const SHEPHERDS = [[0.9, 0.641, 0.17], [2.7, 0.874, 0.11], [-1.35, 0.874,
  * The ring as a slab: several sheets stacked through its thickness, each with its own clumps, so
  * the disc shows parallax, an edge and a soft top. `uGrow` (0–1) sweeps it around the planet from
  * the place where the featured creature feeds.
+ *
+ * Every sheet is drawn in two halves, because the planet's glow writes no depth: the half behind the
+ * planet goes before the glow and the half in front of it after, so the glow always lies in between.
  */
 export function createRing(shared: Shared, layers: number) {
   const { inner, outer } = world.ring
@@ -109,20 +112,23 @@ export function createRing(shared: Shared, layers: number) {
   geometry.rotateX(-Math.PI / 2)
   let total = 0
   for (let i = 0; i < layers; i++) total += Math.exp(-((((i + 0.5) / layers) * 2 - 1) ** 2) * 1.8)
-  const meshes = Array.from({ length: layers }, (_, i) => {
+  const sheets = (half: 1 | -1) => Array.from({ length: layers }, (_, i) => {
     const s = ((i + 0.5) / layers) * 2 - 1
     const material = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { ...shared, tNoise: { value: noise }, uS: { value: s }, uW: { value: Math.exp(-s * s * 1.8) / total }, uOrigin },
+      uniforms: { ...shared, tNoise: { value: noise }, uS: { value: s }, uHalf: { value: half }, uW: { value: Math.exp(-s * s * 1.8) / total }, uOrigin },
       vertexShader: /* glsl */`uniform float uS,uThick; varying vec3 vP;
         void main(){ vec3 p=position; float r=length(p.xz), a=atan(p.z,p.x); float x=(r-${inner.toFixed(2)})/${(outer - inner).toFixed(2)};
           // Rounded edges, and slow bending waves that lift the whole slab.
           float t=uThick*pow(smoothstep(0.,.10,x)*smoothstep(1.,.90,x),.5)*(.82+.22*sin(a*3.+r*.9)*sin(a*5.-r)); p.y=uS*t+.10*sin(a*2.+r*.55)*smoothstep(.3,1.,x); vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
       fragmentShader: /* glsl */`
         ${RING} ${RING_LOOK}
-        uniform sampler2D tNoise; uniform float uTime,uS,uW,uOrigin; uniform vec3 uEnergy; uniform vec4 uRingHits[${IMPACT_SLOTS}]; varying vec3 vP;
+        uniform sampler2D tNoise; uniform float uTime,uS,uW,uOrigin,uHalf; uniform vec3 uEnergy; uniform vec4 uRingHits[${IMPACT_SLOTS}]; varying vec3 vP;
         const float TAU=6.2831853;
-        void main(){ float r=length(vP.xz), x=(r-uRingR.x)/(uRingR.y-uRingR.x), ang=atan(vP.z,vP.x); vec3 V=cameraPosition-vP; float dist=length(V); V/=dist;
+        void main(){
+          // Behind: the line of sight has already passed its closest point to the planet's centre.
+          if((dot(vP,vP-cameraPosition)>0.)!=(uHalf<0.)) discard;
+          float r=length(vP.xz), x=(r-uRingR.x)/(uRingR.y-uRingR.x), ang=atan(vP.z,vP.x); vec3 V=cameraPosition-vP; float dist=length(V); V/=dist;
           float turn=ang+uTime*${world.ring.radPerSecond.toFixed(4)}; float u=turn/TAU;
           // Moons in the gaps raise waves along the edges behind them.
           float push=0.; ${SHEPHERDS.map(([a, at]) => `{ float da=mod(turn-(${a.toFixed(2)}),TAU); float g=x-${at.toFixed(3)}; push+=sin(da*46.)*exp(-da*2.6)*.0075*exp(-g*g*900.); da=TAU-da; push+=sin(da*46.)*exp(-da*2.6)*.0075*exp(-g*g*900.)*step(g,0.); }`).join(' ')}
@@ -173,7 +179,8 @@ export function createRing(shared: Shared, layers: number) {
     group.add(mesh)
     return mesh
   })
-  /** Sheets are drawn far to near, which flips when the camera crosses the plane. */
-  const update = (cameraY: number) => { meshes.forEach((m, i) => { m.renderOrder = 3 + (cameraY >= 0 ? i : layers - i) * 0.01 }); group.visible = shared.uGrow.value > 0.002 }
+  const behind = sheets(-1), front = sheets(1)
+  /** Sheets are drawn far to near, which flips when the camera crosses the plane. Clouds are 1, the glow 2–2.5. */
+  const update = (cameraY: number) => { for (const [meshes, order] of [[behind, 0.5], [front, 3]] as const) meshes.forEach((m, i) => { m.renderOrder = order + (cameraY >= 0 ? i : layers - i) * 0.01 }); group.visible = shared.uGrow.value > 0.002 }
   return { group, update, dispose: () => noise.dispose() }
 }
