@@ -198,19 +198,6 @@ export const media = {
     "imgPlaceHolder": "/assets/figma/capecover/imgPlaceHolder.webp"
   },
   "capeend": {
-    "img91": "/assets/figma/capeend/img91.webp",
     "imgImage121": "/assets/figma/capeend/imgImage121.webp"
-  },
-  "capeexports": {
-    "observation": "/assets/figma/capeexports/cape-observation.webp",
-    "threshold": "/assets/figma/capeexports/cape-threshold.webp",
-    "inspiration": "/assets/figma/capeexports/cape-inspiration.webp",
-    "selftrack": "/assets/figma/capeexports/cape-selftrack.webp",
-    "posture": "/assets/figma/capeexports/cape-posture.webp",
-    "sensor": "/assets/figma/capeexports/cape-sensor.webp",
-    "data": "/assets/figma/capeexports/cape-data.webp",
-    "test": "/assets/figma/capeexports/cape-test.webp",
-    "display": "/assets/figma/capeexports/cape-display.webp",
-    "sketch": "/assets/figma/capeexports/cape-sketch.webp"
   }
 } as const;

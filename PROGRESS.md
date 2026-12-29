@@ -61,6 +61,16 @@
 
 下一位 agent 应先核对 Git 状态，后续维护可升级工作流中提示 Node 20 弃用的 Actions。本次授权仅适用于本轮发布。
 
+## CAPE 正文第六版与手机端（2026-12-29，Claude）
+
+- 状态：桌面已获用户确认；手机端已实现、已技术检查，待用户真机验收。用户 2026-12-29 要求上线，推送到 main 由 Actions 发布；版本见 git log。首页 Logo 新打光（ff581aa）未随本次发布。
+- 内容：第五版基础上，自录两图同轴对齐并联动；测试区线条统一为 1px；产品改为按住拖动、可上下左右转，重渲并修正过曝与卡顿；角色卡片动效加强，左侧窗口随角色换主题色；练习时长改成可选日期的交互图，单独一行。
+- 文件：`src/pages/CapeStory.{tsx,css}`、`src/features/cape/`、`src/content/capeAssets.ts`、`public/assets/figma/cape/`（`film/s`、`film/l` 为产品画面）、`scripts/render-cape-film.py`、`scripts/encode-cape-film.mjs`、`scripts/render-cape-rings.py`。说明见 `docs/design-map.md`「CAPE 正文」。
+- 检查：typecheck、lint、build 通过；1512/1024/1920/390 宽度无页面横向溢出、无坏图。iPhone 17 模拟器（iOS 27.3 Safari）里换色、横向拖动产品正常。桌面 Safari、Firefox、减少动画模式未验证。
+- 待用户确认：练习记录里除第 4 天外的三项百分比是示例数据。
+- 手机端：按竖屏重新设计，操作与结果同屏（说明见 design-map）。iPhone 17 模拟器里试过产品拖动与切换、草图滑动、自录拖动、姿势标签、角色换色；真机未验证。
+- 下一步：用户在线上用手机和电脑验收后给反馈。
+
 ## 最新快照：手机端反馈修复（2026-12-21，用户确认上线）
 
 - 按用户对线上版的反馈修改：手机上不再填充当前页按钮；卡片只留图片和名称、点击直达；项目页隐藏分类图标；页脚与 About 标题统一大写、邮箱一行改黑色；手机端线宽改为 1px；修正角标定位公式（桌面同样生效）；About 重排为连续边框网格；顶栏不再漏出滚动文字；箭头不再显示为 emoji。

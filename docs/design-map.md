@@ -11,7 +11,7 @@
 | JingDong `71:8172` | `/work/jingdong/` | 同上（`columns` 组合块） | 同上 |
 | COVID19 `71:8287` | `/work/covid19/` | 同上 | 同上 |
 | Eureka `71:8402` | `/work/eureka/` | 同上（双列 `columns`） | 同上；补齐 R5/R6 素材 |
-| CAPE `71:8517` | `/work/cape/` | `CapeStory` | 2026-09-19 按 Figma 复核：标题/背景带/28px 节奏/奖项行；研究图为分区导出 |
+| CAPE `71:8517` | `/work/cape/` | `CapeStory` | 2026-12-28 正文第六版：原稿顺序 + 全站 1200px 栏（见「CAPE 正文」）；待用户视觉验收 |
 | ErosTrilogy `80:8779` | `/work/eros-trilogy/` | `ErosStory` | 2026-09-19 按 Figma 重建（分区读取 139:8795、133:7567、133:7775、133:7934、133:8428） |
 | JG / Components & States `12:8` | 共用 | Navigation、Footer、ProjectCard 等 | 已读取并应用，待用户视觉验收 |
 
@@ -38,7 +38,7 @@
 
 `src/content/projects.ts` 的 `blocks` 按 Figma 画板顺序列出：`heading`（Heading 71:7908：上方 40px、通栏细线、56px）、`paragraphs`（Paragraph 71:7873：1200px 列、28px/29.4、段间 28px）、`note`（44px）、`video`（列内 16:9）、`media`（一行图片：1 张=通栏、2 张=对开，间距 28px）、`columns`（并排的图片堆叠，可指定各列宽度比例与居中）。每张图带 `ratio = Figma 裁切框宽/高`，用 `aspect-ratio + object-fit: cover` 复现 Figma 的自动裁切；`full(src, h)`/`half(src, h)` 辅助函数直接填 Figma 中 1200/586 宽框的高度。CoverImage 为 1068:601 裁切、40px 上下留白、右下 27×60px 黑底标题；/INTRO 为内联 12px 标签 + 44px；/SPECIFICATIONS 为 160px 标签列 + 分隔线行 + 188px 符号。
 
-Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 2240、SmokingPics）与气泡遮罩为 Figma 导出，位于 `public/assets/figma/eros/exports/`；Metaphor 两组拼贴按 Figma 返回的百分比定位。CAPE 的研究信息图沿用分区导出（`public/assets/figma/capeexports/`），标题、粉色结论框、奖项行（133:5303）为 HTML。
+Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 2240、SmokingPics）与气泡遮罩为 Figma 导出，位于 `public/assets/figma/eros/exports/`；Metaphor 两组拼贴按 Figma 返回的百分比定位。CAPE 见下方「CAPE 正文」一节。
 
 ## Work 卡片与 Hero（2026-09-19）
 
@@ -56,13 +56,13 @@ Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 
 
 ## 素材与弹性解释
 
-`src/content/media.ts` 把当前页面 Figma context 中的素材映射到 `public/assets/figma/<页面>/`。2026-09-19 起全部位图重新从 Figma 原图导出为 WebP（长边 ≤3072、保留透明），CAPE 研究图按 2.5× 重新导出；见 README「图片质量与素材流程」。CAPE 的复杂信息图从已读取的子节点导出成局部媒体，标题与页段为 HTML。未使用 Assests 的 Archived 历史设计。根目录用户文件 `LOGO3D.obj` 原样保留，副本用于运行。
+`src/content/media.ts` 把当前页面 Figma context 中的素材映射到 `public/assets/figma/<页面>/`。2026-09-19 起全部位图重新从 Figma 原图导出为 WebP（长边 ≤3072、保留透明）；见 README「图片质量与素材流程」。CAPE 正文素材单独放在 `public/assets/figma/cape/`，清单见 `src/content/capeAssets.ts`。未使用 Assests 的 Archived 历史设计。根目录用户文件 `LOGO3D.obj` 原样保留，副本用于运行。
 
 Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 Flexbox 的比例、换行和最小宽度补齐，页高由文字驱动；卡片的图像区域保持比例与裁切意图。手机端（≤640px）无 Figma 画板：按用户指示沿用桌面设计语言，只调整字号、行距、间距和导航位置（手机端固定在底部，用户确认；`src/styles/mobile.css`），待用户视觉验收。COVID19 在简介上方增加了线上网站按钮（用户要求，Figma 无此元素）。没有用 Grid。
 
 ## 待用户确认与视觉复核
 
-- 用户审阅字体与换行、桌面间距、图片裁切、卡片 hover、导航出现时机、Logo 金属与光源观感（`motion.logo.material`、`environment.panels`、`pointerLight` 可手调）、CAPE 研究图在屏幕上的可读性。
+- 用户审阅字体与换行、桌面间距、图片裁切、卡片 hover、导航出现时机、Logo 金属与光源观感（`motion.logo.material`、`environment.panels`、`pointerLight` 可手调）、CAPE 整页的叙事节奏与图片裁切。
 - CUE 画板 2026-09-19 更新：B2B 段落新增首句、Consumer Product 两张竖图改为 978:1459 / 586:875 contain（首张白底）。COVID19 封面标题链接到 dashboard；Eureka 封面 contain。About 头像用 1280×1920 原图按 Figma 裁切（object-position 50% 17%）。
 - 视频框按 16:9 实现；Figma 占位为 1200×620（Noe）/1200×675（Eureka、Eros）。
 - Figma 文案可能含原稿笔误，例如 `NewYork`、`BoB`、`Transsion.lnc`、`studies.The`、`word`；现按画板保留，修改前请用户确认。
@@ -97,6 +97,31 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 - 树木模型来自 Poly Haven（CC0）：quiver_tree_01、quiver_tree_02、shrub_04，减面并压缩后合成 `public/assets/stjornur/plants.glb`。
 - 用户要求：不展示造物的身体拆解；不放操作按钮；说明文字分布在主体对侧并逐条出现。
 - 首页放在 More works 第一行，占整行宽度，用户已认可。
+
+## CAPE 正文（2026-12-28，第六版）
+
+来源：用户本地的 `Protfolio2025.fig` frame 9–13（`1:865`、`1:684`、`1:257`、`1:167`、`1:51`），以及用户提供的 Blender 源文件（产品 `final modle.blend`、角色 `Characters-Blender.blend`，只读）。第三至五版经用户逐条审阅后改成本版。
+
+- 顺序照原稿：Inspiration → Posture Research → Sensor Detecting → Product Design（含 Prototype Testing）→ Product → UI Design → Outcome。
+- 版式用全站规范：`.story-heading` 56px 通栏，其余在 1200px 居中栏内，正文 28px、图注 20px、间距 28px。小标题前是 12px 实心小方块（尺寸为实现推断）。
+- 图片原则（用户确认）：不好看的图缩小或删掉，好看的放大；姿势类用黑白，传感器类用彩色，不混用。通栏的只有坐姿墙。不自创配色，图表沿用原稿的白、玫瑰、鲑红和黑色细线。
+- 自录为两栏，两图同高同宽、共用一条横轴（七张照片的分钟：4、8、10、14、18、24、30；原稿图表的 3/12/24/30 刻度并入这条轴）。鼠标在任一图上移动，两边曲线上的圆点同步，最近的人物完全显示、其余为 45%。只留一条曲线，文案仍写四次记录。
+- 三个关键角度用原稿合成图，静态，不拆层。
+- 传感器表与检测位置并排。对应关系经用户确认：第七颈椎 = Neck，斜方肌肩峰 = Shoulder，肩胛骨 = Back。背部图由产品文件里的人体模型渲染成灰色，点位为手工标注的示意。
+- 原型测试与阈值合成一块（`PrototypeTest`），1512 宽时高约 713px，连同导航在 900px 高的窗口内放得下。阈值用原稿画法：括线 = 实测范围，斜线块 = 正确范围；黑色三角 = 当前姿势平均值，随标签移动。三条轴各按自己的实测范围缩放。 本区所有线（表格、坐标轴、括线、引线、传感器方框、标签边框）统一为 1px 黑色并落在整数像素上。
+- 产品为 Blender Cycles 预渲染（`ProductFilm`）：33 × 7 个视角（左右 2.5°、上下 4° 一格），按住拖动或方向键转动；A–D 各 14 帧推近，Hardware 掀盖露出 IMU，Brace 淡出面料。运动时播小图（800px，主线程外解码），停下后换大图（1600px）。拖动灵敏度、跟手程度、惯性在文件顶部 `FILM`。重渲方法见 `scripts/render-cape-film.py` 开头；`encode-cape-film.mjs` 的 `LIFT` 控制亮度。模型里的披风会穿插，未用。
+- UI Design 一节统一圆角；角色为扇形叠放的卡片，未选中的褪色，悬浮时抬起、后面的让位，选中时抽出再放到最上面。左侧窗口的底色、光晕、轮廓、文字和箭头随角色换主题色（`CapeStory.css` 的 `.cape-window.is-*`；蓝、绿、橙三套为按卡片底色推出的实现配色）。
+- 练习记录（`PracticeRecord`）由原稿截图改成可交互：点柱子、左右按钮或方向键换日期，时间、三个圆环和百分比一起变。圆环由 Blender 渲染（`scripts/render-cape-rings.py`），配色照原稿。柱高按原稿量取，第 4 天数据为原稿，**其余日期的百分比是示例数据**；标题的 7.2 hours 照原稿保留。
+- Outcome 大图把米色底校成白色，与两张小图同栏对齐。
+- 四个交互步骤与弹窗用角色动画的 16 帧预渲染（`Character`）。角色源文件缺贴图 `characters.png`，颜色按作品集渲染图还原。
+- “Muscle electrodes”“Flex and pressure sensors”是按图片补的名称，待用户确认。
+- 手机端（2026-12-29，无 Figma 画板，待用户真机验收）按竖屏单独设计，不是桌面堆叠。原则：**操作和它改变的内容必须同屏**；不依赖悬浮；次要数据可以省略或收起。
+  - 自录：两图合成一张，共用底部一条轴。关键角度、结构草图：横向滑动、逐张吸附。流程图：另画竖版（`WorkFlow` 的 `is-tall`）。
+  - 原型测试（≤900px）：先人台图标出三个传感器，再一屏回答“这个姿势合格吗”：三个标签、照片、颈/肩/背三条量程和 In range / Out of range。三次原始读数收进 All readings；柱状图、三张细节照片和图例在手机上省略。
+  - 产品（≤900px）：画面、A–D 标签、部件说明同屏；手指只能左右转（上下留给滚动），只加载静止那一行视角。
+  - 角色窗口：窗口、状态、四个角色在同一张卡里；练习记录：柱子和圆环同屏，去掉前后按钮。
+  - 点按后若结果在屏幕外，`keepInView.ts` 会滚动到刚好同屏。
+- 桌面同步的改进：阈值卡加 In range / Out of range（按平均值与合格区间计算，原稿无此文字），测试照片切换改为淡入。
 
 ## COVID19 正文（2026-12-28，用户指示，覆盖 Figma 的三张图片）
 

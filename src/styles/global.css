@@ -212,23 +212,7 @@ ul { padding-left: 1.2em; }
 .media-link { display: block; }
 .media-link:hover { opacity: .9; }
 .project-page main { padding-bottom: 73px; }
-/* CAPE (Figma 71:8517): light/dark bands, exports in the 1200px column, 28px rhythm. */
-.cape__light { color: #000; background: #f6f2ee; }
-.cape__dark { background: #383736; padding: 40px 0; }
-.cape__light .story-heading h2 { border-top-color: #000; }
-.cape__light .story-paragraphs { color: #000; }
-.cape__column { width: min(1200px, calc(100% - 2 * var(--page-padding))); margin: 0 auto; }
-.cape__column > img { display: block; width: 100%; height: auto; }
-.cape__research { display: flex; flex-direction: column; gap: 28px; padding-top: 28px; }
-.cape__research h3 { font-size: 44px; line-height: 46.2px; }
-.cape__research h4 { font-size: 28px; line-height: 29.4px; font-weight: 400; }
-.cape__callout { background: #eab5b5; border-radius: 12px; padding: 20px; font-size: 20px; line-height: 24px; }
-/* Frame 2262: full-bleed row, mirrored render beside the award certificate. */
-.cape__award { display: flex; gap: 10px; align-items: stretch; padding-top: 40px; }
-.cape__award-render { flex: 1 1 0; min-width: 0; aspect-ratio: 3 / 2; object-fit: cover; background: #fff; transform: scaleX(-1); }
-.cape__award-certificate { flex: none; height: auto; aspect-ratio: 751 / 1051.5; object-fit: cover; }
-.cape__end { height: 73px; }
-.project-page--cape main { padding-bottom: 0; }
+.project-page--cape main { padding-bottom: 73px; }
 .about-intro { padding: 80px var(--page-padding) 60px; }
 .about-intro h1 { width: 75%; font-size: 44px; line-height: 1.05; }
 /* Figma Ellipse 74: the portrait source is cropped to its upper 67%, offset ~17% from the top. */

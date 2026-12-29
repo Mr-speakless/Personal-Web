@@ -12,6 +12,7 @@
 | `src/content/projects.ts` | 八个项目的 slug、卡片图/封面、文案、规格，以及按 Figma 顺序的 `blocks`（heading/sub/paragraphs/note/video/embed/loop/media/columns/flip/journey/sitemap，图片带裁切比例） |
 | `src/content/media.ts` | Figma 导出素材的稳定本地路径 |
 | `src/pages/` | Work、About、共用详情模板 `ProjectPage`，以及 `CapeStory`、`ErosStory` 两个定制正文 |
+| `src/features/cape/` | CAPE 的交互模块，每个文件一个（自录、关键角度、坐姿墙、检测位置、洞察照片、交互步骤、原型测试、产品、弹窗、练习记录）。产品 `ProductFilm.tsx` 播放 Blender 预渲染帧，拖动、惯性与缓存参数在文件顶部 `FILM`；`productAnchors.ts` 由脚本生成，勿手改；素材表在 `src/content/capeAssets.ts` |
 | `src/components/layout/` | Navigation、Footer（角块由 `.frame` CSS 绘制，不再有 BorderCorners 组件） |
 | `src/components/projects/` | `ProjectCard`、`ProjectBlocks`（blocks 渲染器与 `Media` 裁切图片盒） |
 | `src/features/hero/` | 点阵 canvas 与 Three.js OBJ 模型 |
@@ -27,7 +28,7 @@
 
 ## 页面与内容
 
-主页以卡片复用八个项目；卡片链接由项目的 `path` 字段确定。卡片 Default 状态整卡满铺图片，Hover 才展开 144px 元信息。共用详情页面渲染封面、介绍、规格，然后由 `ProjectBlocks` 按 `blocks` 顺序输出标题、段落、视频与裁切图片（`aspect-ratio` 来自 Figma 裁切框，`object-fit: cover`），图片列最大 1200px 居中。CAPE 与 Eros Trilogy 使用定制正文：CAPE 的研究信息图为 Figma 分区导出，Eros 的三处研究拼贴与气泡遮罩为导出，其余为 HTML/Flex。
+主页以卡片复用八个项目；卡片链接由项目的 `path` 字段确定。卡片 Default 状态整卡满铺图片，Hover 才展开 144px 元信息。共用详情页面渲染封面、介绍、规格，然后由 `ProjectBlocks` 按 `blocks` 顺序输出标题、段落、视频与裁切图片（`aspect-ratio` 来自 Figma 裁切框，`object-fit: cover`），图片列最大 1200px 居中。CAPE 与 Eros Trilogy 使用定制正文：CAPE 正文为 `CapeStory.tsx` + `CapeStory.css` 的 HTML 排版（素材清单 `src/content/capeAssets.ts`），Eros 的三处研究拼贴与气泡遮罩为导出，其余为 HTML/Flex。
 
 桌面以 Flexbox 表达 2:1:1 导航、卡片行、信息栏、研究区。主体按可用宽度伸缩，内容决定高度。手机端沿用桌面设计语言（细线框、四角标记），只调整排版和导航位置（手机端在底部），见 `mobile.css` 顶部的字号规范。75% 的介绍区以容器宽度计算。
 

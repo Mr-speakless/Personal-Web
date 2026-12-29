@@ -199,18 +199,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .sitemap__root .sitemap__node { font-size: 17px; line-height: 22px; }
   .sitemap__top > .sitemap__item > .sitemap__node { font-size: 16px; line-height: 21px; }
 
-  /* ── CAPE ── */
-  .cape__dark { padding: 16px 0; }
-  .cape__research { gap: 16px; padding-top: 16px; }
-  .cape__research h3 { margin-top: 24px; font-size: 20px; line-height: 26px; }
-  .cape__research h4 { font-size: 17px; line-height: 24px; }
-  .cape__callout { padding: 16px; font-size: 15px; line-height: 23px; }
-  .cape__award { flex-direction: column; padding: 32px var(--page-padding) 0; }
-  .cape__award-render { flex: none; width: 100%; }
-  .cape__award-certificate { width: 100%; }
-  .cape__end { height: 48px; }
-  .project-page--cape main { padding-bottom: 0; }
-
   /* ── Eros Trilogy ── */
   .eros__section, .eros__chapters { gap: 16px; padding-top: 16px; }
   .eros__section h3, .eros__chapters h3 { margin-top: 16px; font-size: 20px; line-height: 26px; }
@@ -255,5 +243,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .navigation__name, .navigation__email { flex: 0 1 auto; padding: 0 14px; }
   .navigation__links { flex: 1 1 0; }
   .site-header .pill-link, .work-floating-nav .pill-link { height: 36px; font-size: 18px; line-height: 22px; }
-  .cape__award-certificate { flex: none; width: 38%; min-width: 0; }
 }
