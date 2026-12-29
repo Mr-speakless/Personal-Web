@@ -72,7 +72,7 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 
 ## Scripty 与首页调整（2026-12-21）
 
-- 根据用户指示，首页主区为 等宽两列，首行 Noë 与 Scripty，第二行 Eureka 与 Eros Trilogy。More works 为 JingDong 与 CUE、COVID19 与 CAPE。具体行序待视觉确认。
+- 根据用户指示，首页主区为 等宽两列，首行 Noë 与 Scripty，第二行 Eureka 与 Eros Trilogy。More works 在 Stjörnur 通栏卡之后依次为 COVID19 与 CAPE、JingDong 与 CUE（用户 2026-12-29 指定：最老的两个项目放最下面）。具体行序待视觉确认。
 - `/work/scripty/` 沿用 Noë 详情模板。研究资料来自只读 AI PipeLine（KmqvmMg4kgEUyiUdw2iovP）的旅程图 1:453、竞品表 1:624、SiteMap V2 17:133，沿用已有精简数据，本轮未重新读取。竞品使用正文的 Dreamina，研究表的 Seedance Canvas 命名仍待核对。
 - 用户提供的 新版 Scripty-Web/Cover.png 用于首页，悬停显示 Cover2.png 的镜头操作界面。两张均为 728×486，原尺寸无损转为 WebP。详情页独立使用旧版 1631×1003 的 detail-cover.webp。StoryBoard、HistoryMap、Screening、ImageEditing 四份 GIF 转为本地 MP4 和 WebP 首帧，1754×1080、30 fps 原比例居中完整显示在 16:10 框中。旧占位图不再展示，首页卡片和详情规格区共用 Product Design 叠方块图标 imgSkillVi2。
 - 移除独立 Assets Library 展示段，保留产品结构中的该功能。Work with Your Agent 介绍 MCP，暂不放录屏。My Takeaway 末尾加入 Source Code 仓库链接。仅 Scripty 文案改用 agent，未改其他作品。
