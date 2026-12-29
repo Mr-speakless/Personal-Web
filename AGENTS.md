@@ -119,6 +119,7 @@ font-style: normal;
 
 - Hero 点阵：鼠标周围约 75px 半径内点稍微放大、变亮，影响随距离衰减。
 - Hero Logo：使用 Three.js 实现持续旋转的 3D 模型、光滑高反光 PBR 金属材质、三四个基础面光源以及鼠标控制的额外强光源。可通过 React Three Fiber 集成；具体依赖与场景方案记录在架构文档。
+- **Hero Logo 版本已定（用户 2026-12-29 决定），不要再问用户是否上线新 Logo。** `main` 和线上使用原版。金属打光新版（提交 `ff581aa`）只保留在本地存档分支 `archive/logo-metal`，留作以后可能再改，不是待上线或待审项，也不必在总结里提醒。不要合并或删除该分支。只有用户主动提起 Logo 时才重新讨论。
 - 首页介绍区域滚出视口后出现悬浮导航，顶部间距 24px；Logo 从导航边框内左侧滑入，平滑推动 Work、About 到目标位置。其他页面共用导航依照当前画板实现。
 - 导航按钮 default/hover 前景与背景反转。组件说明给出 350ms，可作为初值。
 - 项目卡片 default/hover 平滑切换：原图上划渐隐、目标封面渐显；标签文字上划移出、同名文字从下方进入。反向状态同样连续。不要只写 opacity 而遗漏位移。
@@ -142,6 +143,22 @@ font-style: normal;
 - 为新站干净 URL 设计静态路径输出/预渲染方案，确保从地址栏直接访问与刷新项目详情可用。不要仅验证站内点击，也不要未经说明改成 hash URL。
 - 配置正确的页面标题、description、canonical、分享预览和 favicon；公共路由清单可用于 sitemap。具体未知的分享图素材列为待补充，不自行编造。
 - 优先在分支上开发与本地验证，遵循用户已有 Git 指示。修改文件不等于已发布；在 PROGRESS.md 区分本地、已提交、已推送、部署成功四种状态。不要仅因规划文档提到上线就自行推送 main。
+
+### 并行开发与 Git 流程
+
+用户常同时开多个 session，各改一个页面。同一文件夹只能停在一个分支上，所以每个 session 必须有自己的文件夹（git worktree）和分支。
+
+- **开始改代码前**：先看当前文件夹和分支。若在主文件夹（仓库根目录），先 `git fetch origin`，再从 `origin/main` 建立自己的 worktree 和分支并进入，然后才改文件；无需询问用户。Claude 用 `EnterWorktree`，其他工具用 `git worktree add .claude/worktrees/<名称> -b <前缀>/<名称> origin/main`。只读查看不需要 worktree。
+- 主文件夹始终停在 `main`，不在里面开发或切换到其他分支。不改动其他 session 的 worktree、分支和未提交文件。
+- 一个分支只做一件事，按页面和任务命名，如 `claude/eros-gallery`。上线后不再复用，下次从最新的 `origin/main` 新开。试验性内容单独开分支，不与要上线的内容混在一起。
+- 新 worktree 没有 `node_modules`，先运行 `npm ci`。预览端口每个 session 各用一个（5173 留给主文件夹，其余从 5174 起选空闲端口），并把实际地址告诉用户。
+- 页面 session 尽量只改自己页面的文件。`src/styles/`、`src/content/projects.ts`、`src/config/`、共用组件属于公共部分：只做必要修改，并在总结中说明影响哪些页面。
+- **合并需要用户明确同意**（如“通过”“上线”）；推送 `main` 即发布网站。步骤：
+  1. 在自己的分支提交，`git fetch origin` 后 `git merge origin/main`，解决冲突。不确定该保留哪边时询问用户。
+  2. 此时再更新 PROGRESS.md 等共享文档，减少冲突；然后运行 typecheck、lint、build。
+  3. `git push origin HEAD:main`。若因其他 session 先推送而被拒绝，回到第 1 步；禁止强制推送。
+  4. 在主文件夹运行 `git merge --ff-only origin/main`，使本地 `main` 保持最新。
+  5. 确认部署成功，再删除自己的 worktree 和分支；删除前确认没有未提交内容。
 
 ## 8. 验收标准
 

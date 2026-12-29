@@ -20,7 +20,7 @@
 | 要求 | 实现位置 | 状态 |
 | --- | --- | --- |
 | Hero 点阵，约 75px 半径，按距离渐弱 | `DotField`、`motion.dots` | 已实现 |
-| OBJ 持续旋转、光滑高反光 PBR、三四个基础面光和指针强光 | `LogoScene`、`motion.logo` | 已实现，材质观感待审 |
+| OBJ 持续旋转、光滑高反光 PBR、三四个基础面光和指针强光 | `LogoScene`、`motion.logo` | 已实现；用户 2026-12-29 决定沿用原版。金属打光新版只存于分支 `archive/logo-metal`，不上线、无需审阅 |
 | Work 介绍区离屏后固定导航，顶部 24px，Logo 滑入并挤动链接 | `WorkPage`、Navigation CSS | 已实现 |
 | 按钮 hover 前景背景反转，350ms | `.pill-link` | 已实现 |
 | 卡片 default/hover 图片上移渐隐与封面渐显、标签上下滑动、144px 元信息 | `ProjectCard` CSS | 已实现 |
@@ -63,7 +63,7 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 
 ## 待用户确认与视觉复核
 
-- 用户审阅字体与换行、桌面间距、图片裁切、卡片 hover、导航出现时机、Logo 金属与光源观感（`motion.logo.material`、`environment.panels`、`pointerLight` 可手调）、CAPE 整页的叙事节奏与图片裁切。
+- 用户审阅字体与换行、桌面间距、图片裁切、卡片 hover、导航出现时机、CAPE 整页的叙事节奏与图片裁切。
 - CUE 画板 2026-09-19 更新：B2B 段落新增首句、Consumer Product 两张竖图改为 978:1459 / 586:875 contain（首张白底）。COVID19 封面标题链接到 dashboard；Eureka 封面 contain。About 头像用 1280×1920 原图按 Figma 裁切（object-position 50% 17%）。
 - 视频框按 16:9 实现；Figma 占位为 1200×620（Noe）/1200×675（Eureka、Eros）。
 - Figma 文案可能含原稿笔误，例如 `NewYork`、`BoB`、`Transsion.lnc`、`studies.The`、`word`；现按画板保留，修改前请用户确认。
