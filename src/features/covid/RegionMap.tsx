@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react'
+import { memo, useMemo, useRef, useState } from 'react'
 import { formatValue, hasMap, keyOf, loadMap, type MapFile, type Path } from './data'
 import { useLoaded, useReadout } from './hooks'
 import { ZERO_COLOR, type Scale } from './scale'
@@ -16,6 +16,8 @@ type Props = {
   hovered: string | null
   onHover: (name: string | null) => void
   onPick?: (name: string) => void
+  /** When set, a finger only marks a region (or none) instead of picking it: on a phone, looking comes before opening. */
+  onTap?: (name: string | null) => void
   /** Second line of the tooltip. */
   hint?: (name: string) => string
 }
@@ -25,10 +27,11 @@ const Shapes = memo(function Shapes({ map, fills }: { map: MapFile; fills: (stri
 })
 
 /** One map level. Regions are bound to outlines when the map files are built, see scripts/build-covid-maps.mjs. */
-export function RegionMap({ path, label, values, scale, outlined, focus, hovered, onHover, onPick, hint }: Props) {
+export function RegionMap({ path, label, values, scale, outlined, focus, hovered, onHover, onPick, onTap, hint }: Props) {
   const key = keyOf(path)
   const map = useLoaded(hasMap(path) ? key : null, () => loadMap(path))
   const [pointer, setPointer] = useState<Pointer | null>(null)
+  const touch = useRef(false)
   const [area, leave, cancel] = useReadout<HTMLDivElement>(pointer !== null, () => { setPointer(null); onHover(null) })
   const shapes = map.loadedKey === key ? map.value : undefined
   const fills = useMemo(() => shapes?.shapes.map(({ region }) => {
@@ -42,7 +45,17 @@ export function RegionMap({ path, label, values, scale, outlined, focus, hovered
     const name = (event.target as Element).getAttribute('data-region')
     return name && values.has(name) ? name : null
   }
+  /** Small countries are smaller than a fingertip, so a near miss counts too. */
+  const regionNear = (event: React.MouseEvent) => {
+    for (const reach of [0, 6, 12]) for (let i = 0; i < 8; i += 1) {
+      const name = document.elementFromPoint(event.clientX + reach * Math.cos((i * Math.PI) / 4), event.clientY + reach * Math.sin((i * Math.PI) / 4))?.getAttribute('data-region')
+      if (name && values.has(name)) return name
+    }
+    return null
+  }
   const show = (event: React.PointerEvent<SVGSVGElement>) => {
+    touch.current = event.pointerType === 'touch'
+    if (touch.current && onTap) return
     const box = event.currentTarget.parentElement!.getBoundingClientRect()
     setPointer({ x: event.clientX - box.left, y: event.clientY - box.top, width: box.width })
     onHover(regionAt(event))
@@ -50,7 +63,7 @@ export function RegionMap({ path, label, values, scale, outlined, focus, hovered
   return <div className="covid-map" ref={area}>
     {shapes && <svg viewBox={`0 0 ${shapes.size.join(' ')}`} role="img" aria-label={label}
       onPointerDown={show} onPointerMove={show} onPointerLeave={leave} onPointerCancel={cancel}
-      onClick={(event) => { const name = regionAt(event); if (name) onPick?.(name) }}
+      onClick={(event) => { if (touch.current && onTap) return onTap(regionNear(event)); const name = regionAt(event); if (name) onPick?.(name) }}
       style={onPick ? { cursor: hovered && pointer ? 'pointer' : undefined } : undefined}>
       <defs><pattern id="covid-no-data" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#000" /><path d="M0 0V6" stroke="#4a4a4a" strokeWidth="1.5" /></pattern></defs>
       <g><Shapes map={shapes} fills={fills} /></g>

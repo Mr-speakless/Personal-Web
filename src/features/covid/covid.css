@@ -75,6 +75,14 @@
 .covid-trend__grid { stroke: #262626; }
 .covid-trend__tick, .covid-trend__cursor { stroke: #767676; }
 
+/* Narrow charts have no room for names at the line ends, so the names and values sit below and follow the finger. */
+.covid-values { font-size: 14px; line-height: 20px; }
+.covid-values p { color: #b3b3b3; }
+.covid-values ul { display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 0; list-style: none; }
+.covid-values li { flex: 1 0 calc(50% - 10px); max-width: calc(50% - 10px); display: flex; align-items: center; gap: 7px; }
+.covid-values i { flex: none; width: 10px; height: 10px; }
+.covid-values li span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
 /* ── Region list ── */
 .covid-picker { flex: 0 0 340px; display: flex; flex-direction: column; border-left: var(--stroke) solid var(--border); font-size: 16px; line-height: 21px; }
 .covid-search { width: 100%; height: 48px; padding: 0 16px; background: none; border: 0; border-bottom: var(--stroke) solid var(--border); border-radius: 0; appearance: none; }
@@ -155,15 +163,15 @@
 .covid-table dd { flex: 1 1 0; min-width: 0; color: #ccc; }
 .covid-table code { font: inherit; overflow-wrap: anywhere; }
 
+/* Shown on small screens only: the row that opens the list, the top row of the list, and the touched region. */
+.covid-choose, .covid-picker__head, .covid-tapped { display: none; }
+
 @media (max-width: 1000px) {
   .covid-pair, .covid-descent { flex-direction: column; }
   /* The timeline follows the map directly; the list comes after it. */
   .covid-board { display: flex; flex-direction: column; }
   .covid-main { display: contents; }
   .covid-timeline { order: 1; }
-  .covid-picker { order: 2; }
-  .covid-picker { flex: none; border-left: 0; border-top: var(--stroke) solid var(--border); }
-  .covid-picker ul { flex: none; height: 360px; }
   .covid-pair > figure + figure { margin: calc(-1 * var(--stroke)) 0 0; }
   .covid-descent__steps { flex: none; border-right: 0; border-bottom: var(--stroke) solid var(--border); }
 }
@@ -173,13 +181,13 @@
   .covid-board select, .covid-board input { font-size: 16px; }
   .covid-choice--view { width: calc(100% - 24px); margin: 12px auto; }
   .covid-choice--view button { flex: 1; min-width: 0; height: 48px; font-size: 20px; }
-  .covid-controls { gap: 8px; padding: 12px; }
+  .covid-controls { gap: 6px; padding: 10px 12px; font-size: 15px; }
   .covid-choice--measure { flex: 1 1 auto; }
-  .covid-choice--measure button { flex: 1; height: 38px; padding: 0 10px; }
+  .covid-choice--measure button { flex: 1; height: 36px; padding: 0 5px; }
   .covid-path { padding: 12px; font-size: 20px; line-height: 28px; }
   .covid-path i { padding: 0 8px; }
   .covid-stage { padding: 12px; }
-  .covid-stage__body { height: auto; min-height: 190px; }
+  .covid-stage__body { height: auto; min-height: 150px; margin: 8px 0; }
   /* The map is as tall as its own outline needs: low for the world, taller for California. */
   .covid-map, .covid-map svg { height: auto; }
   .covid-map { flex: none; }
@@ -194,9 +202,17 @@
   .covid-play { flex-basis: 60px; }
   .covid-track { order: -1; flex: 1 1 100%; border-bottom: var(--stroke) solid var(--border); }
   .covid-date { flex: 1 1 0; min-width: 0; padding: 10px 12px; }
-  .covid-pair > figure { padding: 12px; }
+  /* Both maps fit on one screen: the figure is about the difference between them. */
+  .covid-pair > figure { gap: 6px; padding: 10px 12px; }
+  .covid-pair .covid-legend { min-height: 0; font-size: 13px; line-height: 18px; }
+  .covid-pair li:not(.covid-legend li) { padding: 1px 0; font-size: 15px; line-height: 21px; }
   .covid-pair figcaption { font-size: 20px; line-height: 26px; }
-  .covid-descent__map { height: 440px; padding: 12px; }
+  /* The map sits above the places that switch it and keeps its height, so nothing moves under the finger. */
+  .covid-descent { flex-direction: column-reverse; }
+  .covid-descent__map { flex: none; height: 300px; gap: 10px; padding: 12px; border-bottom: var(--stroke) solid var(--border); }
+  .covid-descent__steps { border-bottom: 0; }
+  .covid-descent__steps button { padding: 8px 12px; font-size: 14px; line-height: 18px; }
+  .covid-descent__steps b { font-size: 18px; line-height: 22px; }
   .covid-waves { padding: 12px; }
   .covid-waves__row { flex-wrap: wrap; gap: 2px 12px; }
   .covid-waves__row > :first-child, .covid-waves__row > :last-child { flex: 1 0 40%; }
@@ -218,5 +234,52 @@
   .covid-path button::after { content: ''; position: absolute; inset: -8px -4px; }
   .covid-path__menu select { top: -8px; height: calc(100% + 16px); }
   .covid-path { row-gap: 12px; }
+}
+/* Small screens: whatever is changed must be seen changing. The list is a panel over the lower half of the screen
+   (the right side in landscape) and the chart moves into the other half. */
+@media (max-width: 1000px), (max-height: 500px) {
+  .covid .covid-choose { order: 2; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 12px; border-top: var(--stroke) solid var(--border); color: #b3b3b3; }
+  .covid-choose__marks { display: flex; gap: 3px; overflow: hidden; }
+  .covid-choose__marks i { flex: none; width: 10px; height: 10px; }
+  .covid-choose span:nth-child(2) { white-space: nowrap; }
+  .covid-choose b { margin-left: auto; font-weight: 400; color: #fff; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .covid-picker { display: none; }
+  .covid-picker.is-open { position: fixed; z-index: 50; left: 0; right: 0; bottom: var(--sheet-bottom, 0px); display: flex; height: var(--sheet-height, 52dvh); padding-bottom: env(safe-area-inset-bottom); background: #000; border: 0; border-top: 2px solid var(--border); }
+  .covid-picker ul { min-height: 0; margin-top: 0; }
+  .covid-picker__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; color: #b3b3b3; white-space: nowrap; }
+  .covid-picker__head .covid-choice--measure { flex: none; }
+  .covid-picker__head .covid-choice--measure button { padding: 0 14px; }
+  .covid-picker__head > button { align-self: stretch; padding: 0 18px !important; background: #fff !important; color: #000 !important; }
+  .covid-search { height: 44px; border-top: 1px solid var(--subtle); border-bottom: 1px solid var(--subtle); }
+  /* Sorting and quick selection share one row, so more of the list shows. */
+  .covid-picker__bars { display: flex; justify-content: space-between; padding: 0 12px; }
+  .covid-picker .covid-picker__bar { padding: 0; }
+  .covid-picker__bar > span:first-child { display: none; }
+  /* The keyboard leaves little room, so the results come first while typing. */
+  .covid-picker[data-typing] .covid-picker__bars { display: none; }
+  .covid-picker[data-typing] ul { border-top: 0; }
+  /* Safari leaves a strip between the panel and the keyboard. */
+  .covid-picker[data-typing]::after { content: ''; position: absolute; inset: 100% 0 auto; height: 200px; background: #000; }
+  /* While choosing, the whole outline fits into the free half. */
+  .is-choosing .covid-stage__head > div { display: none; }
+  .is-choosing .covid-stage__body { height: auto; min-height: 0; justify-content: flex-start; }
+  .is-choosing .covid-map { flex: none; }
+  .is-choosing .covid-map svg { height: auto; max-height: calc(48dvh - 120px); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .covid-stage__body { height: calc(100dvh - 70px); }
+  .covid-picker.is-open { top: 0; bottom: 0; left: auto; width: 46vw; height: auto; border-top: 0; border-left: 2px solid var(--border); }
+  .is-choosing .covid-map svg { max-height: calc(100dvh - 90px); }
+  .is-choosing .covid-date { display: none; }
+  /* Above the sticky site header, which would cover the map. */
+  .covid-board.is-choosing { position: relative; z-index: 45; background: #000; width: calc(54vw - 24px); margin-left: 12px; }
+}
+@media (pointer: coarse) {
+  .covid-tapped { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; color: #b3b3b3; }
+  .covid-tapped p { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .covid-tapped p span { color: #fff; }
+  .covid-tapped b { font-weight: 400; }
+  .covid-tapped button { flex: none; height: 40px; padding: 0 12px; border: 1px solid var(--subtle); color: #fff; }
+  .covid-tapped button[aria-pressed="true"] { background: #fff; color: #000; }
 }
 @media (prefers-reduced-motion: reduce) { .covid * { transition: none !important; } }

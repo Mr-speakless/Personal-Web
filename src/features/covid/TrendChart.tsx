@@ -22,7 +22,7 @@ export function TrendChart({ lines, dates, label, hovered, onHover, caption }: {
   const [at, setAt] = useState<{ index: number; pointer: Pointer } | null>(null)
   const [area, leave, cancel] = useReadout<SVGSVGElement>(at !== null, () => setAt(null))
   const narrow = width < 560
-  const height = narrow ? 340 : 520
+  const height = narrow ? 240 : 520
   const margin = { top: 16, right: narrow ? 8 : 150, bottom: 32, left: 52 }
   const inner = { width: Math.max(1, width - margin.left - margin.right), height: height - margin.top - margin.bottom }
   const ticks = useMemo(() => ticksFor(Math.max(0, ...lines.flatMap((line) => line.values.map((value) => value ?? 0)))), [lines])
@@ -52,7 +52,7 @@ export function TrendChart({ lines, dates, label, hovered, onHover, caption }: {
   const show = (event: React.PointerEvent<SVGSVGElement>) => {
     const plot = event.currentTarget.getBoundingClientRect()
     const ratio = (event.clientX - plot.left - margin.left) / inner.width
-    setAt({ index: Math.round(Math.min(1, Math.max(0, ratio)) * (dates.length - 1)), pointer: { x: event.clientX - plot.left, y: Math.min(event.clientY - plot.top, narrow ? 0 : 160), width } })
+    setAt({ index: Math.round(Math.min(1, Math.max(0, ratio)) * (dates.length - 1)), pointer: { x: event.clientX - plot.left, y: Math.min(event.clientY - plot.top, 160), width } })
   }
   return <div className="covid-trend" ref={box}>
     <svg width={width} height={height} role="img" aria-label={label} ref={area}
@@ -67,7 +67,10 @@ export function TrendChart({ lines, dates, label, hovered, onHover, caption }: {
         <text x={margin.left + inner.width + 18} y={top + 4} className="covid-trend__name">{caption(line.name).length > 19 ? `${caption(line.name).slice(0, 18)}…` : caption(line.name)}</text>
       </g>)}
     </svg>
-    {at && index !== null && <Tooltip pointer={at.pointer}><b>{formatDate(dates[index])}</b>
+    {narrow && <div className="covid-values" aria-live="off"><p>{formatDate(dates[index ?? dates.length - 1])}</p>
+      <ul>{drawn.map((line) => <li key={line.name}><i style={{ background: line.color }} /><span>{caption(line.name)}</span><span>{formatValue(line.values[index ?? line.values.length - 1] ?? null)}</span></li>)}</ul>
+    </div>}
+    {!narrow && at && index !== null && <Tooltip pointer={at.pointer}><b>{formatDate(dates[index])}</b>
       {[...drawn].sort((a, b) => (b.values[index] ?? -1) - (a.values[index] ?? -1)).map((line) => <span key={line.name} className="covid-tip__row"><i style={{ background: line.color }} />{caption(line.name)}<span>{formatValue(line.values[index] ?? null)}</span></span>)}
     </Tooltip>}
   </div>

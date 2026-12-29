@@ -1,5 +1,7 @@
 # 最新交接快照
 
+> 2026-12-29 COVID19 手机端交互重做（用户要求优化后上线）：原则是“操作和它的反馈在同一屏”。地区列表改成下半屏面板（横屏在右侧），打开、收起键盘、转屏后图都会回到另一半屏；地图先点看数值，再选 Select 或 Open；折线图数值列在图下跟随手指；下钻图地图在上、地点在下。iPhone 18 Pro 模拟器 Safari 竖屏实测，另查 320px、844×390、1512px；真机、Android 未验证，待用户手机验收。
+
 > 2026-12-29 COVID19 手机端修复（用户要求测试后上线，推送到 main）：触屏读数在抬手后保留、点别处关闭（`hooks.ts` 的 `useReadout`）；手机地图高度随轮廓；触屏点按区域加大；iOS 日期左对齐。iPhone 18 Pro 模拟器 Safari 实测，320/402/844/1512px 无溢出；真机、Android 未验证。
 
 > 2026-12-28 COVID19 项目页重做（用户 2026-12-28 确认上线，推送到 main 由 Actions 发布；版本见 git log）：三张截图换成可操作的 dashboard（`src/features/covid/`、`src/pages/CovidStory.tsx`），下方新增空间不平等、时间不平等两组联动图和构建说明。数据源与原 dashboard 相同（线上 JSON）。地图分级、地区选择器、On day 口径都已重新设计，理由见 ARCHITECTURE.md。

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { covid } from '../../config/covid'
 import { FIRST_DATE, LAST_DATE, formatDate, formatValue, hasMap, keyOf, loadFrame, loadLevel, loadSeries, loadWhole, modeLabel, readyFrame, seriesValues, shiftDate, valueOf, type Frame, type Mode, type Path, type Series } from './data'
 import { useLoaded } from './hooks'
@@ -62,6 +62,13 @@ export function Dashboard() {
   const [coloured, setColoured] = useState<'all' | 'selected'>('all')
   const [fit, setFit] = useState<'date' | 'period'>('date')
   const [hovered, setHovered] = useState<string | null>(null)
+  /** The region last touched on the map; it stays marked, with its value and what can be done with it below the map. */
+  const [tapped, setTapped] = useState<string | null>(null)
+  const [choosing, setChoosing] = useState(false)
+  const chart = useRef<HTMLDivElement>(null)
+  // The panel covers the lower half of the screen, so the chart moves into the upper half when it opens.
+  const showChart = () => chart.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  useEffect(() => { if (choosing) showChart() }, [choosing])
 
   const place = keyOf(path)
   const level = useLoaded(place, () => loadLevel(path))
@@ -96,7 +103,7 @@ export function Dashboard() {
     const free = selection.indexOf(null)
     select(free >= 0 ? selection.map((item, i) => (i === free ? name : item)) : [...selection, name])
   }
-  const go = (next: Path) => { setPath(next); setHovered(null) }
+  const go = (next: Path) => { setPath(next); setHovered(null); setTapped(null) }
   const pick = (name: string) => { if (current?.byName.get(name)?.children) go([...path, name]); else toggle(name) }
 
   const values = useMemo(() => new Map(regions.map((region) => [region.name, valueOf(region, frame, mode)] as [string, number | null])), [regions, frame, mode])
@@ -144,7 +151,7 @@ export function Dashboard() {
   const note = scale && fit === 'date' && spread < 1.6 && values.size > 1 ? `Close values: the highest is ${spread.toFixed(1)} times the lowest, so the tones stay close too.` : undefined
 
   return <><Choice kind="view" label="Chart" value={view} onChange={setView} options={[['map', 'Map'], ['lines', 'Lines']]} />
-  <div className="covid-board frame">
+  <div className={`covid-board frame ${choosing ? 'is-choosing' : ''}`}>
     <div className="covid-controls">
       <Choice label="Count" value={mode.metric} onChange={(metric) => setMode({ ...mode, metric })} options={[['cases', 'Cases'], ['deaths', 'Deaths']]} />
       <Choice label="Time" value={mode.time} onChange={(time) => setMode({ ...mode, time })} options={[['to-date', 'To date'], ['on-day', 'On day']]} />
@@ -152,7 +159,7 @@ export function Dashboard() {
     </div>
     <PlacePath key={place} path={path} inside={regions.filter((region) => region.children).map((region) => region.name)} onGo={go} />
     <div className="covid-main">
-      <div className="covid-stage">
+      <div className="covid-stage" ref={chart}>
         <div className="covid-stage__head"><p>{title}</p>
           {view === 'map' && <div>
             <label>Color <select value={coloured} onChange={(event) => setColoured(event.target.value as typeof coloured)}><option value="all">all {noun}</option><option value="selected">selected only</option></select></label>
@@ -169,17 +176,27 @@ export function Dashboard() {
                     : !seriesNow ? <Notice text="Loading…" />
                       : <TrendChart lines={lines} dates={dates} label={`${title}: ${names.join(', ')}`} hovered={hovered} onHover={setHovered} caption={caption} />
                 : hasMap(path)
-                  ? <RegionMap path={path} label={`${path[path.length - 1] ?? 'World'}. ${title}`} values={values} scale={scale} outlined={selected} focus={focus} hovered={hovered} onHover={setHovered} onPick={pick}
+                  ? <RegionMap path={path} label={`${path[path.length - 1] ?? 'World'}. ${title}`} values={values} scale={scale} outlined={selected} focus={focus} hovered={hovered ?? tapped} onHover={setHovered} onPick={pick} onTap={setTapped}
                     hint={(name) => { const region = current.byName.get(name); return region?.caption || (region?.children ? 'Click to open' : selected.has(name) ? 'Click to deselect' : 'Click to select') }} />
                   : <Ranking values={[...values].filter(([name]) => !focus || focus.has(name))} scale={scale} hovered={hovered} onHover={setHovered} onPick={pick} />}
         </div>
+        {view === 'map' && hasMap(path) && <div className="covid-tapped">{tapped && values.has(tapped)
+          ? <><p><span>{caption(tapped)}</span><b>{formatValue(values.get(tapped) ?? null)}</b></p>
+            <button type="button" aria-pressed={selected.has(tapped)} onClick={() => toggle(tapped)}>{selected.has(tapped) ? 'Selected' : 'Select'}</button>
+            {!!current?.byName.get(tapped)?.children && <button type="button" onClick={() => go([...path, tapped])}>Open ›</button>}</>
+          : <p>Tap a place to see its value.</p>}</div>}
         {view === 'map' && regions.length > 0 && <Legend scale={scale} noData={[...values.values()].includes(null)} note={!hasMap(path) ? `There is no matching map for ${path[path.length - 1]}, so its ${noun} are ranked instead.` : note} />}
       </div>
       {current && regions.length > 0 && <RegionPicker key={place} level={current} noun={noun} regions={regions} values={values} selection={selection} sort={sort.by} ascending={sort.ascending} onSort={(by, ascending) => setSort({ by, ascending })}
-        onToggle={toggle} onSelect={select} onOpen={(name) => go([...path, name])} hovered={hovered} onHover={setHovered} />}
+        onToggle={toggle} onSelect={select} onOpen={(name) => go([...path, name])} hovered={hovered ?? tapped} onHover={setHovered}
+        open={choosing} onClose={() => setChoosing(false)} onShowChart={showChart} head={<Choice label="Chart" value={view} onChange={setView} options={[['map', 'Map'], ['lines', 'Lines']]} />} />}
     </div>
     <Timeline from={range.from} to={range.to} date={date} onDate={setDate} prepare={(day) => loadFrame(path, day)}
       onPlay={() => setFit('period')} onRange={(from, to) => { setRange({ from, to }); setDate((shown) => (shown < from ? from : shown > to || shown === range.to ? to : shown)) }} />
+    <button type="button" className="covid-choose" onClick={() => setChoosing(true)} aria-expanded={choosing}>
+      <span className="covid-choose__marks" aria-hidden="true">{selection.map((name, slot) => name && <i key={name} style={{ background: lineColor(slot) }} />)}</span>
+      <span>{names.length} selected</span><b>Choose {noun}</b>
+    </button>
     <p className="visually-hidden" aria-live="polite">{hovered && values.has(hovered) ? `${hovered}: ${formatValue(values.get(hovered) ?? null)}` : ''}</p>
   </div></>
 }
