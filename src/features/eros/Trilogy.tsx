@@ -211,8 +211,8 @@ export function Trilogy() {
         </svg>
 
         <div className="trilogy__panel">
-          <div className="trilogy__tabs" role="group" aria-label="Stage">
-            {STAGES.map(({ id, name }, i) => <button type="button" className={i === stage && running ? 'is-running' : ''} style={{ animationDuration: `${STAGE_MS}ms` }} aria-pressed={i === stage} onClick={() => pick(i)} key={id}>{name}</button>)}
+          <div className="trilogy__tabs cells" role="group" aria-label="Stage">
+            {STAGES.map(({ id, name }, i) => <button type="button" className={i === stage && running ? 'frame is-running' : 'frame'} style={{ animationDuration: `${STAGE_MS}ms` }} aria-pressed={i === stage} onClick={() => pick(i)} key={id}>{name}</button>)}
           </div>
           <div className="trilogy__text" key={stage}>{STAGES[stage].text.map((line) => <p key={line}>{line}</p>)}</div>
           <Icons stage={stage} tall={tall} key={`icons-${stage}`} />
