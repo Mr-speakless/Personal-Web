@@ -139,7 +139,8 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 | 段落 | 实现 |
 | --- | --- |
 | Smoking、Marcuse、Oral Stage、Corollary | 图文两栏；人物抠图原图有直边，下半身由圆盘裁切 |
-| Oral Activities | 两组动作 → 两种动势 → 口香糖的关系图 |
+| Oral Activities | 两组动作 → 两种动势 → 口香糖的关系图；图片全部黑白（画板 5 对粉色原图去色），标签为深红渐变条、白字居中 |
+| Reverse Rubbing | 原稿写作 Reverse Topography，用户 2026-12-29 确认指“拓印”，要求更正。桌面横排；手机竖排，画板 5 的粉红色带竖放在图后，箭头向下 |
 | Video Practice | 视频 `3lSUb1UaHg4` 与横向漂移的胶片条 |
 | Visual Practice | `GumWall`：原设计的白边改为黑底，只保留透明袋自身的反光和封口；2D Print / 1D Line 两档，先勾线再淡出图形，切回时线先缩回、图形再出现；红线由原图描迹（`gumLines.ts`） |
 | Metaphor | 图片保持小尺寸，不超过原图清晰度 |
@@ -149,5 +150,5 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 | Three Chapters | `Chapters`：每章一页，按钮、方向键、滑动翻页；文字与剧照对应；Expire 之后回到 The Birth |
 
 - 小标题 “Three Chapters” 与 “Chewing gum holds both.” 为实现时所加；代码为节选。
-- 手机版（≤900px 竖屏排版，用户要求“操作和结果在同一屏、控件在下、不依赖悬停”）：Trilogy 为 17 格宽，图形、图标、文字、切换格共 27 格高，可左右滑动换阶段；口香糖袋竖放、每行三个，切换在下；三章为“图 → 当前段落 → 章节切换”，滑动逐张翻图并接到下一章；硬件图和流程图另画竖版（`TallHardware`、`TallFlow`），省去中间的电路板，代码默认收起；关系图改为自上而下；Making 照片横滑。滑动手势在 `src/hooks/swipe.ts`，断点常量为 `PORTRAIT`。
+- 手机版（≤900px 竖屏排版，用户要求“操作和结果在同一屏、控件在下、不依赖悬停”）：Trilogy 为 17 格宽，图形、图标、文字、切换格共 27 格高，可左右滑动换阶段；口香糖袋竖放、每行三个，切换在下；三章为“图 → 缩略图 → 当前段落 → 章节切换”（缩略图用户要求保留，提示还有更多图），滑动逐张翻图并接到下一章；硬件图和流程图另画竖版（`TallHardware`、`TallFlow`），省去中间的电路板，代码默认收起；关系图改为自上而下；Making 照片横滑。滑动手势在 `src/hooks/swipe.ts`，断点常量为 `PORTRAIT`。
 - 参数：`useDevice.ts` 的 `DEVICE`（阈值、行程时间、自动循环）；其余时长在对应组件与 CSS 中。

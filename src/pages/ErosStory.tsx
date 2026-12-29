@@ -101,9 +101,9 @@ export function ErosStory() {
     </div>
 
     <div className="eros-col">
-      <div className="story-sub"><h3>Reverse Topography</h3></div>
-      <p className="eros-lead">Through reverse topography, gum that has been chewed in the mouth is converted into randomized shapes. The shapes are then further refined into lines. This is a process of downscaling: 3D, 2D, 1D.</p>
-      <ol className="eros-topography">
+      <div className="story-sub"><h3>Reverse Rubbing</h3></div>
+      <p className="eros-lead">Through reverse rubbing, gum that has been chewed in the mouth is converted into randomized shapes. The shapes are then further refined into lines. This is a process of downscaling: 3D, 2D, 1D.</p>
+      <ol className="eros-rubbing">
         <li><div><img className="is-mouth" src={`${dir}/gum/mouth.webp`} alt="Gum in an open mouth" loading="lazy" /></div>Chewing</li>
         <li><div><img className="is-lump" src={`${dir}/gum/lump.webp`} alt="A lump of chewed gum" loading="lazy" /></div>3D</li>
         <li><div><img src={`${dir}/gum/print-04.webp`} alt="Print of the chewed gum" loading="lazy" /></div>2D</li>
