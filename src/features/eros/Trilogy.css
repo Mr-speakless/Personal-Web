@@ -1,0 +1,86 @@
+/* --c is one square of the grid. Every block is placed and sized in whole squares, and text runs one line per square. */
+.trilogy { margin-top: 120px; padding: 28px 0; background: #1e1e1e url('/assets/eros/trilogy/grain.webp') center top / 1800px auto; }
+.trilogy__board { width: min(1600px, calc(100% - 2 * var(--page-padding))); margin: 0 auto; container-type: inline-size; }
+.trilogy__sheet { --c: calc(100cqw / 45); position: relative; height: calc(27 * var(--c)); font-size: calc(.72 * var(--c)); line-height: var(--c); }
+.trilogy p { margin: 0; }
+.trilogy__grid { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgb(125 125 125 / .8); stroke-width: .017; }
+
+.trilogy__intro { position: absolute; left: var(--c); top: var(--c); width: calc(11 * var(--c)); font-size: calc(.62 * var(--c)); }
+.trilogy__intro .story-sub { width: 100%; margin: 0 0 var(--c); padding: 0; font-size: calc(.86 * var(--c)); line-height: var(--c); }
+
+/* The artwork keeps the proportions, fills and opacities of the design file. */
+.trilogy__triangle { position: absolute; left: calc(2.185 * var(--c)); top: calc(4 * var(--c)); width: calc(25.63 * var(--c)); height: calc(21 * var(--c)); overflow: visible; }
+/* The stage being told is bright; the two others step back. */
+.trilogy__shade { opacity: .34; }
+.trilogy__light { opacity: 0; transition: opacity 900ms var(--ease); }
+.trilogy__light.is-lit { opacity: 1; }
+.trilogy__bar { fill: #f59d98; opacity: .16; transition: opacity 900ms var(--ease); }
+.trilogy__cell { fill: #262626; stroke: rgb(255 255 255 / .6); transition: fill 900ms var(--ease); }
+.is-lit > .trilogy__bar { opacity: 1; }
+.is-lit > .trilogy__cell { fill: #484444; }
+.trilogy__hit { fill: transparent; cursor: pointer; }
+.trilogy__names { fill: #fff; font-size: 18px; pointer-events: none; }
+.trilogy__names text { opacity: .35; transition: opacity 900ms var(--ease); }
+.trilogy__names .is-lit { opacity: 1; }
+@media (hover: hover) {
+  .trilogy__third:not(.is-lit):hover .trilogy__cell { fill: #3a3838; }
+  .trilogy__third:not(.is-lit):hover > .trilogy-eros { opacity: .8; }
+  .trilogy__third:not(.is-lit):hover .trilogy__bar { opacity: .5; }
+}
+
+.trilogy-eros path, .trilogy__third > .trilogy-eros { transform-box: fill-box; transform-origin: center; }
+.trilogy__third > .trilogy-eros { opacity: .28; transition: transform 1100ms var(--ease), opacity 900ms var(--ease); }
+.is-lit > .trilogy-eros { opacity: 1; transform: scale(1.16); }
+.trilogy-eros.is-birth path { animation: trilogy-breath 3.6s ease-in-out infinite; }
+.trilogy-eros.is-confront path { animation: trilogy-breath 1.5s ease-in-out infinite; }
+.trilogy-sweep { transform-box: fill-box; transform-origin: center; animation: trilogy-sweep 16s linear infinite; }
+@keyframes trilogy-breath { 50% { transform: scale(1.07); } }
+@keyframes trilogy-sweep { to { transform: rotate(1turn); } }
+
+.trilogy__panel { position: absolute; left: calc(29 * var(--c)); top: var(--c); width: calc(15 * var(--c)); }
+.trilogy__tabs { display: flex; height: calc(2 * var(--c)); outline: 1px solid #fff; }
+.eros .trilogy__tabs button { position: relative; flex: 1 1 0; text-align: center; font-size: calc(.72 * var(--c)); transition: background 350ms, color 350ms; }
+.trilogy__tabs button + button { box-shadow: -1px 0 #fff; }
+.eros .trilogy__tabs button[aria-pressed=true] { background: #fff; color: #000; }
+@media (hover: hover) { .eros .trilogy__tabs button[aria-pressed=false]:hover { background: rgb(255 255 255 / .16); } }
+.trilogy__tabs button::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: #d9706c; transform: scaleX(0); transform-origin: left; }
+.trilogy__tabs .is-running::after { animation: trilogy-time linear both; animation-duration: inherit; }
+@keyframes trilogy-time { to { transform: scaleX(1); } }
+
+.trilogy__text { height: calc(6 * var(--c)); margin-top: var(--c); animation: trilogy-in 700ms var(--ease); }
+.trilogy__text p + p { margin-top: var(--c); }
+@keyframes trilogy-in { from { opacity: 0; transform: translateY(14px); } }
+
+.trilogy__icons { display: block; width: 100%; height: calc(11 * var(--c)); margin-top: var(--c); overflow: visible; fill: #fff; font-size: .62px; }
+.trilogy__icon { transform-box: fill-box; transform-origin: center; animation: trilogy-pop 700ms var(--ease) backwards; }
+@keyframes trilogy-pop { from { opacity: 0; transform: scale(.86); } }
+.trilogy__icon circle { fill: #1e1e1e; stroke: #fff; stroke-width: .035; }
+.trilogy__links { fill: none; stroke: #fff; stroke-width: .035; stroke-dasharray: .2 .2; animation: trilogy-flow 900ms linear infinite; }
+@keyframes trilogy-flow { to { stroke-dashoffset: -.4; } }
+
+.eros .trilogy__cycle { position: absolute; left: calc(29 * var(--c)); top: calc(23 * var(--c)); display: flex; align-items: center; gap: var(--c); width: calc(15 * var(--c)); height: calc(2 * var(--c)); font-size: calc(.56 * var(--c)); line-height: calc(.7 * var(--c)); }
+.trilogy__cycle svg { flex: none; width: calc(2 * var(--c)); height: calc(2 * var(--c)); overflow: visible; }
+.trilogy__arrows { fill: #fff; transition: transform 1100ms var(--ease); }
+
+/* Portrait: 17 squares wide. Intro, then one screen (picture, icons, text, switch in 28 rows), then the note on the cycle. */
+@media (max-width: 900px) {
+  .trilogy { margin-top: 64px; padding: 12px 0; background-size: 1100px auto; }
+  .trilogy__board { width: min(480px, calc(100% - 24px)); }
+  .trilogy__sheet { --c: calc(100cqw / 17); height: auto; padding: var(--c); overflow: clip; outline: 1px solid rgb(125 125 125 / .8); font-size: calc(.75 * var(--c)); }
+  .trilogy__grid { height: calc(60 * var(--c)); stroke-width: .035; }
+  .trilogy__intro, .trilogy__triangle, .trilogy__panel, .eros .trilogy__cycle { position: relative; left: auto; top: auto; width: 100%; }
+  .trilogy__intro { font-size: calc(.75 * var(--c)); }
+  .trilogy__intro .story-sub { font-size: calc(.95 * var(--c)); }
+  .trilogy__stage { margin: var(--c) 0; touch-action: pan-y; }
+  .trilogy__triangle { display: block; height: calc(11 * var(--c)); }
+  .trilogy__names { font-size: 32px; }
+  .trilogy__panel { display: flex; flex-direction: column; }
+  .trilogy__icons { order: 1; height: calc(5 * var(--c)); font-size: .56px; }
+  .trilogy__text { order: 2; height: calc(6 * var(--c)); margin-top: var(--c); }
+  .trilogy__tabs { order: 3; margin-top: var(--c); }
+  .eros .trilogy__tabs button { font-size: calc(.75 * var(--c)); }
+  .eros .trilogy__cycle { height: calc(3 * var(--c)); font-size: calc(.65 * var(--c)); line-height: var(--c); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trilogy *, .trilogy ::after { animation: none !important; }
+}

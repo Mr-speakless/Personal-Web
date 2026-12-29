@@ -1,5 +1,10 @@
 # 最新交接快照
 
+> 2026-12-29 Eros Trilogy 项目页重做，桌面版与手机版（用户当日要求测试后直接上线，推送到 main 由 Actions 发布；版本见 git log）。Inspiration & Research 以上不动，以下按网页纵向浏览重排；设计原文是 OpenPencil 文档 `Protfolio2025` 的画板 4–8。代码在 `src/pages/ErosStory.tsx`、`ErosStory.css` 与 `src/features/eros/`，素材在 `public/assets/eros/`，对应关系与手机版做法见 docs/design-map.md「Eros 正文」。
+> 用户已认可：桌面版整体、Trilogy 三角靠左与右侧内容的排版、肌电阈值 7000。最后一轮修改：去掉连接线，改用明暗区分当前阶段；循环图标按真实圆心旋转、三角居中；Visual Practice 只留 2D / 1D 两档并可逆播放；Confront 首图转黑白。
+> 已验证：typecheck、lint、build；内置浏览器 360 / 390 / 768 / 1024 / 1512 px 无横向溢出；390×664 下 Trilogy、口香糖袋、三章、硬件图、流程图各自一屏内完整；iPhone 18 Pro 模拟器 Safari 里 Trilogy 与三章的左右滑动、口香糖袋点按。未验证：真机、Android、Firefox、减少动态效果。
+> 待用户确认：手机版观感；“Reverse Topography” 是否应为 “Reverse Rubbing / Frottage”（拓印）；NRF24 原写作 Bluetooth，已改为 wireless。旧素材 `public/assets/figma/eros/exports/` 中有不再引用的文件，暂未删除。
+
 > 2026-12-29 COVID19 手机端交互重做（用户要求优化后上线）：原则是“操作和它的反馈在同一屏”。地区列表改成下半屏面板（横屏在右侧），打开、收起键盘、转屏后图都会回到另一半屏；地图先点看数值，再选 Select 或 Open；折线图数值列在图下跟随手指；下钻图地图在上、地点在下。iPhone 18 Pro 模拟器 Safari 竖屏实测，另查 320px、844×390、1512px；真机、Android 未验证，待用户手机验收。
 
 > 2026-12-29 COVID19 手机端修复（用户要求测试后上线，推送到 main）：触屏读数在抬手后保留、点别处关闭（`hooks.ts` 的 `useReadout`）；手机地图高度随轮廓；触屏点按区域加大；iOS 日期左对齐。iPhone 18 Pro 模拟器 Safari 实测，320/402/844/1512px 无溢出；真机、Android 未验证。

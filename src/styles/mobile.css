@@ -198,36 +198,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .sitemap__node { max-width: 100%; white-space: normal; min-height: 34px; font-size: 14px; line-height: 19px; }
   .sitemap__root .sitemap__node { font-size: 17px; line-height: 22px; }
   .sitemap__top > .sitemap__item > .sitemap__node { font-size: 16px; line-height: 21px; }
-
-  /* ── Eros Trilogy ── */
-  .eros__section, .eros__chapters { gap: 16px; padding-top: 16px; }
-  .eros__section h3, .eros__chapters h3 { margin-top: 16px; font-size: 20px; line-height: 26px; }
-  .eros__section .story-paragraphs { width: 100%; }
-  .eros__body, .eros__lead, .eros__bubble-text, .eros__idea p:first-child { font-size: 18px; line-height: 27px; }
-  .eros__body p + p { margin-top: 18px; }
-  .eros__smoking .eros__body { flex: none; letter-spacing: 0; }
-  .eros__smoking-pics { max-width: 100%; margin: 0 auto; }
-  .eros__theory-left figure { gap: 12px; }
-  .eros__theory-left figure img { width: 100%; }
-  .eros__callout { flex: 1 1 0; min-width: 0; padding: 14px 16px; font-size: 15px; line-height: 23px; }
-  .eros__freud img { width: 112px; }
-  .eros__idea { padding: 24px 12px; }
-  .eros__idea p:last-child { font-size: 20px; line-height: 28px; }
-  /* Collages: artwork stays composed, its caption drops underneath at reading size. */
-  .eros__collage { aspect-ratio: auto; display: flex; flex-direction: column; }
-  .eros__collage-box { display: none; }
-  .eros__collage p { position: static; width: auto; order: 2; margin-top: 12px; font-size: 15px; line-height: 23px; }
-  .eros__collage--lines { display: block; position: relative; padding-top: 40%; }
-  .eros__collage--lines p, .eros__collage--bags p { position: static; width: auto; }
-  .eros__collage--lines .eros__collage-gum { width: 40%; height: auto; aspect-ratio: 188 / 220; top: 0; left: 6%; }
-  .eros__collage--lines .eros__collage-proto { left: 46%; width: 46%; height: auto; aspect-ratio: 216 / 234; }
-  .eros__collage--bags { display: block; position: relative; padding-top: 44%; }
-  .eros__collage--bags .eros__collage-bag { top: 2%; height: auto; aspect-ratio: 251 / 213; }
-  .eros__collage--bags .eros__collage-bubble { height: auto; aspect-ratio: 386 / 257; }
-  .eros__bleed { margin-top: 24px; }
-  .eros__chapter-row { gap: 32px; }
-  .eros__chapter-row > .eros__chapter { flex: none; width: 100%; }
-  .eros__chapter h3 { margin-bottom: 4px; }
 }
 
 /* Very narrow phones: the name would collide with the links; it is still on every page's content. */

@@ -261,7 +261,7 @@ export const projects: Project[] = [
     slug: 'eros-trilogy', path: '/work/eros-trilogy', title: 'Eros Trilogy', cardTitle: 'ErosTrilogy',
     cardType: 'Art Installation', cardSector: 'Fine Art', cardDate: 'Apr / 2024',
     cardImage: `${cards}/eros-default.webp`, cardHover: `${cards}/eros-hover.webp`, cover: media.eros.imgPlaceHolder, symbol: media.eros.imgSkillVi,
-    intro: 'I use myoelectric sensors to sense the activity of the human mouth and control a giant airbag that represents re-pressed Eros, switching back and forth between tense and soothing states. This led to the production of an experimental video and a short interactive narrative.',
+    intro: 'I use myoelectric sensors to sense the activity of the human mouth and control a giant airbag that represents repressed Eros, switching back and forth between tense and soothing states. This led to the production of an experimental video and a short interactive narrative.',
     specifications: [
       ['Type', 'New Media Art, interactive Installation, experimental film'],
       ['Tools', 'Arduino, sensors, servo, projection'],

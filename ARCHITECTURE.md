@@ -28,7 +28,7 @@
 
 ## 页面与内容
 
-主页以卡片复用八个项目；卡片链接由项目的 `path` 字段确定。卡片 Default 状态整卡满铺图片，Hover 才展开 144px 元信息。共用详情页面渲染封面、介绍、规格，然后由 `ProjectBlocks` 按 `blocks` 顺序输出标题、段落、视频与裁切图片（`aspect-ratio` 来自 Figma 裁切框，`object-fit: cover`），图片列最大 1200px 居中。CAPE 与 Eros Trilogy 使用定制正文：CAPE 正文为 `CapeStory.tsx` + `CapeStory.css` 的 HTML 排版（素材清单 `src/content/capeAssets.ts`），Eros 的三处研究拼贴与气泡遮罩为导出，其余为 HTML/Flex。
+主页以卡片复用八个项目；卡片链接由项目的 `path` 字段确定。卡片 Default 状态整卡满铺图片，Hover 才展开 144px 元信息。共用详情页面渲染封面、介绍、规格，然后由 `ProjectBlocks` 按 `blocks` 顺序输出标题、段落、视频与裁切图片（`aspect-ratio` 来自 Figma 裁切框，`object-fit: cover`），图片列最大 1200px 居中。CAPE 与 Eros Trilogy 使用定制正文：CAPE 正文为 `CapeStory.tsx` + `CapeStory.css` 的 HTML 排版（素材清单 `src/content/capeAssets.ts`），Eros 正文为 `ErosStory.tsx` + `ErosStory.css`，可交互部分在 `src/features/eros/`：`Device`（电路图、流程图、代码，共用 `useDevice` 的模拟状态机）、`GumWall`、`Trilogy`、`Chapters`。
 
 桌面以 Flexbox 表达 2:1:1 导航、卡片行、信息栏、研究区。主体按可用宽度伸缩，内容决定高度。手机端沿用桌面设计语言（细线框、四角标记），只调整排版和导航位置（手机端在底部），见 `mobile.css` 顶部的字号规范。75% 的介绍区以容器宽度计算。
 

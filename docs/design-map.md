@@ -12,7 +12,7 @@
 | COVID19 `71:8287` | `/work/covid19/` | 同上 | 同上 |
 | Eureka `71:8402` | `/work/eureka/` | 同上（双列 `columns`） | 同上；补齐 R5/R6 素材 |
 | CAPE `71:8517` | `/work/cape/` | `CapeStory` | 2026-12-28 正文第六版：原稿顺序 + 全站 1200px 栏（见「CAPE 正文」）；待用户视觉验收 |
-| ErosTrilogy `80:8779` | `/work/eros-trilogy/` | `ErosStory` | 2026-09-19 按 Figma 重建（分区读取 139:8795、133:7567、133:7775、133:7934、133:8428） |
+| ErosTrilogy `80:8779` | `/work/eros-trilogy/` | `ErosStory` | 2026-12-29 正文按 OpenPencil `Protfolio2025` 画板 4–8 重做，见「Eros 正文」；此前为 2026-09-19 的 Figma 版 |
 | JG / Components & States `12:8` | 共用 | Navigation、Footer、ProjectCard 等 | 已读取并应用，待用户视觉验收 |
 
 ## annotation 与实现
@@ -38,7 +38,7 @@
 
 `src/content/projects.ts` 的 `blocks` 按 Figma 画板顺序列出：`heading`（Heading 71:7908：上方 40px、通栏细线、56px）、`paragraphs`（Paragraph 71:7873：1200px 列、28px/29.4、段间 28px）、`note`（44px）、`video`（列内 16:9）、`media`（一行图片：1 张=通栏、2 张=对开，间距 28px）、`columns`（并排的图片堆叠，可指定各列宽度比例与居中）。每张图带 `ratio = Figma 裁切框宽/高`，用 `aspect-ratio + object-fit: cover` 复现 Figma 的自动裁切；`full(src, h)`/`half(src, h)` 辅助函数直接填 Figma 中 1200/586 宽框的高度。CoverImage 为 1068:601 裁切、40px 上下留白、右下 27×60px 黑底标题；/INTRO 为内联 12px 标签 + 44px；/SPECIFICATIONS 为 160px 标签列 + 分隔线行 + 188px 符号。
 
-Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 2240、SmokingPics）与气泡遮罩为 Figma 导出，位于 `public/assets/figma/eros/exports/`；Metaphor 两组拼贴按 Figma 返回的百分比定位。CAPE 见下方「CAPE 正文」一节。
+（以下 Eros 部分为旧版记录，2026-12-29 起以「Eros 正文」一节为准。）Eros 与 CAPE 为定制页面：Eros 的三处研究拼贴（Group 2239、Group 2240、SmokingPics）与气泡遮罩为 Figma 导出，位于 `public/assets/figma/eros/exports/`；Metaphor 两组拼贴按 Figma 返回的百分比定位。CAPE 见下方「CAPE 正文」一节。
 
 ## Work 卡片与 Hero（2026-09-19）
 
@@ -131,3 +131,23 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 - 路径栏：上级为链接，当前地区可下拉切换同级，末尾可打开下级；均为原生 select，键盘可用。
 - 颜色：黑底单色蓝六级，暗为低、亮为高；折线八色为固定顺序，已用色觉缺陷与对比度脚本检查。
 - 新增英文文案（各图说明与 Project Notes）由 AI 撰写，数字取自数据，待用户审阅。
+
+## Eros 正文（2026-12-29，用户指示，覆盖 Figma 旧版）
+
+来源：OpenPencil 文档 `Protfolio2025` 画板 4–8。影片与展览图部分未动。
+
+| 段落 | 实现 |
+| --- | --- |
+| Smoking、Marcuse、Oral Stage、Corollary | 图文两栏；人物抠图原图有直边，下半身由圆盘裁切 |
+| Oral Activities | 两组动作 → 两种动势 → 口香糖的关系图 |
+| Video Practice | 视频 `3lSUb1UaHg4` 与横向漂移的胶片条 |
+| Visual Practice | `GumWall`：原设计的白边改为黑底，只保留透明袋自身的反光和封口；2D Print / 1D Line 两档，先勾线再淡出图形，切回时线先缩回、图形再出现；红线由原图描迹（`gumLines.ts`） |
+| Metaphor | 图片保持小尺寸，不超过原图清晰度 |
+| Trilogy | `Trilogy`（用户 2026-12-29 第三轮）：三角图形照原版不改（路径、渐变、透明度由画板 6 导出到 `trilogyArt.ts`，喷砂底图与锥形渐变在 `public/assets/eros/trilogy/`），靠左；标题与说明在左上；右侧只显示当前阶段。版面为 45 × 27 格，`--c` 是一格，所有区块起止都在网格线上，文字一行一格，不得越出网格。三个切换格、三角的三个区域、循环箭头都能换阶段；当前角保持原亮度，另外两角连同小图形、文字一起变暗（`Trilogy.css` 的 `.trilogy__shade` 等）；自动轮播到用户操作为止 |
+| Storyboard、Sketch Brainstorm | 原手稿，手写字保留原样 |
+| Hardware Frame、Program Flow | `Device`：电路图、流程图、代码共用一套模拟状态（`useDevice.ts`），按 Chew 看装置反应；只是演示，不连接真实设备 |
+| Three Chapters | `Chapters`：每章一页，按钮、方向键、滑动翻页；文字与剧照对应；Expire 之后回到 The Birth |
+
+- 小标题 “Three Chapters” 与 “Chewing gum holds both.” 为实现时所加；代码为节选。
+- 手机版（≤900px 竖屏排版，用户要求“操作和结果在同一屏、控件在下、不依赖悬停”）：Trilogy 为 17 格宽，图形、图标、文字、切换格共 27 格高，可左右滑动换阶段；口香糖袋竖放、每行三个，切换在下；三章为“图 → 当前段落 → 章节切换”，滑动逐张翻图并接到下一章；硬件图和流程图另画竖版（`TallHardware`、`TallFlow`），省去中间的电路板，代码默认收起；关系图改为自上而下；Making 照片横滑。滑动手势在 `src/hooks/swipe.ts`，断点常量为 `PORTRAIT`。
+- 参数：`useDevice.ts` 的 `DEVICE`（阈值、行程时间、自动循环）；其余时长在对应组件与 CSS 中。

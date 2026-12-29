@@ -1,0 +1,322 @@
+/* Eros Trilogy body below the exhibition photos. Same rhythm as the other project pages: full-width .story-heading,
+   one 1200px column, 28px type, 28px gaps. Black, white and gum pink come from the portfolio boards. */
+.eros { --gum: #e6a9a7; --red: #b4585a; --paper: #ececec; --gap: 28px; --ease: cubic-bezier(.22, 1, .36, 1); --sense: #cf7f7e; --air: #b5457a; --rope: #df7f45; }
+.eros ul, .eros ol { margin: 0; padding: 0; list-style: none; }
+.eros-col { width: min(1200px, calc(100% - 2 * var(--page-padding))); margin: 0 auto; }
+.eros-col .story-sub, .eros-col .story-video { width: 100%; }
+.eros .story-sub h3 { display: flex; align-items: center; gap: 12px; }
+.eros .story-sub h3::before { content: ''; flex: none; width: 12px; height: 12px; background: currentColor; }
+.story-heading + .eros-col > .story-sub:first-child { margin-top: 40px; }
+.eros-next { margin-top: 80px; }
+.eros-lead { font-size: 28px; line-height: 29.4px; }
+.eros-lead p + p { margin-top: 28px; }
+.eros figcaption { font-size: 20px; line-height: 24px; }
+.eros-halves { display: flex; gap: var(--gap); }
+.eros-halves > * { flex: 1 1 0; min-width: 0; }
+.eros-band { --border: #000; margin-top: 120px; padding: 1px 0 120px; background: var(--paper); color: #000; }
+.eros button { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.eros button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Pictures of one height across the column: flex-grow is each picture's width / height. */
+.eros-strip { display: flex; gap: var(--gap); margin-top: 28px; }
+.eros-strip > * { flex: 1 1 0; min-width: 0; }
+.eros-strip img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+/* One control for every "choose what to see" group */
+.eros-switch { display: flex; flex-wrap: wrap; gap: 4px; }
+.eros .eros-switch button { height: 40px; padding: 0 16px; border: 2px solid var(--border); border-radius: 999px; font-size: 20px; line-height: 24px; transition: color var(--transition), background var(--transition); }
+.eros .eros-switch button[aria-pressed=true] { background: #fff; color: #000; }
+@media (hover: hover) { .eros .eros-switch button:hover { background: #fff; color: #000; } }
+
+/* Marcuse and the oral stage */
+.eros-theory { display: flex; gap: var(--gap); align-items: center; }
+.eros-theory > * { flex: 1 1 0; min-width: 0; }
+.eros-theory img { width: 100%; height: auto; }
+.eros-theory > p { font-size: 28px; line-height: 29.4px; }
+.eros-oral-stage { margin-top: 80px; }
+.eros-oral-stage figure > div { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 360px; margin-bottom: 0; }
+.eros-oral-stage figure > div::before { content: ''; position: absolute; left: 50%; top: 20px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #f3c9c7, var(--gum) 45%, var(--red)); transform: translateX(-50%); }
+.eros-oral-stage figure:last-child > div::before { left: calc(50% - 47px); }
+.eros-oral-stage img { position: relative; height: 350px; width: auto; }
+/* Heads stand out of the disc, the lower halves are cut by it: the source cutouts end in straight edges. */
+.eros-oral-stage .is-figure { clip-path: path('M0 0H260V160H272A150 150 0 0 1 -28 160H0Z'); }
+.eros-oral-stage figure:first-child .is-figure { left: 26px; clip-path: path('M0 0H260V160H246A150 150 0 0 1 -54 160H0Z'); }
+.eros-oral-stage .is-baby { width: 190px; height: 190px; margin: 0 0 24px -70px; border-radius: 50%; object-fit: cover; object-position: 30% 50%; }
+.eros-oral-stage figcaption { font-size: 28px; line-height: 29.4px; }
+.eros-corollary { display: flex; gap: var(--gap); margin-top: 120px; padding-top: 20px; border-top: 1px solid var(--border); }
+.eros-corollary span { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); font-size: 28px; line-height: 29.4px; }
+.eros-corollary p { font-size: 56px; line-height: 61.6px; }
+
+/* Four movements, two motions, one gum: read from left to right */
+.eros-tree { --link: 56px; display: flex; align-items: center; margin-top: 40px; }
+.eros-tree figure { position: relative; overflow: hidden; }
+.eros-tree img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+.eros-tree figcaption { position: absolute; left: 0; bottom: 0; padding: 6px 10px; background: var(--paper); }
+.eros-tree__pairs { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.eros-tree__pair { display: flex; align-items: center; gap: 4px; }
+.eros-tree__pair .is-tall { flex: 1 1 0; min-width: 0; height: 240px; }
+.eros-tree__pair figure:last-child { flex: 0 0 34%; height: 168px; }
+.eros-tree i { flex: 0 0 var(--link); height: 1px; margin: 0 -4px; background: #000; }
+.eros-tree .eros-tree__join { height: 268px; border: 1px solid #000; border-left: 0; background: none; margin: 0; flex-basis: 28px; }
+.eros-tree__gum { flex: 0 0 34%; margin-left: 28px; overflow: visible !important; }
+.eros-tree__gum::before { content: ''; position: absolute; left: -28px; top: 50%; width: 28px; border-top: 1px solid #000; }
+.eros-tree__gum img { height: auto; }
+@media (hover: hover) { .eros-tree figure:hover img { transform: scale(1.04); } .eros-tree__gum:hover img { transform: none !important; } }
+
+/* Film stills drift past, edge to edge */
+.eros-film { margin-top: 28px; overflow: hidden; }
+.eros-film > div { display: flex; width: max-content; animation: eros-film 80s linear infinite; }
+.eros-film img { width: 280px; aspect-ratio: 16 / 9; margin-right: 4px; object-fit: cover; }
+@media (hover: hover) { .eros-film:hover > div { animation-play-state: paused; } }
+@keyframes eros-film { to { transform: translateX(-50%); } }
+
+.eros-topography { display: flex; gap: var(--gap); margin-top: 40px !important; font-size: 28px; line-height: 29.4px; }
+.eros-topography li { position: relative; flex: 1 1 0; min-width: 0; }
+.eros-topography div { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-bottom: 14px; }
+.eros-topography li:not(:last-child)::after { content: '→'; position: absolute; right: calc(var(--gap) / -2); bottom: 0; transform: translateX(50%); color: var(--gum); }
+.eros-topography img, .eros-topography svg { width: 100%; height: auto; }
+.eros-topography .is-lump { width: 116px; }
+.eros-line { fill: none; stroke: var(--gum); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Gum prints in a clear bag. The bag lies over them and only adds its highlights, so it needs no backing. */
+.eros-wrappers { align-items: flex-start; }
+.eros-wrappers img { flex: 0 0 38%; margin-left: auto; height: auto; }
+.eros-wall { margin-top: 40px; }
+.eros-wall__bag { position: relative; margin-top: 20px; aspect-ratio: 2000 / 1398; overflow: hidden; }
+.eros-wall__film { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
+.eros-wall ul { position: absolute; inset: 5% 11% 5% 3%; display: flex; flex-wrap: wrap; align-content: space-around; }
+.eros-wall li { position: relative; flex: 0 0 25%; aspect-ratio: 270 / 190; }
+.eros-wall li > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 500ms var(--ease); }
+.eros-wall .eros-line { overflow: visible; stroke: #f07d79; }
+/* 2D to 1D: draw, then fade. 1D to 2D: pull the line back, then let the print return. */
+.eros-wall .eros-line path { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; transition: stroke-dashoffset 1300ms calc(var(--i) * 50ms) ease-in-out; }
+.eros-wall li:not(.is-bound) img { transition: opacity 900ms calc(1000ms + var(--i) * 50ms) ease-in-out; }
+.eros-wall.is-line .eros-line path { stroke-dashoffset: 0; }
+.eros-wall.is-line li:not(.is-bound) img { opacity: 0; }
+.eros-wall .is-bound img { inset: 6% 8%; width: 84%; height: 88%; object-fit: contain; }
+/* Bubble to airbag, line to rope */
+.eros-metaphor { display: flex; gap: var(--gap); }
+.eros-metaphor figure { flex: 1 1 0; min-width: 0; }
+.eros-metaphor figure > div { display: flex; gap: 4px; margin-bottom: 14px; }
+.eros-metaphor figure > div > div { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.eros-metaphor .is-paper { background: #d9d6d5; }
+.eros-metaphor img { width: 100%; height: 100%; object-fit: cover; }
+.eros-metaphor .is-profile { position: absolute; left: 0; top: 0; width: auto; max-width: none; height: 145%; transform: translate(-10.5%, -4%); }
+.eros-metaphor .is-bound { object-fit: contain; padding: 10%; }
+.eros-metaphor .eros-line { width: 100%; stroke: var(--red); }
+.eros-metaphor figcaption { font-size: 28px; line-height: 29.4px; }
+.eros-orb { display: flex; gap: var(--gap); align-items: center; margin-top: 120px; }
+.eros-orb img { flex: 0 0 calc((100% - var(--gap)) / 2 * .8); margin: 0 calc((100% - var(--gap)) / 2 * .1); min-width: 0; height: auto; animation: eros-breathe 7s ease-in-out infinite; }
+.eros-orb > div { flex: 1 1 0; min-width: 0; font-size: 44px; line-height: 46.2px; }
+.eros-orb p + p { margin-top: 28px; }
+@keyframes eros-breathe { 50% { transform: scale(1.06); } }
+
+/* Storyboard and sketches */
+.eros-board { gap: 14px; }
+.eros-board + .eros-board { margin-top: 14px !important; }
+.eros .eros-board { margin-top: 14px; }
+.eros-board li { position: relative; border: 6px solid #e2bcbb; }
+.eros-board span { position: absolute; right: 0; top: 0; padding: 0 0 6px 8px; background: #e2bcbb; font-size: 14px; line-height: 16px; }
+.eros-sketch { display: flex; gap: var(--gap); align-items: stretch; }
+.eros-sketch > * { flex: 1 1 0; min-width: 0; }
+.eros-sketch ul { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+.eros-sketch li { flex: 0 0 calc((100% - 56px) / 3); font-size: 20px; line-height: 24px; }
+.eros-sketch li:nth-child(n + 4) { flex-basis: calc((100% - 28px) / 2); }
+.eros-sketch li div { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; }
+.eros-sketch li:nth-child(n + 4) div { height: 180px; }
+.eros-sketch li img { width: 100%; height: 100%; object-fit: contain; }
+.eros-sketch figure { display: flex; align-items: flex-end; }
+.eros-sketch figure img { width: 100%; height: auto; }
+
+/* Hardware: pink is sensing, magenta is air, orange is rope, as on the portfolio board */
+.eros-hardware { position: relative; }
+.eros-hardware__drawing { display: block; width: 100%; height: auto; }
+.eros-hardware text { font-size: 16px; }
+.eros-hardware .is-plain { fill: #000; }
+.eros text.is-sense { fill: #a94f50; } .eros text.is-air { fill: #9c2f63; } .eros text.is-rope { fill: #b5551d; }
+.eros-wire { fill: none; stroke-width: 2; stroke-linejoin: round; opacity: .55; }
+.eros-wire.is-sense { stroke: var(--sense); } .eros-wire.is-air { stroke: var(--air); } .eros-wire.is-rope { stroke: var(--rope); }
+.eros-wire.is-on { opacity: 1; stroke-width: 3; stroke-dasharray: 8 7; animation: eros-current 600ms linear infinite; }
+@keyframes eros-current { to { stroke-dashoffset: -15; } }
+.eros-tube { fill: none; stroke: #b9b6b5; stroke-width: 9; stroke-linejoin: round; }
+.eros-bag { fill: #cfd3d6; stroke: #8d9296; }
+.eros-rope path { fill: none; stroke: #1f1f1f; stroke-width: 8; }
+.eros-hardware__panel { position: absolute; left: 0; bottom: 0; width: 18.5%; }
+.eros .eros-chew { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; border: 2px solid #000; border-radius: 999px; font-size: 28px; line-height: 29.4px; text-align: center; transition: color var(--transition), background var(--transition); }
+.eros .eros-chew[aria-pressed=true] { border-color: var(--red); background: var(--red); color: #fff; }
+@media (hover: hover) { .eros .eros-chew:not([aria-pressed=true]):hover { background: #000; color: #fff; } }
+.eros-signal { display: block; width: 100%; height: 72px; margin: 14px 0; border-bottom: 1px solid #000; fill: none; stroke: var(--red); stroke-width: 2; }
+.eros-signal path { vector-effect: non-scaling-stroke; }
+.eros-signal .is-threshold { stroke: #000; stroke-width: 1; stroke-dasharray: 4 4; }
+.eros-hardware dl { font-size: 16px; line-height: 20px; }
+.eros-hardware dl div { display: flex; justify-content: space-between; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.eros-notes { display: flex; gap: var(--gap); margin-top: 40px; font-size: 20px; line-height: 24px; }
+.eros-notes p { flex: 1 1 0; min-width: 0; padding-left: 14px; border-left: 6px solid var(--sense); }
+.eros-notes .is-air { border-color: var(--air); } .eros-notes .is-rope { border-color: var(--rope); }
+
+/* Program flow beside the code it runs */
+.eros-program { margin-top: 40px; align-items: stretch; }
+.eros-program > div:first-child { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.eros-flow { display: block; width: 100%; height: auto; font-size: 16px; }
+.eros-flow text { text-anchor: middle; }
+.eros-flow__lines path { fill: none; stroke: #a5a2a2; stroke-width: 1.5; transition: stroke 300ms; }
+.eros-flow__lines .is-on { stroke: var(--red); stroke-width: 3; }
+.eros-flow__node { fill: #d8d5d5; transition: fill 300ms; }
+.eros-flow__node.is-on { fill: var(--gum); }
+.eros-flow__box rect { fill: #353333; transition: fill 300ms; }
+.eros-flow__box text { fill: #cfcccc; font-size: 14px; text-anchor: start; }
+.eros-flow__box .is-name { fill: #fff; font-size: 20px; }
+.eros-flow__box.is-on rect { fill: var(--red); } .eros-flow__box.is-on text { fill: #fff; }
+.eros-code { display: flex; flex-direction: column; padding: 20px; background: #1d1c1c; color: #fff; }
+.eros-code__tabs { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-bottom: 14px; border-bottom: 1px solid #5b5858; font-size: 16px; line-height: 24px; }
+.eros .eros-code__tabs button { opacity: .6; } .eros .eros-code__tabs button[aria-pressed=true] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) { .eros .eros-code__tabs button:hover { opacity: 1; } }
+.eros-code__tabs i { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--gum); vertical-align: 2px; }
+.eros-code pre { flex: 1; min-height: 400px; margin: 20px 0; overflow-x: auto; font: 13px/21px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.eros-code em { color: var(--gum); font-style: normal; }
+.eros-code > p { color: #b5b1b1; font-size: 14px; line-height: 17px; }
+
+/* Chapters: one per page */
+.eros-chapters { width: min(1600px, calc(100% - 2 * var(--page-padding))); margin: 20px auto 0; overflow: hidden; }
+.eros-chapters__bar { display: flex; justify-content: space-between; margin: 3px; }
+.eros-chapters__turn { display: flex; gap: 4px; }
+.eros .eros-chapters__turn button { width: 64px; height: 40px; border: 2px solid var(--border); border-radius: 999px; font-size: 22px; text-align: center; transition: color var(--transition), background var(--transition); }
+@media (hover: hover) { .eros .eros-chapters__turn button:hover { background: #fff; color: #000; } }
+.eros-chapters__page { touch-action: pan-y; --from: 60px; display: flex; gap: var(--gap); margin-top: 28px; animation: eros-page 800ms var(--ease); }
+.eros-chapters__page.is-back { --from: -60px; }
+@keyframes eros-page { from { opacity: 0; transform: translateX(var(--from)); } }
+.eros-chapters__text { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); min-width: 0; }
+.eros-chapters__text h3 { margin-bottom: 40px; font-size: 56px; line-height: 61.6px; }
+.eros-chapters__text h3 span { display: block; margin-bottom: 6px; font-size: 28px; line-height: 29.4px; }
+.eros .eros-chapters__text button { display: block; width: 100%; padding: 14px 0; border-top: 1px solid #5b5858; font-size: 20px; line-height: 24px; opacity: .5; transition: opacity 350ms; }
+.eros .eros-chapters__text button[aria-pressed=true] { opacity: 1; }
+.eros-chapters__film { flex: 1 1 0; min-width: 0; }
+.eros-chapters__still { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: max(400px, calc(100svh - 300px)); background: #111; }
+.eros-chapters__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--ease); }
+.eros-chapters__still .is-on { opacity: 1; }
+.eros-chapters__thumbs { display: flex; gap: 4px; margin-top: 4px; }
+.eros .eros-chapters__thumbs button { flex: 0 0 calc((100% - 16px) / 5); opacity: .45; transition: opacity 350ms; }
+.eros .eros-chapters__thumbs button[aria-pressed=true] { opacity: 1; }
+@media (hover: hover) { .eros .eros-chapters__text button:hover, .eros .eros-chapters__thumbs button:hover { opacity: 1; } }
+.eros .eros-chapters__thumbs button:focus-visible { outline-offset: -2px; }
+.eros-chapters__thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.eros-vision { margin-top: 120px; margin-bottom: 80px; }
+
+/* Portrait design (phones and small tablets). Every control sits below the thing it changes, on the same screen. */
+@media (max-width: 900px) {
+  .eros { --gap: 12px; }
+  .eros-halves, .eros-theory, .eros-orb, .eros-sketch, .eros-notes { flex-direction: column; align-items: stretch; gap: 20px; }
+  .eros-halves > *, .eros-theory > *, .eros-orb > *, .eros-sketch > *, .eros-notes > * { flex: none; width: 100%; }
+  .eros-lead, .eros-theory > p, .eros-oral-stage figcaption, .eros-topography { font-size: 18px; line-height: 27px; }
+  .eros-lead p + p { margin-top: 18px; }
+  .eros figcaption { font-size: 15px; line-height: 21px; }
+  .eros .story-sub h3 { gap: 10px; } .eros .story-sub h3::before { width: 10px; height: 10px; }
+  .story-heading + .eros-col > .story-sub:first-child { margin-top: 20px; }
+  .eros-col > .story-sub:not(:first-child) { margin-top: 56px; }
+  .eros .story-sub + * { margin-top: 12px; }
+  .eros-strip { gap: 8px; margin-top: 20px; }
+  .eros .eros-switch button { flex: 1 1 0; height: 48px; padding: 0 8px; font-size: 17px; text-align: center; }
+
+  /* Rows of pictures fill the width at a height worth looking at */
+  .eros-smoke, .eros-board { flex-wrap: wrap; }
+  .eros-smoke img:first-child { flex-basis: 100%; }
+  .eros-board li { border-width: 4px; }
+  /* Two panels a row share the width by their width / height, so both end at one height */
+  .eros-board li { flex: 0 0 calc((100% - 8px) * var(--share)) !important; }
+  .eros-board li:nth-child(1) { --share: .68; } .eros-board li:nth-child(2) { --share: .32; } .eros-board li:nth-child(3), .eros-board li:nth-child(4) { --share: .5; }
+  .eros-board li:nth-child(5), .eros-board + .eros-board li:nth-child(-n + 2) { flex-basis: 100% !important; }
+  .eros-board + .eros-board li:nth-child(3) { --share: .43; } .eros-board + .eros-board li:nth-child(4) { --share: .57; }
+  .eros-board li img { height: 100%; }
+  .eros-board, .eros .eros-board { gap: 8px; margin-top: 12px; } .eros-board + .eros-board { margin-top: 8px !important; }
+  .eros-making { display: flex; gap: 8px; margin: 16px calc(-1 * var(--page-padding)) 0; padding: 0 var(--page-padding); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--page-padding); scrollbar-width: none; }
+  .eros-making::-webkit-scrollbar { display: none; }
+  .eros-making .eros-strip { display: contents; }
+  .eros-making img { flex: none; width: auto; height: 240px; scroll-snap-align: start; }
+
+  .eros-oral-stage { margin-top: 40px; gap: 40px; }
+  .eros-oral-stage figure > div { margin-bottom: -22px; } .eros-oral-stage figure:last-child > div { transform: translateX(14px); }
+  .eros-corollary { flex-direction: column; margin-top: 56px; padding-top: 14px; }
+  .eros-corollary span { flex: none; font-size: 16px; line-height: 22px; }
+  .eros-corollary p, .eros-orb > div { font-size: 28px; line-height: 34px; }
+
+  /* The tree grows downwards: two branches side by side, joining in the gum */
+  .eros-tree { flex-direction: column; align-items: stretch; margin-top: 24px; }
+  .eros-tree__pairs { flex: none; flex-direction: row; }
+  .eros-tree__pair { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: stretch; }
+  .eros-tree__pair .is-tall, .eros-tree__pair figure:last-child { flex: none; width: 100%; height: 118px; }
+  .eros-tree__pair i { flex: 0 0 24px; width: 1px; margin: -4px auto; }
+  .eros-tree .eros-tree__join { flex: 0 0 20px; width: calc(50% + var(--gap) / 2); height: 20px; margin: 0 auto; border: 1px solid #000; border-top: 0; }
+  .eros-tree__gum { flex: none; margin: 20px 0 0; }
+  .eros-tree__gum::before { left: 50%; top: -20px; width: 0; height: 20px; border-top: 0; border-left: 1px solid #000; }
+
+  .eros-film { margin-top: 12px; } .eros-film img { width: 220px; }
+  .eros-topography { flex-wrap: wrap; gap: 20px 28px; margin-top: 20px !important; }
+  .eros-topography li { flex: 0 0 calc((100% - 28px) / 2); }
+  .eros-topography li:not(:last-child)::after { right: -14px; }
+  .eros-topography li:nth-child(2)::after { display: none; }
+
+  /* Gum bag stood upright: three prints a row instead of four, the switch below it */
+  .eros-wall { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .eros-wall .eros-switch { order: 1; }
+  .eros-wall__bag { width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 1398 / 1900; container-type: size; }
+  .eros-wall ul { inset: 4% 6% 10%; }
+  .eros-wall li { flex-basis: 33.33%; }
+  .eros-wall__film { inset: 50% auto auto 50%; width: 100cqh; height: 100cqw; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
+
+  .eros-metaphor { flex-direction: column; gap: 28px; margin-top: 16px; }
+  .eros-metaphor figure { flex: none; }
+  .eros-metaphor figure > div { margin-bottom: 10px; }
+  .eros-metaphor figcaption { font-size: 18px; line-height: 27px; }
+  .eros-orb { margin-top: 48px; } .eros-orb img { width: 70%; margin: 0 auto; }
+
+  .eros-sketch ul { gap: 20px 12px; margin-top: 20px; }
+  .eros-sketch li { flex-basis: calc((100% - 24px) / 3); font-size: 15px; line-height: 20px; }
+  .eros-sketch li:nth-child(n + 4) { flex-basis: calc((100% - 12px) / 2); }
+  .eros-sketch li div { height: 96px; } .eros-sketch li:nth-child(n + 4) div { height: 128px; }
+
+  /* Device: drawing, readings and Chew are one screen */
+  .eros-hardware, .eros-program > div:first-child { max-width: 480px; margin-inline: auto; }
+  .eros-hardware { margin-top: 16px; }
+  .eros-hardware text { font-size: 14px; }
+  .eros-hardware__panel { position: static; display: flex; flex-direction: column; width: 100%; margin-top: 8px; }
+  .eros-signal { order: 0; height: 36px; margin: 0; }
+  .eros-hardware dl { display: flex; justify-content: space-between; order: 1; margin: 8px 0 12px; font-size: 15px; }
+  .eros-hardware dl div { display: block; flex: 1 1 0; padding: 0; } .eros-hardware dl dt { opacity: .7; font-size: 13px; line-height: 18px; } .eros-hardware dl dd { margin: 0; }
+  .eros-hardware .eros-chew { order: 2; }
+  .eros .eros-chew { height: 52px; font-size: 20px; }
+  .eros-notes { gap: 14px; margin-top: 28px; font-size: 16px; line-height: 23px; }
+  .eros-program { margin-top: 20px; }
+  .eros-program > div:first-child { gap: 14px; }
+  .eros-flow.is-tall { font-size: 15px; } .eros-flow.is-tall .eros-flow__box text { font-size: 15px; text-anchor: middle; }
+  .eros-program__state { display: flex; justify-content: space-between; margin: 0; padding: 10px 0; border: solid #000; border-width: 1px 0; font-size: 15px; line-height: 20px; }
+  .eros .eros-more { display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-top: 1px solid #000; border-bottom: 1px solid #000; font-size: 18px; }
+  .eros-code { margin-top: -20px; padding: 14px; }
+  .eros-code__tabs { gap: 0 18px; } .eros .eros-code__tabs button { min-height: 40px; }
+  .eros-code pre { min-height: 0; margin: 14px 0; font-size: 12px; line-height: 19px; }
+
+  /* Chapters: picture, its paragraph, then the chapter switch. Swipe turns the pictures. */
+  .eros-chapters { display: flex; flex-direction: column; width: 100%; margin-top: 12px; }
+  .eros-chapters__page { --from: 40px; flex-direction: column-reverse; gap: 0; margin: 0; }
+  .eros-chapters__text, .eros-chapters__film { flex: none; width: 100%; }
+  .eros-chapters__still { aspect-ratio: 3 / 2; max-height: none; }
+  .eros-chapters__thumbs { padding: 0 var(--page-padding); margin: 0; }
+  .eros .eros-chapters__thumbs button { flex: 1 1 0; height: 32px; }
+  .eros-chapters__thumbs button::before { content: ''; display: block; height: 3px; background: #fff; } .eros-chapters__thumbs img { display: none; }
+  /* All paragraphs share one grid cell, so the height never changes while the pictures turn. */
+  .eros-chapters__text { display: grid; padding: 0 var(--page-padding); }
+  .eros-chapters__text h3 { display: none; }
+  .eros .eros-chapters__text button { grid-area: 1 / 1; align-self: start; padding: 0; border: 0; font-size: 18px; line-height: 27px; opacity: 0; visibility: hidden; }
+  .eros .eros-chapters__text button[aria-pressed=true] { opacity: 1; visibility: visible; }
+  .eros-chapters__bar { order: 1; margin: 16px var(--page-padding) 0; } .eros-chapters__bar .eros-switch { flex: 1; flex-wrap: nowrap; }
+  .eros .eros-chapters__bar .eros-switch button { padding: 0; font-size: 16px; }
+  .eros-chapters__turn { display: none; }
+  .eros-vision { margin-top: 56px; margin-bottom: 40px; }
+}
+@media (max-width: 640px) {
+  .eros-band { margin-top: 64px; padding-bottom: 64px; }
+  .eros-next { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eros-film { overflow-x: auto; } .eros-film > div, .eros-orb img, .eros-wire.is-on, .eros-chapters__page { animation: none; }
+  .eros-wall .eros-line path, .eros-wall li img { transition: none !important; }
+}
