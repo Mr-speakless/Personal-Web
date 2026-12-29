@@ -10,8 +10,8 @@ const VIEWS = [['print', '2D Print'], ['line', '1D Line']] as const
 export function GumWall() {
   const [view, setView] = useState<(typeof VIEWS)[number][0]>('print')
   return <div className={`eros-wall is-${view}`}>
-    <div className="eros-switch" role="group" aria-label="Show">
-      {VIEWS.map(([key, name]) => <button type="button" aria-pressed={view === key} onClick={() => setView(key)} key={key}>{name}</button>)}
+    <div className="eros-switch cells" role="group" aria-label="Show">
+      {VIEWS.map(([key, name]) => <button type="button" className="frame" aria-pressed={view === key} onClick={() => setView(key)} key={key}>{name}</button>)}
     </div>
     <div className="eros-wall__bag">
       <ul>

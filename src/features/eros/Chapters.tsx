@@ -69,12 +69,12 @@ export function Chapters() {
   })
   return <section className="eros-chapters" aria-label="Chapters" onKeyDown={onKeyDown}>
     <div className="eros-chapters__bar">
-      <div className="eros-switch" role="group" aria-label="Chapter">
-        {CHAPTERS.map((chapter, i) => <button type="button" aria-pressed={i === page.chapter} onClick={() => open(i)} key={chapter.name}>{i + 1} {chapter.name}</button>)}
+      <div className="eros-switch cells" role="group" aria-label="Chapter">
+        {CHAPTERS.map((chapter, i) => <button type="button" className="frame" aria-pressed={i === page.chapter} onClick={() => open(i)} key={chapter.name}>{i + 1} {chapter.name}</button>)}
       </div>
-      <div className="eros-chapters__turn">
-        <button type="button" aria-label="Previous chapter" onClick={() => turn(-1)}>←</button>
-        <button type="button" aria-label="Next chapter" onClick={() => turn(1)}>→</button>
+      <div className="eros-chapters__turn cells">
+        <button type="button" className="frame" aria-label="Previous chapter" onClick={() => turn(-1)}>←</button>
+        <button type="button" className="frame" aria-label="Next chapter" onClick={() => turn(1)}>→</button>
       </div>
     </div>
     <div className={`eros-chapters__page ${page.back ? 'is-back' : ''}`} {...swipe(step)} key={page.chapter}>
