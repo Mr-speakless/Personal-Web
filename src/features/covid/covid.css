@@ -173,8 +173,11 @@
   .covid-main { display: contents; }
   .covid-timeline { order: 1; }
   .covid-pair > figure + figure { margin: calc(-1 * var(--stroke)) 0 0; }
-  /* The five places are one row of tabs, so they and the map they switch share a screen. The map itself shows the range. */
-  .covid-descent__steps { flex: none; flex-direction: row; border-right: 0; border-bottom: var(--stroke) solid var(--border); }
+  /* The five places are one row of tabs, so they and the map they switch share a screen. The row is below the map:
+     the thumb works in the lower half and does not cover the result. */
+  .covid-descent { flex-direction: column-reverse; }
+  .covid-descent__map { flex: none; }
+  .covid-descent__steps { flex: none; flex-direction: row; border-right: 0; border-top: var(--stroke) solid var(--border); }
   .covid-descent__steps button { flex: 1 1 0; min-width: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 4px; padding: 12px; }
   .covid-descent__steps button + button { border-top: 0; border-left: var(--stroke) solid var(--border); }
   .covid-descent__steps b { flex: none; }
