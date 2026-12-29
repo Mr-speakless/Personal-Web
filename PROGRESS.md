@@ -1,5 +1,7 @@
 # 最新交接快照
 
+> 2026-12-29 COVID19 手机端修复（用户要求测试后上线，推送到 main）：触屏读数在抬手后保留、点别处关闭（`hooks.ts` 的 `useReadout`）；手机地图高度随轮廓；触屏点按区域加大；iOS 日期左对齐。iPhone 18 Pro 模拟器 Safari 实测，320/402/844/1512px 无溢出；真机、Android 未验证。
+
 > 2026-12-28 COVID19 项目页重做（用户 2026-12-28 确认上线，推送到 main 由 Actions 发布；版本见 git log）：三张截图换成可操作的 dashboard（`src/features/covid/`、`src/pages/CovidStory.tsx`），下方新增空间不平等、时间不平等两组联动图和构建说明。数据源与原 dashboard 相同（线上 JSON）。地图分级、地区选择器、On day 口径都已重新设计，理由见 ARCHITECTURE.md。
 > 已验证：typecheck、lint、build；12 个地区层级 × 8 种选项 × 5 个日期共 480 种组合（456 种有数据）的分级均无空级、重色；1512 px 与 390 px 浏览器检查了下钻与返回、选区保留、日期范围、播放、断网重试。未验证：真机、Safari、Firefox、减少动态效果。
 > 同日第二轮：按用户反馈调整控制区层级，Map / Lines 移到框外做成大胶囊，三组口径各自成框。原 dashboard 仓库保留原有视觉，只修 bug、理顺地区筛选并更换地图分级（该仓库 `main` 已推送并发布到 gh-pages），两个版本从此各自演进。

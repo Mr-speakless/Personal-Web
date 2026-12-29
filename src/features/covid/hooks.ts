@@ -36,6 +36,24 @@ export function useNear<T extends Element>() {
   return [ref, near] as const
 }
 
+/**
+ * A finger covers what it touches, so a value read by touch stays after the finger lifts and closes with the next
+ * touch outside. Returns the element's ref and its handlers
+ * for pointerleave and for pointercancel, which runs when the touch turns into scrolling.
+ */
+export function useReadout<T extends Element>(open: boolean, close: () => void) {
+  const ref = useRef<T>(null)
+  const closing = useRef(close)
+  useEffect(() => { closing.current = close })
+  useEffect(() => {
+    if (!open) return
+    const outside = (event: PointerEvent) => { if (!ref.current?.contains(event.target as Node)) closing.current() }
+    document.addEventListener('pointerdown', outside)
+    return () => document.removeEventListener('pointerdown', outside)
+  }, [open])
+  return [ref, (event: React.PointerEvent) => { if (event.pointerType !== 'touch') close() }, close] as const
+}
+
 export function useWidth<T extends Element>(initial: number) {
   const ref = useRef<T>(null)
   const [width, setWidth] = useState(initial)

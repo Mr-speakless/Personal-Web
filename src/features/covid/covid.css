@@ -89,7 +89,7 @@
 .covid-picker li { display: flex; align-items: stretch; min-height: 40px; border-bottom: 1px solid #1c1c1c; }
 .covid-picker li.is-hovered { background: #1c1c1c; }
 .covid-picker li label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0 6px 16px; cursor: pointer; }
-.covid-picker li input { appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border: 1px solid #999; cursor: pointer; }
+.covid-picker li input { appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border: 1px solid #999; border-radius: 0; cursor: pointer; }
 .covid-picker__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .covid-picker small { font-size: inherit; color: #999; }
 .covid-flag { flex: 0 0 21px; }
@@ -107,6 +107,8 @@
 .covid-play:focus-visible { outline-offset: -5px; }
 .covid-date { flex: none; display: flex; flex-direction: column; justify-content: center; padding: 12px 20px; }
 .covid-date span { font-size: 14px; line-height: 18px; color: #b3b3b3; }
+/* iOS centres the date inside the field. */
+.covid-date input::-webkit-date-and-time-value { margin: 0; text-align: left; }
 .covid-date input { background: none; border: 0; padding: 0; color-scheme: dark; }
 .covid-track { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 12px 12px 8px; }
 .covid-track output { text-align: center; }
@@ -177,10 +179,14 @@
   .covid-path { padding: 12px; font-size: 20px; line-height: 28px; }
   .covid-path i { padding: 0 8px; }
   .covid-stage { padding: 12px; }
-  .covid-stage__body { height: auto; min-height: 270px; }
-  .covid-map { flex: none; height: 270px; }
-  .covid-pair .covid-map { height: auto; }
+  .covid-stage__body { height: auto; min-height: 190px; }
+  /* The map is as tall as its own outline needs: low for the world, taller for California. */
+  .covid-map, .covid-map svg { height: auto; }
+  .covid-map { flex: none; }
+  .covid-stage .covid-map svg { max-height: 340px; }
   .covid-descent .covid-map { flex: 1; }
+  .covid-descent .covid-map svg { height: 100%; }
+  .covid-pair .covid-map svg { height: 100%; }
   .covid-picker li { min-height: 44px; }
   .covid-ranking button > span:first-child { flex-basis: 110px; }
   .covid-ranking button > span:last-child { flex-basis: 64px; }
@@ -201,5 +207,16 @@
   .covid-table { font-size: 17px; line-height: 24px; }
   .covid-table > div { flex-direction: column; gap: 4px; padding: 12px; }
   .covid-table dt, .covid-table dd { flex: none; }
+}
+/* Fingers need more room than the text itself. */
+@media (pointer: coarse) {
+  .covid-picker__bar { padding-top: 4px; }
+  .covid-picker__bar :is(button, select), .covid-stage__head select { min-height: 44px; }
+  .covid-picker__bar button { min-width: 44px; text-align: center; }
+  .covid-picker__bar button + button { margin-left: 8px; }
+  .covid-path button { position: relative; }
+  .covid-path button::after { content: ''; position: absolute; inset: -8px -4px; }
+  .covid-path__menu select { top: -8px; height: calc(100% + 16px); }
+  .covid-path { row-gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .covid * { transition: none !important; } }

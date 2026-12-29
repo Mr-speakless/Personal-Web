@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from 'react'
 import { formatValue, hasMap, keyOf, loadMap, type MapFile, type Path } from './data'
-import { useLoaded } from './hooks'
+import { useLoaded, useReadout } from './hooks'
 import { ZERO_COLOR, type Scale } from './scale'
 
 export type Pointer = { x: number; y: number; width: number }
@@ -29,6 +29,7 @@ export function RegionMap({ path, label, values, scale, outlined, focus, hovered
   const key = keyOf(path)
   const map = useLoaded(hasMap(path) ? key : null, () => loadMap(path))
   const [pointer, setPointer] = useState<Pointer | null>(null)
+  const [area, leave, cancel] = useReadout<HTMLDivElement>(pointer !== null, () => { setPointer(null); onHover(null) })
   const shapes = map.loadedKey === key ? map.value : undefined
   const fills = useMemo(() => shapes?.shapes.map(({ region }) => {
     if (!region || !values.has(region)) return null
@@ -41,14 +42,14 @@ export function RegionMap({ path, label, values, scale, outlined, focus, hovered
     const name = (event.target as Element).getAttribute('data-region')
     return name && values.has(name) ? name : null
   }
-  return <div className="covid-map">
+  const show = (event: React.PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.parentElement!.getBoundingClientRect()
+    setPointer({ x: event.clientX - box.left, y: event.clientY - box.top, width: box.width })
+    onHover(regionAt(event))
+  }
+  return <div className="covid-map" ref={area}>
     {shapes && <svg viewBox={`0 0 ${shapes.size.join(' ')}`} role="img" aria-label={label}
-      onPointerMove={(event) => {
-        const box = event.currentTarget.parentElement!.getBoundingClientRect()
-        setPointer({ x: event.clientX - box.left, y: event.clientY - box.top, width: box.width })
-        onHover(regionAt(event))
-      }}
-      onPointerLeave={() => { setPointer(null); onHover(null) }}
+      onPointerDown={show} onPointerMove={show} onPointerLeave={leave} onPointerCancel={cancel}
       onClick={(event) => { const name = regionAt(event); if (name) onPick?.(name) }}
       style={onPick ? { cursor: hovered && pointer ? 'pointer' : undefined } : undefined}>
       <defs><pattern id="covid-no-data" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#000" /><path d="M0 0V6" stroke="#4a4a4a" strokeWidth="1.5" /></pattern></defs>

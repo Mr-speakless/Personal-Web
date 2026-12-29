@@ -28,7 +28,7 @@ const choices: [string, string][] = [
 export function CovidStory() {
   return <div className="covid">
     <Heading>Dashboard</Heading>
-    <Text><p>Click a place on the map or choose one from the path above it. The list on the right selects places to compare as lines.</p></Text>
+    <Text><p>Click or tap a place on the map, or choose one from the path above it. The list selects places to compare as lines.</p></Text>
     <Dashboard />
 
     <Heading>Spatial Inequality</Heading>

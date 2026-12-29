@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { LAST_DATE, FIRST_DATE, formatDate, formatValue, keyOf, loadFrame, loadLevel, loadSeries, seriesValues, shiftDate, valueOf, type Mode, type Path } from './data'
 import { nounFor } from './Dashboard'
-import { useLoaded, useNear } from './hooks'
+import { useLoaded, useNear, useReadout } from './hooks'
 import { Legend, Notice, RegionMap, Tooltip, type Pointer } from './RegionMap'
 import { buildScale } from './scale'
 
@@ -71,6 +71,7 @@ const THRESHOLD = 100
 export function Waves() {
   const [ref, near] = useNear<HTMLDivElement>()
   const [hover, setHover] = useState<{ row: number; week: number; pointer: Pointer } | null>(null)
+  const [area, leave, cancel] = useReadout<HTMLDivElement>(hover !== null, () => setHover(null))
   const data = useLoaded(near ? 'waves' : null, async () => {
     const world = await loadLevel([])
     const weeks: string[] = []
@@ -85,19 +86,20 @@ export function Waves() {
     return { weeks, rows, scale: buildScale(rows.flatMap((row) => row.weekly.filter((value) => value >= 0.05))) }
   })
   const value = data.value
+  const show = (event: React.PointerEvent<SVGSVGElement>, row: number, weeks: number) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    const outer = event.currentTarget.closest('.covid-waves')!.getBoundingClientRect()
+    setHover({ row, week: Math.max(0, Math.min(weeks - 1, Math.floor(((event.clientX - box.left) / box.width) * weeks))), pointer: { x: event.clientX - outer.left, y: event.clientY - outer.top, width: outer.width } })
+  }
   const cell = hover && value ? value.rows[hover.row] : null
   return <div className="story-media covid-waves frame" ref={ref}>
     {data.error ? <Notice text={data.error} onRetry={data.retry} /> : !value ? <Notice text="Loading…" /> : <>
       <div className="covid-waves__row covid-waves__head"><span>Country</span><div>{value.weeks.map((week, i) => (i === 0 || week.slice(0, 4) !== value.weeks[i - 1].slice(0, 4) ? <span key={week} style={{ left: `${(i / value.weeks.length) * 100}%` }}>{week.slice(0, 4)}</span> : null))}</div><span>{THRESHOLD} per 100k reached</span></div>
-      <div className="covid-waves__plot" onPointerLeave={() => setHover(null)}>
+      <div className="covid-waves__plot" ref={area} onPointerLeave={leave} onPointerCancel={cancel}>
         {value.rows.map((row, r) => <div className="covid-waves__row" key={row.name}>
           <span>{row.name}</span>
           <svg viewBox={`0 0 ${value.weeks.length} 10`} preserveAspectRatio="none" role="img" aria-label={`${row.name}: ${row.reached ? `reached ${THRESHOLD} deaths per 100k on ${formatDate(row.reached)}` : `stayed below ${THRESHOLD} deaths per 100k`}`}
-            onPointerMove={(event) => {
-              const box = event.currentTarget.getBoundingClientRect()
-              const outer = event.currentTarget.closest('.covid-waves')!.getBoundingClientRect()
-              setHover({ row: r, week: Math.max(0, Math.min(value.weeks.length - 1, Math.floor(((event.clientX - box.left) / box.width) * value.weeks.length))), pointer: { x: event.clientX - outer.left, y: event.clientY - outer.top, width: outer.width } })
-            }}>
+            onPointerDown={(event) => show(event, r, value.weeks.length)} onPointerMove={(event) => show(event, r, value.weeks.length)}>
             {row.weekly.map((amount, i) => <rect key={i} x={i} y="0" width="1.04" height="10" fill={amount < 0.05 ? '#161616' : value.scale?.colorOf(amount) ?? '#161616'} />)}
             {row.reached && <rect className="covid-waves__mark" x={(Date.parse(row.reached) - Date.parse(FIRST_DATE)) / 604800000} y="0" width=".7" height="10" />}
           </svg>
