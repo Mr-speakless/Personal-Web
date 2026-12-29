@@ -8,15 +8,15 @@
 
 /* ── Board ── */
 .covid-board { width: min(1472px, calc(100% - 2 * var(--page-padding))); margin: 0 auto; font-size: 18px; line-height: 24px; }
-/* Two levels: the chart type is a large pill outside the board, like the site's navigation; what is counted sits inside it as three
+/* Two levels: the chart type is a large pair of buttons outside the board; what is counted sits inside it as three
    separate pairs. Each pair shares one outline with a gap to the next, so it reads as one choice of two. */
 .covid-choice { display: flex; }
 .covid-choice button { text-align: center; white-space: nowrap; transition: color var(--transition), background var(--transition); }
 .covid-choice button[aria-pressed="true"] { background: #fff; color: #000; }
 .covid-choice--view { width: min(1472px, calc(100% - 2 * var(--page-padding))); margin: 26px auto 20px; }
 .covid-choice--view button { height: 52px; min-width: 132px; padding: 0 28px; border: 2px solid var(--border); font-size: 28px; line-height: 29.4px; }
-.covid-choice--view button:first-child { border-right: 0; border-radius: 999px 0 0 999px; }
-.covid-choice--view button:last-child { border-left: 0; border-radius: 0 999px 999px 0; }
+.covid-choice--view button:first-child { border-right: 0; }
+.covid-choice--view button:last-child { border-left: 0; }
 .covid-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 16px 20px; border-bottom: var(--stroke) solid var(--border); }
 .covid-choice--measure { padding: 3px; border: 1px solid var(--subtle); }
 .covid-choice--measure button { height: 32px; padding: 0 14px; color: #b3b3b3; }
@@ -63,7 +63,7 @@
 .covid-ranking button > span:first-child { flex: 0 0 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .covid-ranking button > span:last-child { flex: 0 0 90px; }
 .covid-ranking i { flex: 1; }
-.covid-ranking b { display: block; height: 14px; min-width: 1px; border-radius: 0 4px 4px 0; }
+.covid-ranking b { display: block; height: 14px; min-width: 1px; }
 .covid-ranking .is-hovered { background: #1c1c1c; }
 
 .covid-trend { position: relative; width: 100%; }
@@ -173,7 +173,13 @@
   .covid-main { display: contents; }
   .covid-timeline { order: 1; }
   .covid-pair > figure + figure { margin: calc(-1 * var(--stroke)) 0 0; }
-  .covid-descent__steps { flex: none; border-right: 0; border-bottom: var(--stroke) solid var(--border); }
+  /* The five places are one row of tabs, so they and the map they switch share a screen. The map itself shows the range. */
+  .covid-descent__steps { flex: none; flex-direction: row; border-right: 0; border-bottom: var(--stroke) solid var(--border); }
+  .covid-descent__steps button { flex: 1 1 0; min-width: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 4px; padding: 12px; }
+  .covid-descent__steps button + button { border-top: 0; border-left: var(--stroke) solid var(--border); }
+  .covid-descent__steps b { flex: none; }
+  .covid-descent__steps span:first-of-type { margin-top: auto; }
+  .covid-descent__steps span:nth-of-type(n + 2) { display: none; }
 }
 @media (max-width: 640px) {
   .covid-board, .covid .covid-pair, .covid .covid-descent, .covid .covid-waves, .covid .covid-table { width: calc(100% - 24px); }
@@ -207,12 +213,10 @@
   .covid-pair .covid-legend { min-height: 0; font-size: 13px; line-height: 18px; }
   .covid-pair li:not(.covid-legend li) { padding: 1px 0; font-size: 15px; line-height: 21px; }
   .covid-pair figcaption { font-size: 20px; line-height: 26px; }
-  /* The map sits above the places that switch it and keeps its height, so nothing moves under the finger. */
-  .covid-descent { flex-direction: column-reverse; }
-  .covid-descent__map { flex: none; height: 300px; gap: 10px; padding: 12px; border-bottom: var(--stroke) solid var(--border); }
-  .covid-descent__steps { border-bottom: 0; }
-  .covid-descent__steps button { padding: 8px 12px; font-size: 14px; line-height: 18px; }
-  .covid-descent__steps b { font-size: 18px; line-height: 22px; }
+  /* The map keeps its height, so nothing moves when the place changes. */
+  .covid-descent__map { flex: none; height: 340px; gap: 10px; padding: 12px; }
+  .covid-descent__steps button { padding: 8px 2px 8px 5px; font-size: 13px; line-height: 16px; }
+  .covid-descent__steps b { font-size: 15px; line-height: 18px; }
   .covid-waves { padding: 12px; }
   .covid-waves__row { flex-wrap: wrap; gap: 2px 12px; }
   .covid-waves__row > :first-child, .covid-waves__row > :last-child { flex: 1 0 40%; }
@@ -270,6 +274,7 @@
   .covid-stage__body { height: calc(100dvh - 70px); }
   .covid-picker.is-open { top: 0; bottom: 0; left: auto; width: 46vw; height: auto; border-top: 0; border-left: 2px solid var(--border); }
   .is-choosing .covid-map svg { max-height: calc(100dvh - 90px); }
+  .covid-descent__map { flex: none; height: calc(100dvh - 150px); min-height: 220px; gap: 10px; padding: 12px; }
   .is-choosing .covid-date { display: none; }
   /* Above the sticky site header, which would cover the map. */
   .covid-board.is-choosing { position: relative; z-index: 45; background: #000; width: calc(54vw - 24px); margin-left: 12px; }

@@ -24,7 +24,7 @@ const choices: [string, string][] = [
   ['A ranking where a map is missing', 'France reports its mainland as one number, and Denmark and New Zealand list only overseas territories. A map would show almost nothing, so their regions are ranked as bars.'],
 ]
 
-/** COVID-19 page body: the working dashboard first, then what it shows and how it is built. */
+/** COVID-19 page body: the working dashboard first, then what it shows and the project notes. */
 export function CovidStory() {
   return <div className="covid">
     <Heading>Dashboard</Heading>
@@ -43,7 +43,7 @@ export function CovidStory() {
     <Text><p>The pandemic did not reach everyone at the same time. Twelve countries are ordered by the date on which reported deaths passed 100 per 100k people; each column is one week. Peru passed that line in June 2020, Germany in May 2021. South Korea, Japan, New Zealand and India stayed below it.</p></Text>
     <Waves />
 
-    <Heading>How It Is Built</Heading>
+    <Heading>Project Notes</Heading>
     <Sub>/Data</Sub>
     <Text><p>There is no server. The page reads small JSON files, one per day and one per region, and every level has the same structure as the one above it. The dashboard covers January 22, 2020 to March 9, 2023, the last day in the Johns Hopkins data.</p></Text>
     <dl className="story-media covid-table stack">{levels.map(([name, text, path]) => <div className="frame" key={name}><dt>{name}</dt><dd>{text}</dd><dd><code>{path}</code></dd></div>)}</dl>

@@ -130,4 +130,4 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 - 控制区分两级：图表类型（Map / Lines）是框外的大胶囊，沿用导航按钮样式；Cases / Deaths、To date / On day、Per 100k / Total 在框内，每组共用一个外框，表示二选一。
 - 路径栏：上级为链接，当前地区可下拉切换同级，末尾可打开下级；均为原生 select，键盘可用。
 - 颜色：黑底单色蓝六级，暗为低、亮为高；折线八色为固定顺序，已用色觉缺陷与对比度脚本检查。
-- 新增英文文案（各图说明与 How It Is Built）由 AI 撰写，数字取自数据，待用户审阅。
+- 新增英文文案（各图说明与 Project Notes）由 AI 撰写，数字取自数据，待用户审阅。
