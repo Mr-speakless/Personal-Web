@@ -51,8 +51,8 @@
 .eros-tree { --link: 56px; display: flex; align-items: center; margin-top: 40px; }
 .eros-tree figure { position: relative; overflow: hidden; }
 .eros-tree img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
-/* Interface grey, no colour: the pictures and their labels stay black and white. */
-.eros-tree figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 10px; background: #4a4a4a; color: #fff; text-align: center; }
+/* Frosted grey: the picture shows through, blurred and grainy, clearest at the two ends and calmest behind the word. */
+.eros-tree figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 10px; background: url('/assets/eros/oral/label-grain.webp') 0 0 / 64px, linear-gradient(90deg, rgb(48 48 48 / .12), rgb(48 48 48 / .56) 35% 65%, rgb(48 48 48 / .12)); -webkit-backdrop-filter: blur(6px) brightness(.8); backdrop-filter: blur(6px) brightness(.8); color: #fff; text-align: center; }
 .eros-tree__pairs { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
 .eros-tree__pair { display: flex; align-items: center; gap: 4px; }
 .eros-tree__pair .is-tall { flex: 1 1 0; min-width: 0; height: 240px; }
@@ -251,15 +251,18 @@
   .eros-tree__gum::before { left: 50%; top: -20px; width: 0; height: 20px; border-top: 0; border-left: 1px solid #000; }
 
   .eros-film { margin-top: 12px; } .eros-film img { width: 220px; }
-  /* Four steps read downwards. The board's pink band stands upright and runs behind them; the arrows sit on it. */
-  .eros-rubbing { --step: clamp(136px, 24vw, 200px); --down: 36px; position: relative; flex-direction: column; gap: var(--down); margin-top: 20px !important; font-size: 28px; line-height: 34px; }
-  .eros-rubbing::before { content: ''; position: absolute; left: 30%; top: 0; bottom: 0; width: 36px; transform: translateX(-50%); background: linear-gradient(rgb(183 90 90 / .75), rgb(247 220 220 / .3) 26%, rgb(222 93 93 / .65) 50%, rgb(255 255 255 / .22) 74%, rgb(183 90 90 / .75)); }
-  .eros-rubbing li { flex: none; display: flex; align-items: center; }
-  .eros-rubbing div { flex: 0 0 60%; height: var(--step); margin: 0 24px 0 0; aspect-ratio: auto; }
-  .eros-rubbing img, .eros-rubbing svg { width: 100%; height: 100%; object-fit: contain; }
-  .eros-rubbing .is-lump { width: auto; height: 116px; }
-  .eros-rubbing .is-mouth { object-fit: cover; object-position: 50% 45%; }
-  .eros-rubbing li:not(:last-child)::after { content: '↓'; left: 30%; right: auto; bottom: calc(-1 * var(--down)); transform: translateX(-50%); font-size: 22px; line-height: var(--down); color: #fff; }
+  /* The four steps drift sideways like the film, on the board's pink band. The band starts and ends in one colour, so the loop has no seam. */
+  .eros-rubbing-strip { margin: 20px calc(-1 * var(--page-padding)) 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .eros-rubbing-strip > div { display: flex; width: max-content; will-change: transform; }
+  .eros-rubbing { --size: 172px; --space: 68px; position: relative; flex: none; gap: var(--space); margin: 0 !important; padding: 0 calc(var(--space) - var(--page-padding)) 0 var(--page-padding); font-size: 20px; line-height: 28px; text-align: center; }
+  .eros-rubbing::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--size) / 2 - 20px); height: 40px; background: linear-gradient(90deg, rgb(183 90 90 / .75), rgb(247 220 220 / .3) 26%, rgb(222 93 93 / .65) 50%, rgb(255 255 255 / .22) 74%, rgb(183 90 90 / .75)); }
+  /* Set by width, not flex-basis: Safari would size the strip by the pictures' own widths and leave a hole in the loop. */
+  .eros-rubbing li { flex: none; width: var(--size); } .eros-rubbing li:nth-child(2) { width: 132px; } .eros-rubbing .is-wide { width: 236px; }
+  .eros-rubbing div { height: var(--size); margin-bottom: 10px; aspect-ratio: auto; }
+  .eros-rubbing .is-lump { width: 124px; }
+  /* The picture has a transparent nick at its lower left; keep the band from showing through. */
+  .eros-rubbing .is-mouth { background: #222; }
+  .eros-rubbing li:not(:last-child)::after { right: calc(var(--space) / -2); top: calc(var(--size) / 2); bottom: auto; transform: translate(50%, -50%); font-size: 24px; color: #fff; }
 
   /* Gum bag stood upright, its white seal on top to part it from the wrappers above: three prints a row, the switch below */
   .eros-wall { display: flex; flex-direction: column; gap: 16px; margin-top: 64px; }

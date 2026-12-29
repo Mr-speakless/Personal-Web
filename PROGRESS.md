@@ -1,5 +1,7 @@
 # 最新交接快照
 
+> 2026-12-29 Eros Trilogy 第四轮小改（用户要求）：Oral Activities 标签由纯灰块改为半透明磨砂（背景模糊 + 颗粒，中间较实、两端较透）；手机版 Reverse Rubbing 由竖排改为横向自动滚动，可用手指拖动、甩动（`Rubbing.tsx`、`src/hooks/useDrift.ts`，桌面仍为四列）；Trilogy 三个切换格补上角块。iPhone 18 Pro 模拟器 Safari 已试拖动、循环衔接与竖向滚动；真机、Android 未验证。
+
 > 2026-12-29 首页顺序（用户要求，直接上线）：More works 中 JingDong 与 CUE 移到 COVID19 与 CAPE 下面。lint、build 通过；内置浏览器 1512 px 与 375 px 顺序正确、无横向溢出、无控制台报错；真机未验证。发布版本见 git log。
 
 > 2026-12-29 Eros Trilogy 第三轮小改（用户要求）：Oral Activities 标签去掉红色，改为灰色块白字（用户明确不要加颜色）；手机版口香糖袋翻转为白色封口朝上，并与上方包装纸拉开距离；2D / 1D、三章切换与翻页箭头由胶囊改为带角块的方框（`.cells` + `.frame`）。规则：选项用方框，动作按钮（如 Chew）与导航才用胶囊。

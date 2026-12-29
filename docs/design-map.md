@@ -140,8 +140,8 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 | 段落 | 实现 |
 | --- | --- |
 | Smoking、Marcuse、Oral Stage、Corollary | 图文两栏；人物抠图原图有直边，下半身由圆盘裁切 |
-| Oral Activities | 两组动作 → 两种动势 → 口香糖的关系图；图片全部黑白（画板 5 对粉色原图去色），标签为灰色块、白字居中（用户 2026-12-29 否定了画板里的红色渐变条，不要加颜色） |
-| Reverse Rubbing | 原稿写作 Reverse Topography，用户 2026-12-29 确认指“拓印”，要求更正。桌面横排；手机竖排，画板 5 的粉红色带竖放在图后，箭头向下 |
+| Oral Activities | 两组动作 → 两种动势 → 口香糖的关系图；图片全部黑白（画板 5 对粉色原图去色），标签为半透明磨砂灰条、白字居中（`label-grain.webp` 颗粒；用户 2026-12-29 先后否定了红色渐变条和纯灰块，不要加颜色） |
+| Reverse Rubbing | 原稿写作 Reverse Topography，用户 2026-12-29 确认指“拓印”，要求更正。桌面四列；手机为横向自动滚动条，可拖动（用户否定了竖排），画板 5 的粉红色带在图后。`Rubbing.tsx`、`useDrift.ts` |
 | Video Practice | 视频 `3lSUb1UaHg4` 与横向漂移的胶片条 |
 | Visual Practice | `GumWall`：原设计的白边改为黑底，只保留透明袋自身的反光和封口；2D Print / 1D Line 两档，先勾线再淡出图形，切回时线先缩回、图形再出现；红线由原图描迹（`gumLines.ts`） |
 | Metaphor | 图片保持小尺寸，不超过原图清晰度 |
