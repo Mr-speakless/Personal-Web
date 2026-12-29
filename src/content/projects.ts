@@ -200,10 +200,7 @@ export const projects: Project[] = [
     ],
     blocks: [
       { kind: 'paragraphs', text: ['COVID-19 Impact is a website that continuously tracks the development of the pandemic and the broader social issues revealed through it. I visualized COVID-19 data in a way that highlights forms of inequality that are often overlooked in aggregated statistics, particularly spatial inequality and temporal inequality.', { before: 'The website was developed using React and deployed through my ', label: 'GitHub repo', href: 'https://github.com/Mr-speakless/ITP-dataVisualize-dashboard', after: '.' }] },
-      // Figma annotation: the three dashboard images link to the live dashboard.
-      { kind: 'media', items: [{ src: media.covid19.img186ShotsSo1, ratio: ratio(1440, 1018), href: 'https://mr-speakless.github.io/ITP-dataVisualize-dashboard/', alt: 'COVID-19 dashboard, view 1' }] },
-      { kind: 'media', items: [{ src: media.covid19.img186ShotsSo2, ratio: ratio(1440, 1018), href: 'https://mr-speakless.github.io/ITP-dataVisualize-dashboard/', alt: 'COVID-19 dashboard, view 2' }] },
-      { kind: 'media', items: [{ src: media.covid19.img186ShotsSo3, ratio: ratio(1200, 703), href: 'https://mr-speakless.github.io/ITP-dataVisualize-dashboard/', alt: 'COVID-19 dashboard, view 3' }] },
+      // The three dashboard images of the Figma page are replaced by the working dashboard, see pages/CovidStory.tsx.
     ],
   },
   {

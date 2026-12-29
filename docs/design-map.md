@@ -28,7 +28,7 @@
 | Work 介绍及 About 文本占容器可用宽度的 75% | `.disciplines__intro`、`.about-intro h1` | 已实现 |
 | Noe 正式视频 `hNUpk2jYVL4`（用户要求从头播放） | `projects.ts` | 已实现（2026-09-20） |
 | Noe 新增段落 + LinkedIn 嵌入（159:1647、159:1650，annotation 给出 iframe） | `projects.ts` `embed` block | 已实现（2026-09-19） |
-| COVID19 三张图片链接指定 dashboard | `projects.ts`、`StorySection` | 已实现 |
+| COVID19 三张图片链接指定 dashboard | `projects.ts`、`CovidStory` | 2026-12-28 由可操作的 dashboard 取代，链接保留在标题与按钮 |
 | Eureka 视频 `_Y6XSFS4PVM` | `projects.ts` | 已实现 |
 | Eros 两个视频 `gqkByELFMBA`、`3lSUb1UaHg4` | `projects.ts` | 已实现 |
 
@@ -97,3 +97,12 @@ Figma 某些 section 没有 Fill Container/Auto Layout 网页行为：代码用 
 - 树木模型来自 Poly Haven（CC0）：quiver_tree_01、quiver_tree_02、shrub_04，减面并压缩后合成 `public/assets/stjornur/plants.glb`。
 - 用户要求：不展示造物的身体拆解；不放操作按钮；说明文字分布在主体对侧并逐条出现。
 - 首页放在 More works 第一行，占整行宽度，用户已认可。
+
+## COVID19 正文（2026-12-28，用户指示，覆盖 Figma 的三张图片）
+
+- 用户要求把截图换成与原 dashboard 相同的交互系统，说明按本站风格排版。封面、简介、规格区、线上链接按钮保留；原三张图的链接改由标题和按钮承担。
+- dashboard 宽 1472 px，其余图沿用 1200 px 栏；全部用 Flexbox。手机端顺序为地图、时间轴、地区列表。
+- 控制区分两级：图表类型（Map / Lines）是框外的大胶囊，沿用导航按钮样式；Cases / Deaths、To date / On day、Per 100k / Total 在框内，每组共用一个外框，表示二选一。
+- 路径栏：上级为链接，当前地区可下拉切换同级，末尾可打开下级；均为原生 select，键盘可用。
+- 颜色：黑底单色蓝六级，暗为低、亮为高；折线八色为固定顺序，已用色觉缺陷与对比度脚本检查。
+- 新增英文文案（各图说明与 How It Is Built）由 AI 撰写，数字取自数据，待用户审阅。

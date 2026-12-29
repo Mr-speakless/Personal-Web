@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { SiteHeader } from '../components/layout/SiteHeader'
 import { Lightbox } from '../components/layout/Lightbox'
 import { Footer } from '../components/layout/Footer'
@@ -8,9 +9,11 @@ import { StjornurWorld } from '../features/stjornur/StjornurWorld'
 import { media } from '../content/media'
 import type { Project } from '../content/projects'
 
+const CovidStory = lazy(() => import('./CovidStory').then((module) => ({ default: module.CovidStory })))
+
 /**
  * Shared detail page (Figma CoverImage 28:3055, ProjectIntro 28:3062, ProjectGenre 28:3202,
- * then the project's Heading/Paragraph/media blocks). CAPE, Eros Trilogy and Stjörnur have bespoke bodies.
+ * then the project's Heading/Paragraph/media blocks). CAPE, Eros Trilogy, COVID-19 and Stjörnur have bespoke bodies.
  */
 export function ProjectPage({ project }: { project: Project }) {
   const intro = project.introLink
@@ -35,7 +38,7 @@ export function ProjectPage({ project }: { project: Project }) {
         </div>
       </section>
       {project.siteLink && <p className="project-link"><a className="frame" href={project.siteLink.href} target="_blank" rel="noreferrer">{project.siteLink.label}<span aria-hidden="true">{'↗\uFE0E'}</span></a></p>}
-      {project.slug === 'cape' ? <CapeStory /> : project.slug === 'eros-trilogy' ? <ErosStory /> : project.slug === 'stjornur' ? <><StjornurWorld /><ProjectBlocks blocks={project.blocks} projectTitle={project.title} /></> : <ProjectBlocks blocks={project.blocks} projectTitle={project.title} />}
+      {project.slug === 'cape' ? <CapeStory /> : project.slug === 'eros-trilogy' ? <ErosStory /> : project.slug === 'covid19' ? <><ProjectBlocks blocks={project.blocks} projectTitle={project.title} /><Suspense fallback={<div style={{ minHeight: '100vh' }} />}><CovidStory /></Suspense></> : project.slug === 'stjornur' ? <><StjornurWorld /><ProjectBlocks blocks={project.blocks} projectTitle={project.title} /></> : <ProjectBlocks blocks={project.blocks} projectTitle={project.title} />}
     </main>
     <Footer />
     <Lightbox />

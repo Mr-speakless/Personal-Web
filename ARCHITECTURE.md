@@ -72,3 +72,13 @@ GitHub Actions 使用 Node 22，并分别以根目录和 `Archive/` 的 lockfile
 - `src/config/stjornur.ts`：可手调的光照、辉光、数量、速度。
 - 离屏或页面隐藏时停止渲染；帧率不足时自动降低分辨率；减少动画模式只在滚动时更新；WebGL 不可用时改为静态图文。
 - 开发环境有 `window.__stjornur.jump(章节序号)`，便于调机位；生产构建不包含。
+
+## COVID19 dashboard
+
+`src/pages/CovidStory.tsx` 组合正文，按需加载；`src/features/covid/`：`data.ts`（取数、缓存、换算）、`scale.ts`（分级）、`Dashboard.tsx`（状态）、`RegionMap.tsx`、`TrendChart.tsx`、`RegionPicker.tsx`、`Timeline.tsx`、`figures.tsx`（下方三组图）、`covid.css`。播放速度、默认选中数等在 `src/config/covid.ts`。
+
+- 数据：运行时读取 `EP-Visual-Design/COVID-19-parsed-data` 的静态 JSON，与原 dashboard 相同，无后端。纽约市在县级由五个区合成一项，进入后改用 `c_data/nyc` 自己的数据。
+- 地图：`scripts/build-covid-maps.mjs <dashboard 仓库路径>` 离线把原 SVG 压缩成 `public/assets/covid/maps/*.json`，并预先绑定地区名；同时生成 `src/features/covid/maps.json`。中国、加拿大、比利时、英国的 SVG 由 dashboard 仓库的 `scripts/build-country-maps.mjs` 从 Natural Earth 1:10m（公有领域）生成。改了原地图或对应关系后重跑。
+- 分级：原版固定五档，在州、县、zip 层级常常只剩一种颜色。现在按当前地区、口径和日期取分位数，断点取整；级数与用色范围随真实离散度增减，数值接近时只用相近的两三档。0 与无数据不进色阶。播放时改为按整个时间段定色阶，保证前后可比。
+- On day：取 7 日平均。数据末日 71% 的国家单日新增为 0，直接用单日值大多是空图。负数修正按 0 计。
+- 选区：以地区的完整路径为键，每一级各存一份，进出层级不会丢失，也不会因同名县互相影响。每次只显示一级，用面包屑返回。
