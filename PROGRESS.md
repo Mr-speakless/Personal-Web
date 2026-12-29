@@ -1,5 +1,7 @@
 # 最新交接快照
 
+> 2026-12-29 About 页 C.V.（用户要求上线）：新增 MIA（AI Short Film，AI Producer，导演 Daniel Castro，Google Flow Sessions 展映；片子未公开，网站不放任何画面或链接）；每行加类型标签 /Work、/Exhibition、/Education（`AboutPage.tsx`、`global.css`、`mobile.css`）。已验证：typecheck、lint、build；内置浏览器 1512 px 与 375 px。未验证：真机。
+
 > 2026-12-29 Git 整理（用户同意）：各页面 session 原先共用一个文件夹，都提交到了 `claude/stjornur-world`。现主文件夹回到 `main`；旧分支的页面改动此前均已上线，新 Logo 单独存为 `archive/logo-metal`；已合并的旧分支删除。今后并行开发按 AGENTS.md 第 7 节“并行开发与 Git 流程”。
 
 > 2026-12-29 Eros Trilogy 第四轮小改（用户要求）：Oral Activities 标签由纯灰块改为半透明磨砂（背景模糊 + 颗粒，中间较实、两端较透）；手机版 Reverse Rubbing 由竖排改为横向自动滚动，可用手指拖动、甩动（`Rubbing.tsx`、`src/hooks/useDrift.ts`，桌面仍为四列）；Trilogy 三个切换格补上角块。iPhone 18 Pro 模拟器 Safari 已试拖动、循环衔接与竖向滚动；真机、Android 未验证。
